@@ -1,22 +1,6 @@
 {
- "generated_at": "2026-11-28T13:34:02.883Z",
+ "generated_at": "2026-11-29T13:45:41.831Z",
  "events": [
-  {
-   "id": "iyf-nerdycomedyshow-2026-11-28",
-   "source": "iyf",
-   "name": "The NERDY COMEDY Show",
-   "title": "The NERDY COMEDY Show - English Standup Comedy in ZURICH",
-   "start": "2026-11-28T19:30:00+01:00",
-   "end": "2026-11-28T22:00:00+01:00",
-   "price_chf": 0,
-   "ticket_url": "https://inyourfacecomedy.ch/go/?show=nerdycomedyshow&utm_source=robins&utm_medium=referral&utm_campaign=website",
-   "more_url": "https://inyourfacecomedy.ch/nerdycomedyshow/?utm_source=robins&utm_medium=referral&utm_campaign=website",
-   "image": "https://inyourfacecomedy.ch/assets/img/uploads/nerdy-comedy-show-insta-post.jpeg",
-   "category": "comedy",
-   "organiser": "IN YOUR FACE Comedy",
-   "language": "en",
-   "ref": "7501658632838204314"
-  },
   {
    "source": "manual",
    "name": "Queen's Gambit",
