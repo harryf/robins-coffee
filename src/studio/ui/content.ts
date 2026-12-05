@@ -167,7 +167,8 @@ type Ui = {
   reload: () => Promise<void>;
 };
 type Parts = { top: (HTMLButtonElement | null)[]; list: (content: any) => Kid[]; bottom?: HTMLElement; onState?: (state: StudioState) => void };
-const changesOf = (state: StudioState | null) => (state ? JSON.stringify(state.changes) : "");
+// The commit counts too: a follow that brings in the other Mac's changes moves it and may leave the list of changes as it was.
+const changesOf = (state: StudioState | null) => (state ? JSON.stringify([state.head, state.changes]) : "");
 
 /** A screen: buttons at the top, the open form under them, then what is there. */
 function screen(id: string, title: (t: Strings) => string, make: (ctx: Ctx, ui: Ui) => Parts): Section {
@@ -202,7 +203,8 @@ function screen(id: string, title: (t: Strings) => string, make: (ctx: Ctx, ui: 
       };
       const parts = make(ctx, ui);
       for (const button of parts.top) if (button) button.disabled = true;
-      // A discard, a restore or a hand edit changes the files under the list: read them again.
+      // A discard, a restore, a hand edit or a follow changes the files under the list: read them again.
+      // Only the list is drawn again. An open form sits in `formAt` and keeps what was typed.
       let live = changesOf(ctx.state());
       ctx.onState((state) => {
         const now = changesOf(state);

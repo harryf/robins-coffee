@@ -56,9 +56,9 @@ const hours: Section = {
     }
 
     void load();
-    // A discard or a hand edit changes the file under the form: read it again unless the person is typing.
+    // A discard, a hand edit or a follow changes the file under the form: read it again unless the person is typing.
     ctx.onState((state) => {
-      const now = JSON.stringify(state.changes.find((c) => c.path === HOURS_PATH) ?? null);
+      const now = JSON.stringify([state.head, state.changes.find((c) => c.path === HOURS_PATH) ?? null]);
       if (now !== live && !dirty && live !== "") void load();
       live = now;
     });
@@ -114,13 +114,20 @@ const history: Section = {
       ))));
     }
 
-    void api("GET", "history").then((res) => {
+    const load = () => void api("GET", "history").then((res) => {
       if (res.status !== 200) return holder.replaceChildren(h("p", { class: "problem" }, t.failed(String(res.data.error ?? res.status))));
       entries = res.data.entries as HistoryEntry[];
       draw();
     });
+    load();
     // Restore is open only while nothing is unpublished: every new state may open or close it.
-    ctx.onState(() => draw());
+    // And the list itself grows when the folder moves to a newer main (a publish here, a follow).
+    let head = ctx.state()?.head ?? "";
+    ctx.onState((state) => {
+      if (state.head !== head && head !== "" && !asking) load();
+      else draw();
+      head = state.head;
+    });
     return h("div", { class: "form" }, h("p", { class: "muted" }, t.history_help), closed, said, holder);
   },
 };

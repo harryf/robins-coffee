@@ -7,9 +7,11 @@
 // configuration (GIT_CONFIG_COUNT / KEY / VALUE), scoped to github.com.
 import { inEditScope } from "../scope";
 import { existsSync } from "node:fs";
-import { lstat, mkdir, realpath, rm } from "node:fs/promises";
+import { lstat, mkdir, mkdtemp, realpath, rm, rmdir } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { FileChange, Status } from "./describe";
+import type { FollowGit } from "./follow";
 import { HISTORY_FORMAT, HISTORY_SCAN, parseHistory, type HistoryEntry } from "./history";
 import type { PublishGit } from "./publish";
 
@@ -19,6 +21,8 @@ import type { PublishGit } from "./publish";
 // only touched them shows up in the history, which is harmless.
 export const SCOPE_PATHSPEC = ["site/content", "site/moments", "site/events", "site/photos", "site/data"];
 const MAIN_REF = "refs/remotes/origin/main";
+/** Where a follow copies the local version of a file before the other Mac's version takes its place. Under .cache/, which git ignores. */
+export const KEPT_DIR = join(".cache", "studio", "kept");
 
 export class GitError extends Error {}
 /** A restore that was not started; the message is a key the screen has words for. */
@@ -139,8 +143,85 @@ export function studioGit(root: string, options: GitOptions) {
     return !!home && !!dir && (dir + "/").startsWith(home + "/");
   };
 
+  /** A command whose exit code is an answer, with its output as bytes. */
+  const raw = async (args: string[]): Promise<{ code: number; out: Uint8Array }> => {
+    const proc = Bun.spawn([bin, ...args], { cwd: root, env: { ...process.env, GIT_LITERAL_PATHSPECS: "1" }, stdin: "ignore", stdout: "pipe", stderr: "ignore" });
+    const [out, code] = await Promise.all([new Response(proc.stdout).arrayBuffer(), proc.exited]);
+    return { code, out: new Uint8Array(out) };
+  };
+  /** A path the follow may write or remove: a content file, in a folder that is really inside site/. */
+  const followPath = async (path: string): Promise<string> => {
+    if (!inEditScope(path)) throw new GitError(`outside the content folders: ${path}`);
+    await mkdir(dirname(join(root, path)), { recursive: true });
+    if (!(await insideSite(path))) throw new GitError(`outside the content folders: ${path}`);
+    return join(root, path);
+  };
+
+  // What follow.ts needs beyond Publish's commands. Nothing here stages, commits or pushes.
+  const following: Omit<FollowGit, "branch" | "fetchMain" | "head" | "uncommitted" | "fastForwardMain"> = {
+    mainHead: async () => (await run(["rev-parse", MAIN_REF])).trim(),
+    isAncestor: (older, newer) => ok(["merge-base", "--is-ancestor", older, newer]),
+    incoming: async (from, to) => (await run(["diff", "--name-only", "--no-renames", "-z", from, to, "--"])).split("\0").filter(Boolean),
+    blobAt: async (commit, path) => ((await ok(["cat-file", "-e", `${commit}:${path}`])) ? blob(commit, path) : null),
+    async onDisk(path) {
+      // A link is not a file of the site: it counts as not there, and main's version takes its place.
+      const found = await lstat(join(root, path)).catch(() => null);
+      return found?.isFile() ? new Uint8Array(await Bun.file(join(root, path)).arrayBuffer()) : null;
+    },
+    async mergeText(base, ours, theirs) {
+      // git merge-file works on files: three throwaway ones in the Mac's temp folder, never the file in the folder.
+      const dir = await mkdtemp(join(tmpdir(), "robins-studio-merge-"));
+      try {
+        const [o, b, t] = [join(dir, "ours"), join(dir, "base"), join(dir, "theirs")];
+        await Promise.all([Bun.write(o, ours), Bun.write(b, base), Bun.write(t, theirs)]);
+        // The exit code counts the clashes (up to 127); above that git could not merge it (a binary file says 255).
+        const plain = await raw(["merge-file", "-p", o, b, t]);
+        if (plain.code === 0) return { text: plain.out, clashes: false };
+        if (plain.code > 127) return null;
+        const won = await raw(["merge-file", "-p", "--theirs", o, b, t]);
+        return won.code === 0 ? { text: won.out, clashes: true } : null;
+      } finally {
+        await rm(dir, { recursive: true, force: true });
+      }
+    },
+    async keep(stamp, path, bytes) {
+      if (!/^[0-9-]+$/.test(stamp) || !inEditScope(path)) throw new GitError(`cannot keep a copy of ${path}`);
+      const copy = join(KEPT_DIR, stamp, path);
+      // Publish stages by name from git's own list, so a folder git ignores can never ride along. Checked each time, not assumed.
+      // (check-ignore refuses to run with literal pathspecs set; the path is digits and a checked content path, no pattern.)
+      if (!(await run(["check-ignore", "--quiet", "--", copy], { GIT_LITERAL_PATHSPECS: "0" }).then(() => true, () => false))) throw new GitError(`${KEPT_DIR} is not ignored by git`);
+      await mkdir(dirname(join(root, copy)), { recursive: true });
+      await Bun.write(join(root, copy), bytes);
+      return copy;
+    },
+    async unkeep(stamp, path) {
+      if (!/^[0-9-]+$/.test(stamp) || !inEditScope(path)) return;
+      await rm(join(root, KEPT_DIR, stamp, path), { force: true });
+      // Folders left empty go too, up to the one of this follow; rmdir refuses one that still holds a copy.
+      for (let dir = dirname(join(KEPT_DIR, stamp, path)); dir.startsWith(join(KEPT_DIR, stamp)); dir = dirname(dir)) if (!(await rmdir(join(root, dir)).then(() => true, () => false))) break;
+    },
+    async setAside(paths) {
+      for (const path of paths) {
+        const file = await followPath(path);
+        // As discard does it, but back to HEAD: the index and the folder both, so the fast forward finds nothing in its way.
+        if (await ok(["cat-file", "-e", `HEAD:${path}`])) await run(["restore", "--source=HEAD", "--staged", "--worktree", "--", path]);
+        else {
+          await run(["rm", "--quiet", "--cached", "--ignore-unmatch", "--", path]);
+          await rm(file, { force: true });
+        }
+      }
+    },
+    async put(path, bytes) {
+      const file = await followPath(path);
+      // A link standing where the file should be is taken away first: the write must land here, not where it points.
+      if (!bytes || (await lstat(file).catch(() => null))?.isSymbolicLink()) await rm(file, { force: true });
+      if (bytes) await Bun.write(file, bytes);
+    },
+  };
+
   return {
     ...git,
+    ...following,
     /**
      * The content files of the working copy as they were at one commit of the history:
      * changed files written back, files added since removed, files removed since brought

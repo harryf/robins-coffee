@@ -29,6 +29,7 @@ export function systemCards(ctx: Ctx): HTMLElement[] {
   const whatsNew = h("a", { target: "_blank", rel: "noopener" }, t.version_whats_new);
   const whatsNewRow = h("p", {}, whatsNew);
   const updated = h("p", {});
+  const followed = h("p", { class: "problem", hidden: true });
   const showVersion = () => {
     const v = ctx.state()?.version;
     version.textContent = v ? t.version_line(v.number, v.commit) : t.loading;
@@ -41,6 +42,10 @@ export function systemCards(ctx: Ctx): HTMLElement[] {
     updated.textContent = line?.text ?? "";
     updated.className = line?.tone ?? "muted";
     updated.hidden = !line;
+    // A look for the other Mac's changes that went wrong moved nothing; it is said here only, and goes with the next good look.
+    const problem = ctx.state()?.follow?.problem;
+    followed.textContent = problem ? t.follow_problem(problem) : "";
+    followed.hidden = !problem;
   };
   showVersion();
   ctx.onState(showVersion);
@@ -64,5 +69,5 @@ export function systemCards(ctx: Ctx): HTMLElement[] {
   } }, h("h3", { class: "card__title" }, t.folder_title), h("p", { class: "muted" }, t.folder_help), h("p", { class: "muted" }, t.folder_now), current,
     h("div", { class: "card__row" }, input, h("button", { class: "button", type: "submit" }, t.folder_change)), said);
 
-  return [h("div", { class: "card" }, h("h3", { class: "card__title" }, t.version_title), version, installed, whatsNewRow, updated, h("p", { class: "muted" }, t.update_help)), folder];
+  return [h("div", { class: "card" }, h("h3", { class: "card__title" }, t.version_title), version, installed, whatsNewRow, updated, h("p", { class: "muted" }, t.update_help), h("p", { class: "muted" }, t.follow_about), followed), folder];
 }

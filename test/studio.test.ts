@@ -11,7 +11,8 @@ import { previewFile, refuseApi, safeEditPath, TOKEN_HEADER } from "../src/studi
 import { notesOf, parseHistory } from "../src/studio/history";
 import { keychain, validKey, type Keychain, type KeyName } from "../src/studio/keychain";
 import { publish, settle, type CheckState, type PublishGit, type PublishGitHub, type Step } from "../src/studio/publish";
-import { RELOAD_SCRIPT, startStudio, type StudioState } from "../src/studio/server";
+import { noteLines } from "../src/studio/follow";
+import { FOLLOW_MS, RELOAD_SCRIPT, startStudio, type StudioState } from "../src/studio/server";
 import { STRINGS } from "../src/studio/strings";
 import { fakeTranslator } from "./fake-translate";
 
@@ -1065,6 +1066,8 @@ describe("studio: the server", () => {
     expect(await studio.published()).toMatchObject({ ok: true, state: "waiting", detail: "GitHub said no (405): a review is needed" });
     const sha = sh(root, "rev-parse", "HEAD").trim();
     const pull = gh.pulls[0]!;
+    // The look that the publish itself started may still be asking: it ends before the pull request gets its commit.
+    await studio.look();
     pull.head.sha = sha;
     await studio.look();
     const waiting = await state();
@@ -1089,6 +1092,170 @@ describe("studio: the server", () => {
     expect(home.changes).toEqual([{ path: "site/data/hours.yml", status: "modified", publishable: true, sent: false }]);
     expect(sh(root, "branch", "--format=%(refname:short)").trim()).toBe("main");
     await studio.settled();
+  }, 60_000);
+
+  // ---------- following the other Mac while the Studio is open ----------
+
+  let other = "";
+  /** The other Mac: its own clone of "GitHub", brought up to main, changed, and published straight to main. */
+  function otherMac(change: (dir: string) => void, message = "Published from the other Mac"): string {
+    if (!other) {
+      other = join(temp(), "other");
+      sh(dirname(other), "clone", "--quiet", bare, other);
+    } else {
+      sh(other, "fetch", "--quiet", bare, "main");
+      sh(other, "reset", "--quiet", "--hard", "FETCH_HEAD");
+    }
+    change(other);
+    sh(other, "add", "-A");
+    sh(other, "commit", "--quiet", "-m", message);
+    sh(other, "push", "--quiet", bare, "HEAD:refs/heads/main");
+    return sh(other, "rev-parse", "HEAD").trim();
+  }
+  const edit = (dir: string, path: string, change: (text: string) => string) => writeFileSync(join(dir, path), change(readFileSync(join(dir, path), "utf8")));
+  const HOURS_PATH = "site/data/hours.yml";
+  const EVENTS_README = "site/events/README.md";
+
+  test("C142, C143: what the other Mac published arrives while the Studio is open: the folder is on the new main, the screen is told, the preview is rebuilt, and the unpublished change here is untouched", async () => {
+    const mine = hoursFile();
+    expect((await state()).changes.map((c) => c.path)).toEqual([HOURS_PATH]);
+    const to = otherMac((dir) => edit(dir, EVENTS_README, (text) => text + "\nFrom the other Mac.\n"));
+    const told = nextEvent("state");
+    const reload = nextEvent("reload");
+    await Bun.sleep(100);
+    expect(await studio.follow()).toMatchObject({ state: "moved", to, kept: [] });
+    expect(await told).toBe(true);
+    expect(await reload).toBe(true);
+    const now = await state();
+    expect(now.head).toBe(to);
+    expect(now.branch).toBe("main");
+    expect(now.follow).toEqual({ note: null, restart: false, problem: null });
+    expect(readFileSync(join(root, EVENTS_README), "utf8")).toContain("From the other Mac.");
+    expect(hoursFile()).toBe(mine);
+    expect(now.changes).toEqual([{ path: HOURS_PATH, status: "modified", publishable: true, sent: false }]);
+    await studio.settled();
+    expect((await state()).build.status).toBe("ok");
+  }, 60_000);
+
+  test("C145: the same line changed here and on the other Mac: its line stands, and the state carries a note that names the file in plain words until it is closed", async () => {
+    const mine = hoursFile();
+    expect(mine).toContain("11:50");
+    const to = otherMac((dir) => edit(dir, HOURS_PATH, (text) => text.replace(/11:(35|40)/, "12:15")));
+    const found = await studio.follow();
+    expect(found).toMatchObject({ state: "moved", to, kept: [{ path: HOURS_PATH, status: "modified", how: "lines" }] });
+    expect(hoursFile()).toContain("12:15");
+    expect(hoursFile()).not.toContain("11:50");
+    const first = await state();
+    const note = first.follow.note!;
+    expect(note.files).toHaveLength(1);
+    expect(noteLines(note, en)).toEqual([{ what: "Opening hours updated", path: "data/hours.yml", how: en.follow_how_lines, copy: en.follow_copy(note.files[0]!.copy!) }]);
+    expect(en.follow_how_lines).toBe("The lines you both changed now read as the other Mac wrote them. The rest of your change is still here.");
+    // What was typed here is not gone: the copy holds it, where git and Publish do not look.
+    expect(readFileSync(join(root, note.files[0]!.copy!), "utf8")).toBe(mine);
+    expect(note.files[0]!.copy!.startsWith(".cache/studio/kept/")).toBe(true);
+    expect(first.changes).toEqual([]);
+    // It stays: through another look, another state (a reload of the screen asks for exactly that), and on disk for the next start.
+    expect(await studio.follow()).toEqual({ state: "current" });
+    expect((await state()).follow.note).toEqual(note);
+    expect(JSON.parse(readFileSync(join(root, ".cache", "studio", "follow-note.json"), "utf8"))).toEqual(note);
+    // The screen draws it from the state, with its own Close.
+    const screen = await (await fetch(`${at}/_studio/app.js`)).text();
+    expect(screen).toContain("follow/close");
+    expect(screen).toContain(en.follow_title);
+    // Closed by the person: gone from the state and the disk; the copy stays.
+    expect((await call("POST", "follow/close")).status).toBe(200);
+    expect((await state()).follow.note).toBeNull();
+    expect(existsSync(join(root, ".cache", "studio", "follow-note.json"))).toBe(false);
+    expect(existsSync(join(root, note.files[0]!.copy!))).toBe(true);
+    await studio.settled();
+  }, 60_000);
+
+  test("C148: Publish looks for a newer main first: a change the other Mac published a moment ago is under this one, not rolled back by it", async () => {
+    gh = fakeGitHub(bare);
+    const theirs = otherMac((dir) => edit(dir, EVENTS_README, (text) => text + "\nA second line from the other Mac.\n"));
+    edit(root, HOURS_PATH, (text) => text.replace("12:15", "12:30"));
+    expect(sh(root, "rev-parse", "HEAD").trim()).not.toBe(theirs);
+    expect((await call("POST", "publish")).status).toBe(202);
+    expect(await studio.published()).toMatchObject({ ok: true, state: "live", description: "Opening hours updated" });
+    const main = sh(bare, "rev-parse", "refs/heads/main").trim();
+    // The fake GitHub "merges" by putting main on the pushed commit: built on an old state, that would have thrown the other Mac's line away.
+    expect(sh(bare, "rev-parse", "main^").trim()).toBe(theirs);
+    expect(sh(bare, "show", `main:${EVENTS_README}`)).toContain("A second line from the other Mac.");
+    expect(sh(bare, "show", `main:${HOURS_PATH}`)).toContain("12:30");
+    expect(sh(bare, "show", "--name-only", "--format=", "main").trim()).toBe(HOURS_PATH);
+    const after = await state();
+    expect(after.head).toBe(main);
+    expect(after.changes).toEqual([]);
+    expect(after.follow.note).toBeNull();
+  }, 60_000);
+
+  test("C148: when that look finds the other Mac changed the same thing, nothing goes out: the note comes first, and Publish can be pressed again", async () => {
+    gh = fakeGitHub(bare);
+    otherMac((dir) => edit(dir, HOURS_PATH, (text) => text.replace("12:30", "13:00")));
+    edit(root, HOURS_PATH, (text) => text.replace("12:30", "13:30"));
+    const res = await call("POST", "publish");
+    expect(res.status).toBe(409);
+    expect(await res.json()).toEqual({ ok: false, reason: "other_mac" });
+    const now = await state();
+    expect(now.publish).toMatchObject({ running: false, result: { ok: false, reason: "other_mac" } });
+    expect(now.follow.note!.files.map((f) => [f.path, f.how])).toEqual([[HOURS_PATH, "lines"]]);
+    expect(now.branch).toBe("main");
+    expect(gh.calls).toEqual([]);
+    expect(sh(bare, "for-each-ref", "--format=%(refname)").trim()).toBe("refs/heads/main");
+    expect(hoursFile()).toContain("13:00");
+    expect(readFileSync(join(root, now.follow.note!.files[0]!.copy!), "utf8")).toContain("13:30");
+    expect((await call("POST", "follow/close")).status).toBe(200);
+    await studio.settled();
+  }, 60_000);
+
+  test("C149 ANTI: the follow never runs while a publish runs, and two follows are one run", async () => {
+    const during: unknown[] = [];
+    gh = fakeGitHub(bare, { check: async () => {
+      during.push(await studio.follow(), (await state()).publish.running);
+      return "passed";
+    } });
+    edit(root, HOURS_PATH, (text) => text.replace("13:00", "14:00"));
+    expect((await call("POST", "publish")).status).toBe(202);
+    expect(await studio.published()).toMatchObject({ ok: true, state: "live" });
+    expect(during).toEqual([{ state: "away" }, true]);
+    // Asked twice at once: the second call gets the first run's answer, the very same one.
+    const to = otherMac((dir) => edit(dir, EVENTS_README, (text) => text + "\nA third line.\n"));
+    const [a, b] = await Promise.all([studio.follow(), studio.follow()]);
+    expect(a).toMatchObject({ state: "moved", to });
+    expect(b).toBe(a);
+    await studio.settled();
+  }, 60_000);
+
+  test("C142: the clock: every 3 minutes unless told otherwise, and a Studio left open picks up the other Mac's change by itself", async () => {
+    expect(FOLLOW_MS).toBe(3 * 60_000);
+    await studio.stop();
+    studio = await startStudio({ root, port: 0, events: FEED, remote: bare, keys, github: () => gh.github, open: (url) => void opened.push(url), translate: fakeTranslator(), followMs: 40 });
+    at = `http://127.0.0.1:${studio.port}`;
+    await studio.firstBuild;
+    const to = otherMac((dir) => edit(dir, EVENTS_README, (text) => text + "\nA fourth line, seen by the clock.\n"));
+    for (let tries = 0; tries < 400 && (await state()).head !== to; tries++) await Bun.sleep(25);
+    expect((await state()).head).toBe(to);
+    expect(readFileSync(join(root, EVENTS_README), "utf8")).toContain("seen by the clock");
+    await studio.settled();
+  }, 60_000);
+
+  test("C149 ANTI: main brings a newer Studio: the folder does not move while it runs, and the state says a restart is needed", async () => {
+    const before = await state();
+    expect(before.follow.restart).toBe(false);
+    const mine = hoursFile().replace("14:00", "15:00");
+    writeFileSync(join(root, HOURS_PATH), mine);
+    otherMac((dir) => {
+      edit(dir, "src/studio/version.json", (text) => text.replace(/"version": "[^"]+"/, '"version": "9.9.9"'));
+      edit(dir, HOURS_PATH, (text) => text.replace("14:00", "16:30"));
+    }, "Studio 9.9.9");
+    for (let tries = 0; tries < 400 && !(await state()).follow.restart; tries++) await Bun.sleep(25);
+    const now = await state();
+    expect(now.follow).toEqual({ note: null, restart: true, problem: null });
+    expect(now.head).toBe(before.head);
+    expect(sh(root, "rev-parse", "HEAD").trim()).toBe(before.head);
+    expect(hoursFile()).toBe(mine);
+    expect(readFileSync(join(root, "src", "studio", "version.json"), "utf8")).not.toContain("9.9.9");
+    expect(en.follow_restart).toContain("Quit the Studio and open it again");
   }, 60_000);
 });
 
