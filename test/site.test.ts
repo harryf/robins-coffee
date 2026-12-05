@@ -451,8 +451,8 @@ describe("events", () => {
       expect(html).toContain('<div class="hero__promo" data-promos hidden>');
       expect(html).toContain('<p class="promo__when" data-promo-when></p>');
       expect(outsideScripts(html)).not.toContain(word);
-      // Every promotion has its way in: the ticket link, or the pill that says people can just come.
-      expect(html.match(/class="btn btn--neon promo__go"/g)?.length ?? 0).toBe(soon.filter((e) => e.ticket_url).length);
+      // Every promotion has its way in: the ticket link, or the words that say people can just come.
+      expect(html.match(/<a class="promo__go" href=/g)?.length ?? 0).toBe(soon.filter((e) => e.ticket_url).length);
     }
     const none = (await renderSite(withEvents([]), { base: "/", photos, now: NOW })).find((p) => p.out === "index.html")!.html;
     expect(none).not.toContain("data-promos");

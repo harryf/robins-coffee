@@ -122,8 +122,9 @@ main > :first-child:not(.hero) { padding-top: var(--space-24); }
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--target-comfortable); padding: var(--space-3) var(--space-6); border-radius: var(--radius-pill); border: var(--border-thick) solid currentColor; color: var(--c-text); font-weight: var(--weight-bold); text-decoration: none; transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease); }
 .btn:hover { color: var(--c-text); transform: translateY(-2px); }
-.btn--neon { background: var(--c-neon); border-color: var(--c-neon); color: var(--c-on-neon); box-shadow: var(--shadow-glow) var(--c-neon); }
-.btn--neon:hover { color: var(--c-on-neon); box-shadow: var(--shadow-glow-strong) var(--c-neon); }
+.btn--neon { background: var(--c-neon); border-color: var(--c-neon); color: var(--c-on-neon); }
+/* A filled button is loud enough at rest: it glows only under the pointer. */
+.btn--neon:hover { color: var(--c-on-neon); box-shadow: var(--shadow-glow) var(--c-neon); }
 
 /* card */
 .card { background: var(--c-surface); border: var(--border-thin) solid var(--c-line); border-radius: var(--radius-md); padding: var(--space-6); }
@@ -145,33 +146,36 @@ main > :first-child:not(.hero) { padding-top: var(--space-24); }
 .hero__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--scrim) 85%, transparent) 0%, color-mix(in srgb, var(--scrim) 70%, transparent) 9%, color-mix(in srgb, var(--scrim) 10%, transparent) 32%, transparent 55%); }
 .hero__body { position: relative; padding-block: var(--space-24) var(--space-16); }
 .hero__body::before { content: ""; position: absolute; z-index: var(--z-under); inset: var(--space-8) auto 0 50%; width: 100vw; translate: -50% 0; background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--scrim) 22%, transparent) 6%, color-mix(in srgb, var(--scrim) 48%, transparent) 12%, color-mix(in srgb, var(--scrim) 70%, transparent) 20%, color-mix(in srgb, var(--scrim) 84%, transparent) 42%, var(--scrim) 100%); }
+/* The small line over the headline. On a phone the header has no room for the open state,
+   so it leads this line as plain words: no second pill on the photo. */
 .hero__status { display: none; }
+.hero__kicker .pill { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
+.hero__kicker .pill::after { content: "\00b7"; margin-inline: var(--space-1); }
 @media (max-width: 36rem) {
-  .hero { min-height: min(80svh, 56rem); }
-  .hero__status { display: block; }
+  .hero { min-height: min(88svh, 56rem); }
+  .hero__status { display: inline; }
 }
 .hero__body > * + * { margin-top: var(--space-4); }
 .hero__title { font-size: var(--size-xxl); max-width: var(--measure-title); text-shadow: 0 2px 1.5rem color-mix(in srgb, var(--scrim) 60%, transparent); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-6) !important; }
+/* One thing under the headline: when the event line shows, the button steps aside. */
+.hero.has-promo .hero__actions { display: none; }
 
-/* event promo: the hero's "Tonight", "Today" or "Tomorrow" sign for one event. A dark
-   glass card with a neon edge; the label glows like the headline's sign and flickers once. */
+/* event promo: the hero's "Tonight", "Today" or "Tomorrow" line for one event. Plain words
+   on the photo, no frame: a small label, the name, the time and the way in. */
 .hero__promo { margin-top: var(--space-6) !important; }
-.promo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-4); max-width: var(--measure-form); padding: var(--space-3) var(--space-4); border: var(--border-thick) solid var(--c-neon); border-radius: var(--radius-md); background: color-mix(in srgb, var(--c-bg) 80%, transparent); box-shadow: var(--shadow-glow-card) var(--c-neon); backdrop-filter: blur(6px); }
-.promo__when { font: var(--weight-regular) var(--size-lg)/var(--leading-none) var(--font-display); text-transform: uppercase; white-space: nowrap; color: var(--c-neon); text-shadow: 0 0 0.35em var(--c-neon), 0 0 1.1em color-mix(in srgb, var(--c-neon) 65%, transparent); animation: flicker var(--motion-flicker) linear var(--motion-slow) 1 both; }
+.promo { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); max-width: var(--measure-form); }
+.promo__when { flex-basis: 100%; font: var(--weight-bold) var(--size-xs)/var(--leading-label) var(--font-body); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--c-amber); }
 .promo__what { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
 .promo__name { font: var(--weight-regular) var(--size-lg)/var(--leading-title) var(--font-display); color: var(--c-text); text-decoration: none; }
 .promo__name:hover { color: var(--c-neon); }
 .promo__time { font: var(--weight-bold) var(--size-sm)/var(--leading-label) var(--font-body); letter-spacing: var(--tracking-label); color: var(--c-amber); }
 .promo__more { font-size: var(--size-sm); font-weight: var(--weight-semi); color: var(--c-text); }
-.promo__go.btn { min-height: var(--target-min); padding-block: var(--space-2); }
-@media (max-width: 36rem) {
-  .promo { grid-template-columns: minmax(0, 1fr) auto; }
-  .promo__when { grid-column: 1 / -1; }
-}
+.promo__go { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--weight-bold); color: var(--c-text); text-underline-offset: var(--space-1); }
+.promo__go--walkin { color: var(--c-amber); font-size: var(--size-sm); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 
-/* neon sign: the last sentence of the headline glows and flickers once on load */
-.neon-word { display: block; color: var(--c-neon); text-shadow: 0 0 0.35em var(--c-neon), 0 0 1.1em color-mix(in srgb, var(--c-neon) 65%, transparent); animation: flicker var(--motion-flicker) linear var(--motion-slow) 1 both; }
+/* neon sign: the last sentence of the headline has a faint halo and flickers once on load */
+.neon-word { display: block; color: var(--c-neon); text-shadow: 0 0 1.1em color-mix(in srgb, var(--c-neon) 22%, transparent); animation: flicker var(--motion-flicker) linear var(--motion-slow) 1 both; }
 @keyframes flicker { 0%, 12%, 16%, 24% { opacity: 0.35; text-shadow: none; } 10%, 14%, 22%, 30%, 100% { opacity: 1; } }
 
 /* ticker */
