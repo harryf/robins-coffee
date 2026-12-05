@@ -31,6 +31,7 @@ Seven photos from the bar's group (October and November 2026) and the two logo f
 
 ## Open
 
+- 5 Dec 2026: a designer who knows the bar finds the pink wrong for it (dark, cosy, earthy, fun at night); the day theme she likes. The branch `design-looks` holds six looks to choose between, see `docs/decisions/2026-12-05-looks.md`. Until one is chosen, the "Fixed" list above describes the look called Neon.
 - The roundel (173 px) and wordmark (512 px) are small bitmaps. Vector originals would let the roundel pattern become a section divider and a favicon set.
 - Whether the day theme should start with the bar's weekend opening (10:00) rather than 06:00.
 - Critique of 15 Nov 2026: all twelve findings applied except two left open: the first three feed cards are still the same evening (needs more photos, not CSS), and the hero photo is soft on large phones (needs the original file; the group copy is 1500 px wide).

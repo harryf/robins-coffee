@@ -8,7 +8,7 @@ import { Liquid } from "liquidjs";
 import { marked } from "marked";
 import { parse as parseYaml } from "yaml";
 import { upcoming, type SiteEvent } from "./events";
-import { contrast } from "./tokens";
+import { contrast, lookColors } from "./tokens";
 import { readMenu, currentSeason, seasonOrder, seasonState, amountWords, type Drink, type Season } from "./menu";
 
 /** Text files keyed by path relative to site/, for example "content/en/index.md". */
@@ -238,6 +238,10 @@ export async function renderSite(files: Files, opts: RenderOptions): Promise<Pag
   const ratio = (theme: any, fg: string, bg: string) => contrast(theme[fg], theme[bg]).toFixed(1);
   const contrastRows = (data.tokens?.contrast_pairs ?? []).map(([fg, bg]: [string, string]) => ({ fg, bg, night: ratio(data.tokens.color.night, fg, bg), day: ratio(data.tokens.color.day, fg, bg) }));
 
+  // The looks of a review branch: for the chooser (name and note) and for the style guide (every colour, and the weakest declared pair).
+  const looks = Object.entries((data.tokens?.looks ?? {}) as Record<string, { name: string; note: string }>).map(([slug, l]) => ({ slug, name: l.name, note: l.note }));
+  const lookRows = looks.map((l) => ({ ...l, themes: Object.entries(lookColors(data.tokens, l.slug)).map(([theme, c]) => ({ theme, colors: Object.entries(c), lowest: Math.min(...(data.tokens.contrast_pairs as [string, string][]).map(([fg, bg]) => contrast(c[fg]!, c[bg]!))).toFixed(1) })) }));
+
   const pages: Page[] = [];
   const sources = Object.entries(files).filter(([p]) => /^content\/[a-z]{2}\/.+\.md$/.test(p));
   for (const [path, text] of sources) {
@@ -324,7 +328,7 @@ export async function renderSite(files: Files, opts: RenderOptions): Promise<Pag
     const momentView = (m: (typeof moments)[number]) => ({ ...m, caption: m.caption?.[page.lang] ?? m.caption?.[defaultLang], alt: m.alt?.[page.lang] ?? m.alt?.[defaultLang], date_label: fillDate(t.date_short, wallClock(new Date(m.date + "T12:00:00Z"), "UTC"), t), img: opts.photos[m.photo] });
     const scope = {
       site, t, page: { ...page.data, lang: page.lang, url: page.url, slug: page.slug, content: page.html },
-      home: data.home, tokens: data.tokens, hours: data.hours,
+      home: data.home, tokens: data.tokens, looks, hours: data.hours,
       hours_rows: hoursRows(data.hours, t),
       home_url: page.lang === defaultLang ? "/" : `/${page.lang}/`,
       alternates, langs_menu: langsMenu, default_lang: defaultLang, og,
@@ -358,7 +362,7 @@ export async function renderSite(files: Files, opts: RenderOptions): Promise<Pag
       drink: drinkPage,
       events_json_ld: { "@context": "https://schema.org", "@graph": ahead.map((e) => eventLd(e, site)) },
       noindex: site.preview || page.data.noindex,
-      guide: { components: parts("components"), sections: parts("sections"), layouts: parts("layouts"), contrast: contrastRows, sample: (() => { const h = pages.find((p) => p.lang === page.lang && p.slug === ""); return h ? { ...h.data, lang: h.lang, content: h.html } : null; })() },
+      guide: { components: parts("components"), sections: parts("sections"), layouts: parts("layouts"), contrast: contrastRows, looks: lookRows, sample: (() => { const h = pages.find((p) => p.lang === page.lang && p.slug === ""); return h ? { ...h.data, lang: h.lang, content: h.html } : null; })() },
       json_ld: jsonLd(site, data.hours, page.lang, site.url + page.url),
     };
     const html = await engine.renderFile(`layouts/${page.data.layout ?? "page"}`, scope);

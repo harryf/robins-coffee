@@ -6,7 +6,7 @@ import { renderSite, sitemapXml, resolveUrl, hoursRows, parseFrontMatter, wallCl
 import { checkLinks } from "../scripts/check-links";
 import { mkdtemp, mkdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { contrast, tokensCss } from "../src/tokens";
+import { contrast, isDark, lookColors, tokensCss } from "../src/tokens";
 import { cleanPhoto, MAX_EDGE } from "../scripts/add-photo";
 import { fromIyfFeed, fromManual, mergeEvents, upcoming, toIcs, zonedIso, REPEAT_DAYS, type SiteEvent } from "../src/events";
 
@@ -544,6 +544,41 @@ describe("design tokens", () => {
       expect(`${theme} ${fg} on ${bg}: ${ratio >= 4.5}`).toBe(`${theme} ${fg} on ${bg}: true`);
     }
   });
+  test("every look meets WCAG AA on every declared pair, night and day, changes only known colours and is dark by day", () => {
+    const names = Object.keys(tokens.color.night);
+    for (const [slug, look] of Object.entries(tokens.looks as Record<string, any>)) {
+      const colors = lookColors(tokens, slug);
+      for (const theme of ["night", "day"] as const) {
+        expect([slug, theme, Object.keys(look[theme]).filter((k) => !names.includes(k))]).toEqual([slug, theme, []]);
+        for (const [fg, bg] of tokens.contrast_pairs) expect(`${slug} ${theme} ${fg} on ${bg}: ${contrast(colors[theme][fg], colors[theme][bg]) >= 4.5}`).toBe(`${slug} ${theme} ${fg} on ${bg}: true`);
+      }
+      expect([slug, isDark(colors.day)]).toEqual([slug, true]);
+      expect(look.band).toMatch(/^\d+(\.\d+)?rem$/);
+    }
+  });
+  test("each look is a data-look block of the stylesheet, with its swatch for the chooser", () => {
+    const made = tokensCss(tokens);
+    for (const slug of Object.keys(tokens.looks)) {
+      expect(made).toContain(`:root[data-look="${slug}"] {`);
+      expect(made).toContain(`:root[data-look="${slug}"][data-theme="day"] {`);
+      expect(made).toContain(`[data-swatch="${slug}"] {`);
+    }
+    expect(tokensCss({ ...tokens, looks: {} })).not.toContain("data-look");
+  });
+  test("a review branch shows the chooser on every page: one button per look, Day and Night, hidden until JavaScript shows it", async () => {
+    const pages = await renderSite(files, { base: "/robins-coffee/", photos });
+    for (const out of ["index.html", "de/menu/index.html", "styleguide/index.html"]) {
+      const html = pages.find((p) => p.out === out)!.html;
+      expect(html).toMatch(/<aside class="looks"[^>]*data-looks hidden>/);
+      for (const slug of Object.keys(tokens.looks)) expect(html).toContain(`data-look-pick="${slug}"`);
+      expect(html).toContain('data-looks-theme="day"');
+      expect(html).toContain('localStorage.getItem("look")');
+    }
+    const none = { ...files, "data/tokens.json": JSON.stringify({ ...tokens, looks: {} }) };
+    const plain = (await renderSite(none, { base: "/robins-coffee/", photos })).find((p) => p.out === "index.html")!.html;
+    expect(plain).not.toContain("data-looks");
+    expect(plain).not.toContain('getItem("look")');
+  });
   test("both themes define the same colour names", () => {
     expect(Object.keys(tokens.color.day).sort()).toEqual(Object.keys(tokens.color.night).sort());
   });
@@ -590,7 +625,7 @@ describe("design system", () => {
   test("every token group becomes custom properties, except breakpoints", () => {
     const made = tokensCss(tokens);
     for (const [group, values] of Object.entries(tokens)) {
-      if (["color", "contrast_pairs", "breakpoint"].includes(group)) continue;
+      if (["color", "contrast_pairs", "looks", "breakpoint"].includes(group)) continue;
       for (const name of Object.keys(values as object)) expect(made).toContain(`  --${group}-${name}: `);
     }
   });

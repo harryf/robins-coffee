@@ -1,8 +1,36 @@
 // Design tokens (site/data/tokens.json) to CSS custom properties, plus the contrast
 // maths the tests use. Browser-safe, like the renderer.
-export type Tokens = { color: Record<"night" | "day", Record<string, string>>; contrast_pairs: [string, string][]; [group: string]: any };
+/** A look: one pair of night and day colours to choose between. It names only the colours it changes; the rest are those of `color`. `band` is the height of the checked band (0rem for none). */
+export type Look = { name: string; note: string; band: string; night: Record<string, string>; day: Record<string, string> };
+export type Tokens = { color: Record<"night" | "day", Record<string, string>>; contrast_pairs: [string, string][]; looks?: Record<string, Look>; [group: string]: any };
 
-/** Every group that becomes custom properties (--<group>-<name>). Colour is per theme; breakpoints cannot be variables in a media query. */
+/** The full colours of one look, night and day. */
+export const lookColors = (t: Tokens, slug: string) => ({ night: { ...t.color.night, ...t.looks?.[slug]?.night }, day: { ...t.color.day, ...t.looks?.[slug]?.day } });
+
+/** Three colours that stand for a look in the chooser: ground, button, label. */
+const swatch = (c: Record<string, string>) => vars("sw-", { bg: c.bg!, accent: c.neon!, label: c.amber! });
+
+/** The looks to choose between (a review branch only): each as `data-look` on the root, plus its swatch for the chooser. Every look must be dark by day, like `color.day`. */
+function looksCss(t: Tokens): string {
+  return Object.entries(t.looks ?? {}).map(([slug, look]) => {
+    const c = lookColors(t, slug);
+    return `:root[data-look="${slug}"] {
+${vars("c-", c.night)}
+  --look-band: ${look.band};
+}
+:root[data-look="${slug}"][data-theme="day"] {
+${vars("c-", c.day)}
+}
+[data-swatch="${slug}"] {
+${swatch(c.night)}
+}
+:root[data-theme="day"] [data-swatch="${slug}"] {
+${swatch(c.day)}
+}`;
+  }).join("\n");
+}
+
+/** Every group that becomes custom properties (--<group>-<name>). Colour is per theme and per look; breakpoints cannot be variables in a media query. */
 export const SCALES = ["font", "size", "weight", "leading", "tracking", "space", "radius", "border", "shadow", "motion", "z", "target", "measure", "layout"];
 
 const vars = (prefix: string, o: Record<string, string>) => Object.entries(o).map(([k, v]) => `  --${prefix}${k}: ${v};`).join("\n");
@@ -19,6 +47,7 @@ export function tokensCss(t: Tokens): string {
 :root {
 ${vars("c-", t.color.night)}
 ${scales}
+  --look-band: 0rem;
   color-scheme: dark;
 }
 :root[data-theme="day"] {
@@ -35,7 +64,8 @@ ${vars("c-", t.color.night)}
 }
 :root[data-theme="day"] .theme-invert { filter: invert(1); }
 :root[data-theme="day"] .on-photo .theme-invert { filter: none; }
-`}`;
+`}${looksCss(t)}
+`;
 }
 
 function luminance(hex: string): number {
