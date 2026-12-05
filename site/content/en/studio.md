@@ -8,7 +8,7 @@ ROBIN's Studio is the app the bar uses to change this website: opening hours, ph
 ## What you need
 
 - **A Mac** with macOS 12 or newer. To check, click the Apple sign at the top left of the screen, then **About This Mac**.
-- **macOS 26 (Tahoe) or newer for the translations.** You write every text in English; the Mac turns it into German, French and Italian. On an older Mac the Studio still works, and the website shows English where a translation is missing.
+- **macOS 15 (Sequoia) or newer for the translations.** You write every text in English; the Mac turns it into German, French and Italian. On an older Mac the Studio still works, and the website shows English where a translation is missing.
 - **An internet connection**, for the install and each time you publish.
 - **An email address** you can open now. GitHub sends a code to it.
 - **A free GitHub account that Harry has invited, and a key from it.** GitHub is the service that keeps the website's files. The three steps under "Prerequisites" set this up. Without them you can install the Studio and look around, but you cannot publish.

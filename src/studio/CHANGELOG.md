@@ -2,6 +2,13 @@
 
 The newest version comes first. Each version says what changed for the person using the Studio.
 
+## 0.12.2
+
+5 December 2026
+
+- Translating now works on macOS 15 (Sequoia) too. Before, it needed macOS 26.
+- The three language packs are still needed: System Settings, then General, then Language & Region, then Translation Languages.
+
 ## 0.12.1
 
 5 December 2026
