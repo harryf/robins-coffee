@@ -21,6 +21,56 @@
   });
 })();
 
+// Looks chooser (a review branch only): one button per look in tokens.json, plus Day and
+// Night. The look is kept in localStorage so it follows from page to page; the head
+// script in base.liquid applies it before first paint.
+(function () {
+  var root = document.documentElement;
+  var box = document.querySelector("[data-looks]");
+  if (!box) return;
+  var picks = box.querySelectorAll("[data-look-pick]");
+  var themes = box.querySelectorAll("[data-looks-theme]");
+  var note = box.querySelector("[data-looks-note]");
+  var fold = box.querySelector("[data-looks-fold]");
+  var theSwitch = document.querySelector("[data-theme-switch]");
+  var show = function () {
+    var look = root.dataset.look || picks[0].getAttribute("data-look-pick");
+    picks.forEach(function (b) {
+      var on = b.getAttribute("data-look-pick") === look;
+      b.setAttribute("aria-pressed", String(on));
+      if (on) note.textContent = b.getAttribute("data-note");
+    });
+    var theme = root.dataset.theme === "day" ? "day" : "night";
+    themes.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-looks-theme") === theme)); });
+    var bar = document.querySelector('meta[name="theme-color"]');
+    if (bar) bar.content = getComputedStyle(root).getPropertyValue("--c-bg").trim();
+  };
+  picks.forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.look = b.getAttribute("data-look-pick");
+      try { localStorage.setItem("look", root.dataset.look); } catch (e) {}
+      show();
+    });
+  });
+  // Day and Night press the header switch, so the page does all it does on a switch.
+  themes.forEach(function (b) {
+    b.addEventListener("click", function () { if (b.getAttribute("aria-pressed") !== "true" && theSwitch) theSwitch.click(); });
+  });
+  if (theSwitch) theSwitch.addEventListener("click", show);
+  var folded = false;
+  try { folded = sessionStorage.getItem("looks-folded") === "1"; } catch (e) {}
+  var foldTo = function (on) {
+    folded = on;
+    box.classList.toggle("is-folded", on);
+    fold.setAttribute("aria-expanded", String(!on));
+    try { sessionStorage.setItem("looks-folded", on ? "1" : "0"); } catch (e) {}
+  };
+  fold.addEventListener("click", function () { foldTo(!folded); });
+  foldTo(folded);
+  box.hidden = false;
+  show();
+})();
+
 // Language menu: the language picked is kept for later visits (the head script of an
 // English page reads it); a click outside or Escape closes the menu.
 (function () {

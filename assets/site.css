@@ -2,17 +2,17 @@
 @font-face { font-family: "Alfa Slab One"; src: url("fonts/alfa-slab-one.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "DM Sans Variable"; src: url("fonts/dm-sans.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
 :root {
-  --c-bg: #150a17;
-  --c-surface: #22112a;
-  --c-raised: #2e1838;
-  --c-text: #f7efe3;
-  --c-muted: #c9b6c8;
-  --c-neon: #ff4fa8;
-  --c-violet: #b18cff;
-  --c-amber: #ffb65c;
+  --c-bg: #0c0b0a;
+  --c-surface: #171513;
+  --c-raised: #22201c;
+  --c-text: #f5f0e6;
+  --c-muted: #bdb6a8;
+  --c-neon: #f5f0e6;
+  --c-violet: #bdb6a8;
+  --c-amber: #d9b36a;
   --c-green: #3fa37a;
-  --c-line: #4a2a55;
-  --c-on-neon: #1c0717;
+  --c-line: #48443c;
+  --c-on-neon: #0c0b0a;
   --c-ink: #0b0804;
   --c-cream: #ecdfc4;
   --c-rust: #e0533f;
@@ -52,6 +52,7 @@
   --border-thin: 1px;
   --border-thick: 2px;
   --border-focus: 3px;
+  --band-check: 1rem;
   --shadow-glow: 0 0 1.5rem -0.25rem;
   --shadow-glow-strong: 0 0 2.25rem 0;
   --shadow-glow-card: 0 0 2rem -0.5rem;
@@ -81,7 +82,7 @@
   --c-raised: #342217;
   --c-text: #f8eddc;
   --c-muted: #d0b9a2;
-  --c-neon: #ff9a4a;
+  --c-neon: #f3e2c2;
   --c-violet: #7fd3c9;
   --c-amber: #ffc76e;
   --c-green: #55b98a;
@@ -96,6 +97,7 @@
    takes the theme's own colours; a light day theme gets the night colours there, and its
    white brand images are inverted everywhere else. */
 .on-photo { color: var(--c-text); }
+
 
 /* ROBIN's site styles. Every shared value is a token from site/data/tokens.json:
    colour, type (family, size, weight, line height, tracking), space, radius, border,
@@ -409,6 +411,40 @@ a.event__thumb { cursor: zoom-in; }
 .site-footer__grid > div > * + * { margin-top: var(--space-3); }
 .site-footer a { color: var(--c-text); }
 
+/* checked band: the black and white squares of the bar, token `band.check` (0rem for none). Two rows of
+   squares in the text and ground colours along the top of the footer and of a surface section. */
+.site-footer, .section--surface { position: relative; }
+.site-footer::before, .section--surface::before { content: ""; position: absolute; inset: 0 0 auto 0; height: var(--band-check); background: conic-gradient(var(--c-text) 90deg, var(--c-bg) 0 180deg, var(--c-text) 0 270deg, var(--c-bg) 0) 0 0 / var(--band-check) var(--band-check); }
+
+/* looks: the chooser of a review branch (absent while `looks` in tokens.json is empty), fixed to the bottom of every page. One button per
+   look, each with its ground, button and label colour as a swatch, then Day and Night. */
+.looks { position: fixed; inset: auto 0 0 0; z-index: var(--z-skip); padding: var(--space-2) var(--space-3); background: var(--c-surface); border-top: var(--border-thin) solid var(--c-line); box-shadow: var(--shadow-glow-card) var(--c-bg); font-size: var(--size-xs); }
+.looks__row { display: flex; align-items: center; gap: var(--space-2); }
+.looks__list { display: flex; flex: 1; min-width: 0; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; }
+.looks__themes { display: flex; flex: none; border: var(--border-thin) solid var(--c-line); border-radius: var(--radius-pill); overflow: hidden; }
+.looks button { display: inline-flex; flex: none; align-items: center; gap: var(--space-2); min-height: var(--target-min); padding: var(--space-1) var(--space-3); border: var(--border-thin) solid var(--c-line); border-radius: var(--radius-pill); background: var(--c-raised); color: var(--c-text); font: inherit; font-weight: var(--weight-bold); white-space: nowrap; cursor: pointer; }
+.looks button:hover { border-color: var(--c-neon); }
+.looks button[aria-pressed="true"] { background: var(--c-neon); border-color: var(--c-neon); color: var(--c-on-neon); }
+.looks .looks__theme { border: 0; border-radius: 0; }
+.looks .looks__fold { background: transparent; color: var(--c-amber); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.looks__fold::after { content: ""; width: 0.4rem; height: 0.4rem; border-right: var(--border-thick) solid currentColor; border-bottom: var(--border-thick) solid currentColor; transform: translateY(-25%) rotate(45deg); }
+.looks__swatch { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); border: var(--border-thin) solid var(--c-line); background: var(--sw-bg); }
+.looks__swatch i { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--sw-accent); }
+.looks__swatch i + i { background: var(--sw-label); }
+.looks__note { margin-top: var(--space-1); padding-inline: var(--space-3); color: var(--c-muted); }
+/* Folded away: only its first button, as a pill in the corner. */
+.looks.is-folded { inset: auto auto var(--space-3) var(--space-3); padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; }
+.looks.is-folded .looks__list, .looks.is-folded .looks__themes, .looks.is-folded .looks__note { display: none; }
+.looks.is-folded .looks__fold { background: var(--c-surface); }
+.looks.is-folded .looks__fold::after { transform: translateY(25%) rotate(-135deg); }
+/* The bar must not cover the end of the page. */
+body:has(.looks:not([hidden])) .site-footer { padding-bottom: calc(var(--space-24) + var(--space-16)); }
+@media (max-width: 48rem) {
+  .looks__row { flex-wrap: wrap; justify-content: space-between; }
+  .looks__list { order: -1; flex-basis: 100%; }
+  .looks__note { display: none; }
+}
+
 /* 404: one block per language */
 .notfound__block + .notfound__block { margin-top: var(--space-12); padding-top: var(--space-12); border-top: var(--border-thin) solid var(--c-line); }
 
@@ -478,6 +514,7 @@ h3.season__name { font-size: var(--size-lg); }
 .sg-demo { min-width: 0; overflow: hidden; white-space: nowrap; }
 .sg-demo--lines { white-space: normal; }
 .sg-demo--bar { height: 1rem; max-width: 100%; background: var(--c-neon); border-radius: var(--radius-sm); }
+.sg-demo--band { height: var(--band-check); background: conic-gradient(var(--c-text) 90deg, var(--c-bg) 0 180deg, var(--c-text) 0 270deg, var(--c-bg) 0) 0 0 / var(--band-check) var(--band-check); }
 .sg-demo--box { width: 3.5rem; height: 3.5rem; margin: var(--space-2); overflow: visible; background: var(--c-raised); border: var(--border-thin) solid var(--c-text); }
 .sg-table { width: 100%; max-width: var(--measure-form); border-collapse: collapse; font-size: var(--size-sm); }
 .sg-table th, .sg-table td { padding: var(--space-2) var(--space-3) var(--space-2) 0; text-align: left; vertical-align: top; border-bottom: var(--border-thin) dashed var(--c-line); }
