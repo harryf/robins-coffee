@@ -19,6 +19,7 @@ import { tokensCss } from "../tokens";
 import { studioGitHub } from "./checks";
 import type { FileChange } from "./describe";
 import { detailLines } from "./detail";
+import { follow, joinNote, readNote, type Followed, type FollowNote } from "./follow";
 import { studioGit, type StudioGit } from "./git";
 import { knownHost, previewFile, previewOrigin, refuseApi, safeEditPath, studioHostOnly, studioOrigin, type Self, previewHostOnly } from "./guard";
 import { isKeyName, keychain, KEY_NAMES, validKey, type Keychain } from "./keychain";
@@ -63,11 +64,23 @@ export type StudioOptions = {
   translate?: ContentDeps["translate"];
   /** Ask the remote for the newest main when starting. */
   fetchOnStart?: boolean;
+  /** How often a Studio on main looks for what another Mac published, in milliseconds. Default: every 3 minutes when `fetchOnStart` is set, never otherwise; 0 turns the clock off. */
+  followMs?: number;
 };
+
+export const FOLLOW_MS = 3 * 60_000;
 
 export type StudioState = {
   build: BuildState;
   branch: string;
+  /** The commit the folder is on. It moves when a follow brings in what another Mac published, and lists on the screen are read again. */
+  head: string;
+  /**
+   * What following the other Mac found. `note`: files where its version was kept over an
+   * unpublished change here, until the note is closed. `restart`: main brings a newer Studio,
+   * which only a start takes. `problem`: the last look went wrong and moved nothing.
+   */
+  follow: { note: FollowNote | null; restart: boolean; problem: string | null };
   /** `sent`: recorded on the edit branch and not touched since, so GitHub has it already. */
   changes: (FileChange & { publishable: boolean; sent: boolean })[];
   /** A change that was sent and is not live: it waits on GitHub (open) or was turned down there (closed). */
@@ -151,6 +164,12 @@ export async function startStudio(options: StudioOptions) {
   let starting = false;
   let held: StudioState["held"] = null;
   let looking: Promise<void> | null = null;
+  // The note of a follow is kept on disk too: it must outlive a reload of the screen and a quit of the Studio, until it is closed.
+  const followNotePath = join(root, ".cache", "studio", "follow-note.json");
+  let followed: StudioState["follow"] = { note: readNote(await Bun.file(followNotePath).json().catch(() => null)), restart: false, problem: null };
+  let following: Promise<Followed> | null = null;
+  /** Set while a follow is past its fetch and may be moving files: a save, a discard or a restore waits for it. */
+  let moving: Promise<unknown> | null = null;
 
   /** What a list file gained and lost, which its path alone cannot say. */
   async function withHints(changes: FileChange[]): Promise<FileChange[]> {
@@ -196,6 +215,8 @@ export async function startStudio(options: StudioOptions) {
     return {
       build: site_.state(),
       branch,
+      head: await git.head().catch(() => ""),
+      follow: followed,
       changes: (await hinted.changes().catch(() => [])).map((c) => ({ ...c, publishable: inEditScope(c.path), sent: onEdit && !fresh.has(c.path) })),
       held,
       keys: has,
@@ -225,6 +246,8 @@ export async function startStudio(options: StudioOptions) {
   function look(): Promise<void> {
     if (looking) return looking;
     looking = (async () => {
+      // A follow that is under way owns the folder until it ends.
+      await following;
       if (publishing.running || starting) return;
       const before = JSON.stringify(held);
       if (!(await git.branch()).startsWith("edit/")) held = null;
@@ -245,6 +268,40 @@ export async function startStudio(options: StudioOptions) {
     })().catch(() => undefined).finally(() => { looking = null; });
     return looking;
   }
+
+  /**
+   * Look at main on GitHub and bring the folder up to it (follow.ts). One at a time: a
+   * call during a run gets that run. The clock and `follow` below never start one while a
+   * publish runs; Publish itself asks for one before it begins.
+   */
+  function followNow(): Promise<Followed> {
+    if (following) return following;
+    const run = (async (): Promise<Followed> => {
+      // A look that is under way may be bringing the folder back from an edit branch: it ends first.
+      await looking;
+      let free = () => {};
+      // Until the fetch has answered nothing here can move: saves need not wait for the network.
+      const found = await follow({ git: { ...git, fetchMain: async () => { await git.fetchMain(); moving = new Promise<void>((done) => { free = done; }); } } }).finally(() => { moving = null; free(); });
+      const before = JSON.stringify(followed);
+      if (found.state === "moved") {
+        followed = { note: joinNote(followed.note, found.kept), restart: false, problem: null };
+        if (found.kept.length) await Bun.write(followNotePath, JSON.stringify(followed.note) + "\n").catch(() => undefined);
+        send("state");
+        void site_.build();
+        return found;
+      }
+      if (found.state === "restart") followed = { ...followed, restart: true, problem: null };
+      else if (found.state === "failed") followed = { ...followed, problem: found.detail };
+      else if (found.state === "current") followed = { ...followed, restart: false, problem: null };
+      if (JSON.stringify(followed) !== before) send("state");
+      return found;
+    })().catch((error): Followed => ({ state: "failed", detail: String(error) }));
+    following = run;
+    void run.finally(() => { if (following === run) following = null; });
+    return run;
+  }
+  /** The clock's follow: never while a publish runs or is about to. */
+  const followIfIdle = async (): Promise<Followed> => (publishing.running || starting ? { state: "away" } : followNow());
 
   async function write(path: string, data: string | Uint8Array) {
     if (!inEditScope(path)) throw new Error("outside the content folders");
@@ -287,6 +344,8 @@ export async function startStudio(options: StudioOptions) {
   async function api(req: Request, url: URL): Promise<Response> {
     const route = `${req.method} ${url.pathname.slice("/_studio/api/".length)}`;
     const body = async (): Promise<any> => req.json().catch(() => ({}));
+    // Nothing is written, discarded or restored while a follow moves files.
+    if (req.method !== "GET") await moving;
     switch (route) {
       case "GET state":
         return json(await state());
@@ -334,6 +393,17 @@ export async function startStudio(options: StudioOptions) {
         starting = true;
         // A look that is under way may be moving the folder back to main: it ends first.
         await looking;
+        // What another Mac published in the meantime comes in first, so this change is built on it and
+        // does not go out stale. A follow that was already running may have looked a moment too early: one more.
+        // Offline, or on an edit branch, this finds nothing to do and the publish goes on as before.
+        const ahead = await Promise.resolve(following).then(() => followNow()).catch((): Followed => ({ state: "offline" }));
+        if (ahead.state === "moved" && ahead.kept.length) {
+          // The other Mac's version just took the place of something typed here. The person reads that before anything goes live.
+          starting = false;
+          publishing = { running: false, steps: [], result: { ok: false, reason: "other_mac" } };
+          send("state");
+          return json({ ok: false, reason: "other_mac" }, 409);
+        }
         // What does not build here would fail the check on GitHub too: say so now, not in five minutes.
         await site_.settled().finally(() => { starting = false; });
         if (site_.state().status !== "ok") {
@@ -350,6 +420,15 @@ export async function startStudio(options: StudioOptions) {
           await mkdir(dirname(noticePath), { recursive: true });
           await Bun.write(noticePath, JSON.stringify({ seen: to }) + "\n");
           version = { ...version, notice: null };
+          send("state");
+        }
+        return json({ ok: true });
+      }
+      case "POST follow/close": {
+        // The note about the other Mac's version was read and closed. The copies it names stay on disk.
+        if (followed.note) {
+          followed = { ...followed, note: null };
+          await unlink(followNotePath).catch(() => undefined);
           send("state");
         }
         return json({ ok: true });
@@ -467,6 +546,8 @@ export async function startStudio(options: StudioOptions) {
   if (options.fetchOnStart) void git.fetchMain().then(() => send("state"), () => undefined);
   // Offline (tests, no network) nothing asks GitHub by itself.
   const watch = options.fetchOnStart ? setInterval(() => void look(), 60_000) : null;
+  const followMs = options.followMs ?? (options.fetchOnStart ? FOLLOW_MS : 0);
+  const followClock = followMs > 0 ? setInterval(() => void followIfIdle(), followMs) : null;
   if (options.fetchOnStart) void look();
 
   return {
@@ -484,9 +565,13 @@ export async function startStudio(options: StudioOptions) {
     },
     /** Ask GitHub now what became of a sent change. */
     look,
+    /** What the clock does every few minutes: look at main and follow it, unless a publish runs. */
+    follow: followIfIdle,
     async stop() {
       clearInterval(alive);
       if (watch) clearInterval(watch);
+      if (followClock) clearInterval(followClock);
+      await following;
       site_.stop();
       for (const client of clients) {
         try {

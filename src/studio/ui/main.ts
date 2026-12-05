@@ -3,6 +3,7 @@
 // server and the pure files next to it. Sections come from the registry in sections.ts.
 import { updateLine } from "./system";
 import { describeChanges } from "../describe";
+import { noteLines } from "../follow";
 import type { PublishResult } from "../publish";
 import type { StudioState } from "../server";
 import { STRINGS as t } from "../strings";
@@ -30,12 +31,14 @@ const buildPill = h("p", { class: "pill", role: "status" });
 const previewButton = h("button", { class: "button", type: "button", onclick: () => void api("POST", "open", { path: "/" }) });
 const buildProblem = h("section", { class: "problem", hidden: true });
 const updateNote = h("section", { class: "notice", role: "status", hidden: true });
+const followNote = h("section", { class: "notice notice--kept", role: "alert", hidden: true });
+const restartNote = h("p", { class: "muted", role: "status", hidden: true });
 const body = h("div", { class: "section" });
 const changes = h("aside", { class: "changes" });
 app.append(
   h("div", { class: "shell" },
     h("aside", { class: "side" }, h("div", { class: "side__head" }, h("img", { class: "side__logo", src: "/_studio/logo.png", alt: "", width: 48, height: 48 }), sideHead), nav, sideVersion),
-    h("main", { class: "main" }, h("header", { class: "bar" }, title, buildPill, previewButton), updateNote, buildProblem, body),
+    h("main", { class: "main" }, h("header", { class: "bar" }, title, buildPill, previewButton), updateNote, followNote, restartNote, buildProblem, body),
     changes,
   ),
 );
@@ -66,6 +69,7 @@ function failText(result: Extract<PublishResult, { ok: false }>): string {
     case "check_timeout": return t.fail_check_timeout;
     case "busy": return t.fail_busy;
     case "build": return t.fail_build;
+    case "other_mac": return t.fail_other_mac;
   }
 }
 
@@ -126,7 +130,7 @@ function drawChanges() {
   kids.push(h("button", { class: `button ${again ? "button--quiet" : "button--primary"} changes__publish`, type: "button", disabled: running || !mine.length || outside.length > 0, onclick: async () => {
     notice = null;
     const res = await api("POST", "publish");
-    if (res.status !== 202 && res.data.reason !== "build") notice = t.fail_busy;
+    if (res.status !== 202 && res.data.reason !== "build" && res.data.reason !== "other_mac") notice = t.fail_busy;
     await refresh();
   } }, running ? t.publishing : again ? t.held_try : waits ? t.publish_more : t.publish));
 
@@ -164,8 +168,36 @@ function drawUpdateNote() {
   ] as (HTMLElement | null)[]).filter((kid): kid is HTMLElement => !!kid));
 }
 
+/**
+ * "The other Mac changed the same thing as you": drawn from the server's state on every
+ * redraw, so it stays through a reload until Close tells the server it was read.
+ */
+function drawFollowNote() {
+  const follow = state?.follow;
+  restartNote.hidden = !follow?.restart;
+  restartNote.textContent = follow?.restart ? t.follow_restart : "";
+  const note = follow?.note;
+  followNote.hidden = !note;
+  if (!note) return followNote.replaceChildren();
+  followNote.replaceChildren(
+    h("h2", { class: "notice__text" }, t.follow_title),
+    h("p", {}, t.follow_help),
+    h("ul", { class: "changes__list" }, ...noteLines(note, t).map((line) => h("li", { class: "change__text" },
+      h("span", { class: "change__what" }, line.what),
+      h("span", { class: "change__path" }, line.path),
+      h("span", {}, line.how),
+      line.copy ? h("span", { class: "change__path" }, line.copy) : null))),
+    h("button", { class: "button button--quiet notice__close", type: "button", onclick: async () => {
+      followNote.hidden = true;
+      await api("POST", "follow/close");
+      await refresh();
+    } }, t.follow_close),
+  );
+}
+
 function draw() {
   drawUpdateNote();
+  drawFollowNote();
   document.documentElement.lang = "en";
   document.title = t.app_name;
   sideHead.textContent = t.app_name;

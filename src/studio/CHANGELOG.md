@@ -2,6 +2,16 @@
 
 The newest version comes first. Each version says what changed for the person using the Studio.
 
+## 0.12.4
+
+5 December 2026
+
+- The Studio now follows the site while it is open. Every 3 minutes, and before each Publish, it looks for what was published from another Mac and brings it in. No restart is needed.
+- Your unpublished changes stay as they are. If you and the other Mac changed different parts of the same text, both changes are kept.
+- If you both changed the same thing (the same lines, or the same photo), the other Mac's version is kept, because it is already live. A note at the top of the screen says what that touched, and stays until you close it. Your own version is saved in a folder on this Mac, named in the note.
+- If that happens just as you press Publish, nothing is published. Read the note, look at the preview, then press Publish again.
+- A newer version of the Studio itself is still installed only when the Studio starts. When one is ready, a line at the top asks you to quit and open the Studio again.
+
 ## 0.12.3
 
 5 December 2026

@@ -54,7 +54,7 @@ export interface PublishGitHub {
 }
 
 export type Step = "access" | "branch" | "commit" | "push" | "pull" | "checks" | "merge" | "sync";
-export type FailReason = "nothing" | "out_of_scope" | "wrong_branch" | "no_key" | "no_write" | "git" | "github" | "check_failed" | "check_timeout" | "busy" | "build" | "key_rights";
+export type FailReason = "nothing" | "out_of_scope" | "wrong_branch" | "no_key" | "no_write" | "git" | "github" | "check_failed" | "check_timeout" | "busy" | "build" | "key_rights" | "other_mac";
 export type PullRef = { number: number; url: string };
 export type PublishResult =
   | { ok: true; state: "live" | "waiting"; description: string; pull: PullRef; syncProblem?: string; detail?: string }

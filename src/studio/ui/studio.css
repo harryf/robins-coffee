@@ -49,6 +49,9 @@ a { color: var(--c-violet); }
 .notice > p { grid-column: 1; }
 .notice__text { font-weight: var(--weight-semi); }
 .notice__close { grid-column: 2; grid-row: 1; }
+/* "The other Mac's version was kept": the same box in the colour of a warning. Every line under the title spans the box. */
+.notice--kept { border-color: var(--c-amber); }
+.notice--kept > ul { grid-column: 1 / -1; }
 .problem pre { margin: 0; overflow-x: auto; color: var(--c-text); font-size: var(--size-xs); white-space: pre-wrap; }
 
 .form { display: grid; gap: var(--space-4); max-width: var(--measure-form); }
