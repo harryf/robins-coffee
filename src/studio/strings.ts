@@ -323,7 +323,7 @@ const en = {
   translate_missing: (names: string) => `This Mac cannot translate into ${names} yet, so the site shows the English text there. To add a language: open System Settings, then General, then Language & Region, then Translation Languages, and download it. Then save the text again.`,
   translate_open: "Open Language & Region",
   translate_failed: (why: string) => `This Mac could not translate (${why}). The site shows the English text for now.`,
-  translate_old_mac: "Translating needs macOS 26 or newer on this Mac. The site shows the English text for now.",
+  translate_old_mac: "Translating needs macOS 15 or newer on this Mac. The site shows the English text for now.",
   translate_some_failed: "One of the languages could not be translated. The site shows the English text there.",
   tools_translate: "Translation languages",
   tools_translate_help: "The site's other languages are translated on this Mac from the English. Nothing goes to the internet for that.",
