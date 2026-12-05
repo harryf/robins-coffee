@@ -223,8 +223,9 @@ main > :first-child:not(.hero) { padding-top: var(--space-24); }
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--target-comfortable); padding: var(--space-3) var(--space-6); border-radius: var(--radius-pill); border: var(--border-thick) solid currentColor; color: var(--c-text); font-weight: var(--weight-bold); text-decoration: none; transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease); }
 .btn:hover { color: var(--c-text); transform: translateY(-2px); }
-.btn--neon { background: var(--c-neon); border-color: var(--c-neon); color: var(--c-on-neon); box-shadow: var(--shadow-glow) var(--c-neon); }
-.btn--neon:hover { color: var(--c-on-neon); box-shadow: var(--shadow-glow-strong) var(--c-neon); }
+.btn--neon { background: var(--c-neon); border-color: var(--c-neon); color: var(--c-on-neon); }
+/* A filled button is loud enough at rest: it glows only under the pointer. */
+.btn--neon:hover { color: var(--c-on-neon); box-shadow: var(--shadow-glow) var(--c-neon); }
 
 /* card */
 .card { background: var(--c-surface); border: var(--border-thin) solid var(--c-line); border-radius: var(--radius-md); padding: var(--space-6); }
@@ -274,8 +275,8 @@ main > :first-child:not(.hero) { padding-top: var(--space-24); }
 .promo__go { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--weight-bold); color: var(--c-text); text-underline-offset: var(--space-1); }
 .promo__go--walkin { color: var(--c-amber); font-size: var(--size-sm); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 
-/* neon sign: the last sentence of the headline glows and flickers once on load */
-.neon-word { display: block; color: var(--c-neon); text-shadow: 0 0 0.35em var(--c-neon), 0 0 1.1em color-mix(in srgb, var(--c-neon) 65%, transparent); animation: flicker var(--motion-flicker) linear var(--motion-slow) 1 both; }
+/* neon sign: the last sentence of the headline has a faint halo and flickers once on load */
+.neon-word { display: block; color: var(--c-neon); text-shadow: 0 0 1.1em color-mix(in srgb, var(--c-neon) 22%, transparent); animation: flicker var(--motion-flicker) linear var(--motion-slow) 1 both; }
 @keyframes flicker { 0%, 12%, 16%, 24% { opacity: 0.35; text-shadow: none; } 10%, 14%, 22%, 30%, 100% { opacity: 1; } }
 
 /* ticker */
