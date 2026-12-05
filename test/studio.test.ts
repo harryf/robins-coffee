@@ -10,7 +10,7 @@ import { authEnv, parseNameStatus, studioGit } from "../src/studio/git";
 import { previewFile, refuseApi, safeEditPath, TOKEN_HEADER } from "../src/studio/guard";
 import { notesOf, parseHistory } from "../src/studio/history";
 import { keychain, validKey, type Keychain, type KeyName } from "../src/studio/keychain";
-import { publish, type CheckState, type PublishGit, type PublishGitHub, type Step } from "../src/studio/publish";
+import { publish, settle, type CheckState, type PublishGit, type PublishGitHub, type Step } from "../src/studio/publish";
 import { RELOAD_SCRIPT, startStudio, type StudioState } from "../src/studio/server";
 import { STRINGS } from "../src/studio/strings";
 import { fakeTranslator } from "./fake-translate";
@@ -70,18 +70,21 @@ const tinyRepo = () => repoWithRemote((root) => {
 });
 
 /** GitHub played by the bare repository: "merging" moves its main to the pushed commit. */
-function fakeGitHub(bare: string | null, over: Partial<PublishGitHub> & { owner?: boolean; canWrite?: boolean; checks?: CheckState[] } = {}) {
+function fakeGitHub(bare: string | null, over: Partial<PublishGitHub> & { canWrite?: boolean; checks?: CheckState[] } = {}) {
   const calls: string[] = [];
   const pulls: Pull[] = [];
   const checks = [...(over.checks ?? ["passed"])];
   const github: PublishGitHub = {
     async access() {
       calls.push("access");
-      return { login: "harryf", canWrite: over.canWrite ?? true, owner: over.owner ?? true };
+      return { login: "harryf", canWrite: over.canWrite ?? true };
     },
     async editPulls() {
       calls.push("editPulls");
-      return pulls;
+      return pulls.filter((p) => p.state === "open");
+    },
+    async pullOf(branch) {
+      return pulls.findLast((p) => p.head.ref === branch) ?? null;
     },
     async openPull(branch, base, title) {
       calls.push(`openPull ${branch} -> ${base}: ${title}`);
@@ -95,6 +98,8 @@ function fakeGitHub(bare: string | null, over: Partial<PublishGitHub> & { owner?
     },
     async publish(n, branch, sha) {
       calls.push(`merge #${n} ${branch}`);
+      const pull = pulls.find((p) => p.number === n);
+      if (pull) Object.assign(pull, { state: "closed", merged: true, head: { ...pull.head, sha } });
       if (bare) {
         sh(bare, "update-ref", "refs/heads/main", sha);
         sh(bare, "update-ref", "-d", `refs/heads/${branch}`);
@@ -129,6 +134,7 @@ function fakeGit(start: { branch?: string; changes?: FileChange[]; uncommitted?:
     switchTo: async (name) => { step(`switchTo ${name}`); branch = name; },
     fastForwardMain: async () => step("fastForwardMain"),
     deleteBranch: async (name) => step(`deleteBranch ${name}`),
+    catchUpMain: async () => step("catchUpMain"),
   };
   return { git, calls, where: () => branch };
 }
@@ -322,7 +328,7 @@ describe("studio: publish steps", () => {
     expect(calls).toEqual([]);
   });
 
-  test("the owner: branch, files staged by name, commit, push, pull request, check, merge, back on main", async () => {
+  test("anyone who may write: branch, files staged by name, commit, push, pull request, check, merge, back on main", async () => {
     const changes: FileChange[] = [{ path: "site/data/hours.yml", status: "modified" }, { path: "site/events/2026-12-02-beer-pong.md", status: "added" }];
     const { git, calls, where } = fakeGit({ changes });
     const gh = fakeGitHub(null, { checks: ["waiting", "waiting", "passed"] });
@@ -364,15 +370,19 @@ describe("studio: publish steps", () => {
     expect(STRINGS.fail_key_rights("x")).toMatch(/Contents.*Pull requests.*Read and write/);
   });
 
-  test("someone who is not the owner: it stops at the pull request and says where it is", async () => {
-    const { git, calls } = fakeGit();
-    const gh = fakeGitHub(null, { owner: false });
+  test("nobody waits for the owner: the publish rule never asks who owns the repository", async () => {
+    const source = readFileSync(join(import.meta.dir, "..", "src", "studio", "publish.ts"), "utf8") + readFileSync(join(import.meta.dir, "..", "src", "github.ts"), "utf8");
+    expect(source).not.toMatch(/\.owner\b|permissions\?\.admin/);
+  });
+
+  test("GitHub holds the merge back (405): the change is sent and waits, the folder stays on its branch", async () => {
+    const held = fakeGitHub(null, { publish: async () => { throw new GitHubError(405, "GitHub said no (405): At least 1 approving review is required"); } });
+    const { git, calls, where } = fakeGit();
     const steps: Step[] = [];
-    const result = await publish({ git, github: gh.github, report: (s) => steps.push(s), ...quick });
-    expect(result).toEqual({ ok: true, state: "waiting", description: "Opening hours updated", pull: { number: 21, url: "https://github.example/pull/21" } });
-    expect(steps).toEqual(["access", "branch", "commit", "push", "pull"]);
-    expect(gh.calls.some((c) => c.startsWith("check") || c.startsWith("merge"))).toBe(false);
+    expect(await publish({ git, github: held.github, report: (s) => steps.push(s), ...quick })).toEqual({ ok: true, state: "waiting", description: "Opening hours updated", pull: { number: 21, url: "https://github.example/pull/21" }, detail: "GitHub said no (405): At least 1 approving review is required" });
+    expect(steps).toEqual(["access", "branch", "commit", "push", "pull", "checks", "merge"]);
     expect(calls.some((c) => c.startsWith("switchTo") || c.startsWith("fastForward"))).toBe(false);
+    expect(where()).toBe("edit/2026-11-20-opening-hours-updated");
   });
 
   test("ANTI: only an edit/ branch is ever pushed, and only files inside the edit scope are staged", async () => {
@@ -434,9 +444,9 @@ describe("studio: publish steps", () => {
     expect(await publish({ git: pushFails.git, github: fakeGitHub(null).github, report: () => {}, ...quick })).toEqual({ ok: false, reason: "git", detail: "push went wrong" });
     expect(pushFails.calls.some((c) => c.startsWith("deleteBranch") || c.startsWith("switchTo"))).toBe(false);
 
-    const refused = fakeGitHub(null, { publish: async () => { throw new GitHubError(405, "GitHub said no (405): At least 1 approving review is required"); } });
+    const refused = fakeGitHub(null, { publish: async () => { throw new GitHubError(409, "GitHub said no (409): Head branch was modified"); } });
     const { git, where } = fakeGit();
-    expect(await publish({ git, github: refused.github, report: () => {}, ...quick })).toEqual({ ok: false, reason: "github", detail: "GitHub said no (405): At least 1 approving review is required", pull: { number: 21, url: "https://github.example/pull/21" } });
+    expect(await publish({ git, github: refused.github, report: () => {}, ...quick })).toEqual({ ok: false, reason: "github", detail: "GitHub said no (409): Head branch was modified", pull: { number: 21, url: "https://github.example/pull/21" } });
     expect(where()).toBe("edit/2026-11-20-opening-hours-updated");
   });
 
@@ -559,6 +569,69 @@ describe("studio: git on a real folder", () => {
     expect(await git.branch()).toBe("main");
     expect(readFileSync(join(root, "site", "data", "hours.yml"), "utf8")).toContain("18:00");
     expect(await git.changes()).toEqual([]);
+  });
+
+  // A change that was sent and did not go live in the same run: the check failed here, so the folder stays on its branch.
+  const sentAndWaiting = async () => {
+    const { root, bare } = tinyRepo();
+    const git = studioGit(root, { remote: bare });
+    writeFileSync(join(root, "site", "data", "hours.yml"), HOURS_YML.replace("16:00", "17:00"));
+    const gh = fakeGitHub(bare, { checks: ["failed"] });
+    await publish({ git, github: gh.github, report: () => {}, ...quick });
+    const branch = await git.branch();
+    const sha = await git.head();
+    const pull = { ...gh.pulls[0]!, head: { ...gh.pulls[0]!.head, sha } };
+    /** Someone merges it on GitHub: a squash, so main gets a new commit with the same files. */
+    const mergeOnGitHub = () => {
+      const squash = sh(bare, "commit-tree", `${sha}^{tree}`, "-p", "refs/heads/main", "-m", "Opening hours updated (#21)").trim();
+      sh(bare, "update-ref", "refs/heads/main", squash);
+      sh(bare, "update-ref", "-d", `refs/heads/${branch}`);
+      Object.assign(pull, { state: "closed", merged_at: "2026-11-20T21:30:00Z" });
+    };
+    return { root, bare, git, branch, pull, mergeOnGitHub, github: { pullOf: async () => pull as Pull | null } };
+  };
+
+  test("a sent change that waits: settle says so and moves nothing", async () => {
+    const { git, branch, github } = await sentAndWaiting();
+    expect(await settle({ git, github })).toEqual({ state: "open", pull: { number: 21, url: "https://github.example/pull/21" }, title: "Opening hours updated" });
+    expect(await git.branch()).toBe(branch);
+    expect(await settle({ git, github: { pullOf: async () => null } })).toEqual({ state: "none" });
+  });
+
+  test("a sent change that someone merged on GitHub: the folder comes back to an up to date main and the branch goes", async () => {
+    const { root, bare, git, github, mergeOnGitHub } = await sentAndWaiting();
+    mergeOnGitHub();
+    expect(await settle({ git, github })).toMatchObject({ state: "landed", pull: { number: 21 } });
+    expect(await git.branch()).toBe("main");
+    expect(sh(root, "rev-parse", "HEAD")).toBe(sh(bare, "rev-parse", "refs/heads/main"));
+    expect(sh(root, "branch", "--format=%(refname:short)").trim()).toBe("main");
+    expect(await git.changes()).toEqual([]);
+    expect(readFileSync(join(root, "site", "data", "hours.yml"), "utf8")).toContain("17:00");
+    expect(await settle({ git, github })).toEqual({ state: "home" });
+  });
+
+  test("edits made while it waited come along when it is merged, also in the file that was sent", async () => {
+    const { root, git, github, mergeOnGitHub } = await sentAndWaiting();
+    writeFileSync(join(root, "site", "data", "hours.yml"), HOURS_YML.replace("16:00", "18:00"));
+    writeFileSync(join(root, "site", "events", "new.md"), "---\ntitle: New\n---\n");
+    mergeOnGitHub();
+    expect(await settle({ git, github })).toMatchObject({ state: "landed" });
+    expect(await git.branch()).toBe("main");
+    expect(readFileSync(join(root, "site", "data", "hours.yml"), "utf8")).toContain("18:00");
+    expect((await git.changes()).map((c) => c.path)).toEqual(["site/data/hours.yml", "site/events/new.md"]);
+  });
+
+  test("ANTI: a commit made here after the pull request is never thrown away, and a closed one moves nothing", async () => {
+    const { root, git, branch, pull, github, mergeOnGitHub } = await sentAndWaiting();
+    Object.assign(pull, { state: "closed" });
+    expect(await settle({ git, github })).toMatchObject({ state: "closed", pull: { number: 21 } });
+    expect(await git.branch()).toBe(branch);
+    writeFileSync(join(root, "site", "data", "hours.yml"), HOURS_YML.replace("16:00", "19:00"));
+    sh(root, "commit", "-qam", "one more, not sent");
+    mergeOnGitHub();
+    expect(await settle({ git, github })).toEqual({ state: "none" });
+    expect(await git.branch()).toBe(branch);
+    expect(sh(root, "log", "-1", "--format=%s").trim()).toBe("one more, not sent");
   });
 
   test("the real push refuses main and gh-pages by itself", async () => {
@@ -853,7 +926,7 @@ describe("studio: the server", () => {
     expect(await (await pv(`/`)).text()).toContain("11:35");
     const now = await state();
     expect(now.build.status).toBe("ok");
-    expect(now.changes).toEqual([{ path: "site/data/hours.yml", status: "modified", publishable: true }]);
+    expect(now.changes).toEqual([{ path: "site/data/hours.yml", status: "modified", publishable: true, sent: false }]);
   }, 60_000);
 
   test("hours the form's rules refuse are not written, and the reason is said in English", async () => {
@@ -909,7 +982,7 @@ describe("studio: the server", () => {
   test("a changed file outside the content folders is listed as not publishable", async () => {
     writeFileSync(join(root, "README.md"), readFileSync(join(root, "README.md"), "utf8") + "\nlocal note\n");
     const now = await state();
-    expect(now.changes.find((c) => c.path === "README.md")).toEqual({ path: "README.md", status: "modified", publishable: false });
+    expect(now.changes.find((c) => c.path === "README.md")).toEqual({ path: "README.md", status: "modified", publishable: false, sent: false });
     await call("POST", "publish");
     expect(await studio.published()).toEqual({ ok: false, reason: "no_key" });
     stored.set("github", DUMMY_TOKEN);
@@ -982,6 +1055,40 @@ describe("studio: the server", () => {
     expect(entries.map((e: { what: string }) => e.what)).toEqual(["Opening hours updated"]);
     expect(entries[0]).toMatchObject({ pull: null, live: true, notes: [expect.stringContaining("Opening hours now:")] });
     expect(JSON.stringify(after)).not.toContain(DUMMY_TOKEN);
+  }, 60_000);
+
+  test("a change GitHub holds back: it is listed as sent, only newer edits count as new, and the folder comes home once it is merged there", async () => {
+    gh = fakeGitHub(bare, { publish: async () => { throw new GitHubError(405, "GitHub said no (405): a review is needed"); } });
+    const README = join(root, "site", "events", "README.md");
+    writeFileSync(README, readFileSync(README, "utf8") + "\nOne more line.\n");
+    expect((await call("POST", "publish")).status).toBe(202);
+    expect(await studio.published()).toMatchObject({ ok: true, state: "waiting", detail: "GitHub said no (405): a review is needed" });
+    const sha = sh(root, "rev-parse", "HEAD").trim();
+    const pull = gh.pulls[0]!;
+    pull.head.sha = sha;
+    await studio.look();
+    const waiting = await state();
+    expect(waiting.branch).toMatch(/^edit\//);
+    expect(waiting.held).toEqual({ state: "open", pull: { number: pull.number, url: pull.html_url } });
+    expect(waiting.changes).toEqual([{ path: "site/events/README.md", status: "modified", publishable: true, sent: true }]);
+
+    // Edited again while it waits: that file is new again, and a second one beside it.
+    writeFileSync(join(root, "site", "data", "hours.yml"), hoursFile().replace(/11:(35|40)/, "11:50"));
+    expect((await state()).changes.map((c) => [c.path, c.sent])).toEqual([["site/data/hours.yml", false], ["site/events/README.md", true]]);
+
+    // Merged by someone on GitHub: a squash on main, the branch removed.
+    const squash = sh(bare, "commit-tree", `${sha}^{tree}`, "-p", "refs/heads/main", "-m", "Events updated").trim();
+    sh(bare, "update-ref", "refs/heads/main", squash);
+    sh(bare, "update-ref", "-d", `refs/heads/${waiting.branch}`);
+    Object.assign(pull, { state: "closed", merged_at: "2026-12-05T19:00:00Z" });
+    await studio.look();
+    const home = await state();
+    expect(home.branch).toBe("main");
+    expect(home.held).toBeNull();
+    expect(home.publish.result).toMatchObject({ ok: true, state: "live", pull: { number: pull.number } });
+    expect(home.changes).toEqual([{ path: "site/data/hours.yml", status: "modified", publishable: true, sent: false }]);
+    expect(sh(root, "branch", "--format=%(refname:short)").trim()).toBe("main");
+    await studio.settled();
   }, 60_000);
 });
 

@@ -1,5 +1,5 @@
 // Publish: the working copy's content changes become a branch, a commit, a pull
-// request and, for the owner, a merge. Everything that touches git or GitHub comes in
+// request and a merge, for everyone whose key may write. Everything that touches git or GitHub comes in
 // as an interface, so the order of the steps and every refusal is tested with fakes.
 //
 // Rules this file holds:
@@ -8,7 +8,9 @@
 // - files are staged by name;
 // - a failure never throws work away: before the commit the edits stay in the working
 //   copy, after it they stay committed on the local edit/ branch, and the next Publish
-//   carries on from there (same branch, same pull request).
+//   carries on from there (same branch, same pull request);
+// - a change that is sent but not live is looked after: `settle` asks GitHub what became
+//   of it and brings the folder back to main once it is merged.
 import { inEditScope } from "../scope";
 import { GitHubError, type Pull } from "../github";
 import { branchName, describeChanges, publishNotes, type FileChange } from "./describe";
@@ -34,12 +36,16 @@ export interface PublishGit {
   /** Move the local main up to origin/main; refuses when main has commits of its own. */
   fastForwardMain(): Promise<void>;
   deleteBranch(name: string): Promise<void>;
+  /** Move the local main up to origin/main while another branch is checked out; refuses when main has commits of its own. */
+  catchUpMain(): Promise<void>;
 }
 
 export type CheckState = "waiting" | "passed" | "failed";
 export interface PublishGitHub {
-  access(): Promise<{ login: string; canWrite: boolean; owner: boolean }>;
+  access(): Promise<{ login: string; canWrite: boolean }>;
   editPulls(): Promise<Pull[]>;
+  /** The newest pull request from that branch, open or not. */
+  pullOf(branch: string): Promise<Pull | null>;
   openPull(branch: string, base: string, title: string, body: string): Promise<Pull>;
   /** Where the required `build` check of a commit stands. */
   check(sha: string): Promise<CheckState>;
@@ -51,7 +57,7 @@ export type Step = "access" | "branch" | "commit" | "push" | "pull" | "checks" |
 export type FailReason = "nothing" | "out_of_scope" | "wrong_branch" | "no_key" | "no_write" | "git" | "github" | "check_failed" | "check_timeout" | "busy" | "build" | "key_rights";
 export type PullRef = { number: number; url: string };
 export type PublishResult =
-  | { ok: true; state: "live" | "waiting"; description: string; pull: PullRef; syncProblem?: string }
+  | { ok: true; state: "live" | "waiting"; description: string; pull: PullRef; syncProblem?: string; detail?: string }
   | { ok: false; reason: FailReason; detail?: string; pull?: PullRef };
 
 export type PublishDeps = {
@@ -128,7 +134,6 @@ export async function publish(deps: PublishDeps): Promise<PublishResult> {
     const body = `Published from the Studio by @${who.login}.\n\n${notes}\n`;
     const found = (await github.editPulls()).find((p) => p.head.ref === branch) ?? (await github.openPull(branch, MAIN, description, body));
     pull = { number: found.number, url: found.html_url };
-    if (!who.owner) return { ok: true, state: "waiting", description, pull };
 
     report("checks");
     const patience = deps.patienceMs ?? 15 * 60_000;
@@ -143,7 +148,13 @@ export async function publish(deps: PublishDeps): Promise<PublishResult> {
     if (state === "waiting") return fail("check_timeout");
 
     report("merge");
-    await github.publish(pull.number, branch, sha);
+    try {
+      await github.publish(pull.number, branch, sha);
+    } catch (error) {
+      // 405 is GitHub holding the change back (a rule asks for more). It is sent and waits there.
+      if (error instanceof GitHubError && error.status === 405) return { ok: true, state: "waiting", description, pull, detail: plain(error) };
+      throw error;
+    }
 
     // It is live from here on. What follows only tidies this Mac, so a problem is a note, not a failure.
     report("sync");
@@ -161,4 +172,38 @@ export async function publish(deps: PublishDeps): Promise<PublishResult> {
     if (error instanceof GitHubError && error.status === 403) return fail("key_rights", plain(error));
     return fail(error instanceof GitHubError ? "github" : "git", plain(error));
   }
+}
+
+/** What became of the change this folder sent: nothing is waiting (home, none), it waits (open), it was turned down (closed) or it went live and the folder is back on main (landed). */
+export type Settled =
+  | { state: "home" | "none" }
+  | { state: "open" | "closed" | "landed"; pull: PullRef; title: string }
+  | { state: "merged"; pull: PullRef; title: string; problem: string };
+
+/**
+ * On an edit/ branch, ask GitHub about its pull request. When that was merged (by this
+ * Studio in an earlier run, by another person, by hand on GitHub) the folder goes back to
+ * an up to date main and the branch is removed. Only a pull request that holds exactly
+ * the commit this folder is on counts: a commit made here since is never thrown away.
+ */
+export async function settle(deps: { git: PublishGit; github: Pick<PublishGitHub, "pullOf"> }): Promise<Settled> {
+  const { git, github } = deps;
+  const branch = await git.branch();
+  if (!isEditBranch(branch)) return { state: "home" };
+  const found = await github.pullOf(branch);
+  if (!found || found.head.sha !== (await git.head())) return { state: "none" };
+  const about = { pull: { number: found.number, url: found.html_url }, title: found.title };
+  if (found.merged || found.merged_at) {
+    try {
+      await git.fetchMain();
+      // Main moves first: what was sent is then the same on both sides, so edits made since come along.
+      await git.catchUpMain();
+      await git.switchTo(MAIN);
+      await git.deleteBranch(branch);
+    } catch (error) {
+      return { state: "merged", ...about, problem: plain(error) };
+    }
+    return { state: "landed", ...about };
+  }
+  return { state: found.state === "open" ? "open" : "closed", ...about };
 }
