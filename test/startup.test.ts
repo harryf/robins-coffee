@@ -120,3 +120,23 @@ describe("studio: version numbers, the install day and the changelog", () => {
     expect(log).not.toContain(String.fromCharCode(0x2014));
   });
 });
+
+describe("studio: the rows of a form", () => {
+  test("a row is read from beside its element, so a list item (whose own `value` is a number) can be a row", async () => {
+    const { readRows, reads } = await import("../src/studio/ui/dom");
+    // What a browser's <li> does with a function put on `value`: it keeps a number.
+    const listItem = () => { let kept = 0; return { get value() { return kept; }, set value(v: unknown) { kept = Number(v) || 0; } }; };
+    const first = listItem(), second = listItem();
+    (first as any).value = () => "lost";
+    expect(typeof first.value).toBe("number");
+    reads(first, () => ({ photo: "photos/menu-a.jpg" }));
+    reads(second, () => ({ photo: "photos/menu-b.jpg" }));
+    expect(readRows({ children: [first, second] })).toEqual([{ photo: "photos/menu-a.jpg" }, { photo: "photos/menu-b.jpg" }]);
+    expect(() => readRows({ children: [listItem()] })).toThrow("cannot be read");
+  });
+  test("no screen keeps a function on an element's `value` again, and a form that throws says so", async () => {
+    const ui = join(import.meta.dir, "..", "src", "studio", "ui");
+    for await (const file of new Bun.Glob("*.ts").scan({ cwd: ui })) expect([file, /\)\.value = \(/.test(await Bun.file(join(ui, file)).text())]).toEqual([file, false]);
+    expect(await Bun.file(join(ui, "content.ts")).text()).toContain("try { res = await o.submit(); } catch");
+  });
+});

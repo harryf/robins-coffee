@@ -9,7 +9,7 @@
 import { dayShort, dayWords, whenWords, zonedDay, WEEK, type CalendarDay, type CalendarMonth } from "../calendar";
 import type { StudioState } from "../server";
 import type { Strings } from "../strings";
-import { h, type Ctx, type Kid, type Section } from "./dom";
+import { h, readRows, reads, type Ctx, type Kid, type Section } from "./dom";
 import { UNITS } from "../../menu";
 
 type Res = { status: number; data: any };
@@ -216,7 +216,7 @@ function screen(id: string, title: (t: Strings) => string, make: (ctx: Ctx, ui: 
   };
 }
 
-/** A form in a card: its fields, Save and Cancel. A refusal is said inside the form; a save closes it and reads the list again. */
+/** A form in a card: its fields, Save and Cancel. A refusal or a fault is said inside the form; a save closes it and reads the list again. */
 function card(ctx: Ctx, ui: Ui, o: { title?: string; kids: Kid[]; submit: () => Promise<Res | null>; done: string; more?: Kid[]; save?: HTMLButtonElement; plain?: boolean }): HTMLFormElement {
   const { t } = ctx;
   const wrong = h("div", { role: "alert" });
@@ -224,7 +224,10 @@ function card(ctx: Ctx, ui: Ui, o: { title?: string; kids: Kid[]; submit: () => 
   return h("form", { class: o.plain ? "form" : "card card--form", onsubmit: async (event: Event) => {
     event.preventDefault();
     save.disabled = true;
-    const res = await o.submit();
+    wrong.replaceChildren();
+    // A form that breaks says so and can be sent again: a save never ends in silence.
+    let res: Res | null;
+    try { res = await o.submit(); } catch (error) { res = { status: 0, data: { error: error instanceof Error ? error.message : String(error) } }; }
     save.disabled = false;
     if (!res) return;
     if (res.status !== 200) return wrong.replaceChildren(problem(t, res));
@@ -361,7 +364,7 @@ const menu = screen("menu", (t) => t.sec_menu, (ctx, ui) => {
     const item = text({ "aria-label": t.drink_item, value: loc(x?.item) });
     const row = h("li", { class: "recipe-row" }, amount, unit, item,
       h("button", { class: "button button--quiet", type: "button", "aria-label": t.drink_row_remove, title: t.drink_row_remove, onclick: () => row.remove() }, "×"));
-    (row as any).value = () => ({ amount: amount.value === "" ? null : Number(amount.value), unit: unit.value || null, item: { en: item.value.trim() } });
+    reads(row, () => ({ amount: amount.value === "" ? null : Number(amount.value), unit: unit.value || null, item: { en: item.value.trim() } }));
     rows.append(row);
     return row;
   };
@@ -381,7 +384,7 @@ const menu = screen("menu", (t) => t.sec_menu, (ctx, ui) => {
             h("button", { class: "button button--quiet", type: "button", onclick: () => { const before = row.previousElementSibling; if (before) list.insertBefore(row, before); } }, t.drink_picture_up),
             h("button", { class: "button button--quiet", type: "button", onclick: () => { const after = row.nextElementSibling; if (after) list.insertBefore(after, row); } }, t.drink_picture_down),
             h("button", { class: "button button--quiet", type: "button", onclick: () => row.remove() }, t.drink_picture_remove))));
-      (row as any).value = () => ({ ...(p.shot ? { picture: p.shot } : { photo: p.photo }), alt: alt.value() });
+      reads(row, () => ({ ...(p.shot ? { picture: p.shot } : { photo: p.photo }), alt: alt.value() }));
       list.append(row);
     };
     for (const p of start) add({ photo: p.photo, src: photoSrc(p.photo), alt: p.alt });
@@ -402,7 +405,7 @@ const menu = screen("menu", (t) => t.sec_menu, (ctx, ui) => {
     return {
       el: h("div", { class: "field" }, h("span", { class: "field__label" }, t.drink_pictures), h("p", { class: "muted" }, t.drink_pictures_help), list, note,
         h("label", { class: "field" }, h("span", { class: "field__label" }, t.drink_picture_add), input)),
-      value: () => [...list.children].map((row) => (row as any).value()),
+      value: () => readRows(list),
     };
   };
 
@@ -431,7 +434,7 @@ const menu = screen("menu", (t) => t.sec_menu, (ctx, ui) => {
           ...(boxes.length ? boxes.map((b, i) => h("label", { class: "row__check" }, b.box, `${loc(seasons[i].name)} (${t.season_dates(dayShort(seasons[i].start, t), dayShort(seasons[i].end, t))})`)) : [h("p", { class: "muted" }, t.drink_seasons_none)])),
       ],
       submit: () => {
-        const ingredients = [...rows.children].map((row) => (row as any).value()).filter((x: any) => x.item.en || x.amount != null || x.unit);
+        const ingredients = readRows(rows).filter((x: any) => x.item.en || x.amount != null || x.unit);
         const steps = method.value.split("\n").map((s) => s.trim()).filter(Boolean).map((en) => ({ en }));
         const drink = { name: name.value, price_chf: price.value === "" ? null : Number(price.value), text: line.value(), experience: experience.value(), ingredients, method: steps };
         return api("POST", "drink", { ...(d ? { was: d.slug } : {}), drink, pictures: pictures.value(), seasons: boxes.filter((b) => b.box.checked).map((b) => b.slug) });
