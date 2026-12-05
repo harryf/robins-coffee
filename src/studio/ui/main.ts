@@ -111,7 +111,8 @@ function drawChanges() {
     }));
 
   if (waits) {
-    kids.push(h("p", { class: "muted" }, t.held_help(waits.pull.number), " ", h("a", { href: waits.pull.url, target: "_blank", rel: "noopener" }, t.see_pull)));
+    // The result of a publish in this run carries the same link further down: once is enough.
+    kids.push(h("p", { class: "muted" }, t.held_help(waits.pull.number), ...(state?.publish.result?.pull ? [] : [" ", h("a", { href: waits.pull.url, target: "_blank", rel: "noopener" }, t.see_pull)])));
     if (sent.length) kids.push(rows(sent, false));
     if (fresh.length) kids.push(h("h3", { class: "changes__title" }, t.fresh_title), h("p", { class: "changes__summary" }, describeChanges(fresh, t)), rows(fresh, true));
   } else if (!mine.length) kids.push(h("p", { class: "muted" }, t.changes_none));
