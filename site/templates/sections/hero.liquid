@@ -1,4 +1,4 @@
-{% comment %} hero: page (kicker, headline, headline_day, visit_title), home (hero_photo, hero_photo_day), photos, site, t, events_next, events_soon, events_url, menu. Under the headline, in both themes, the event-promo that site.js picks for tonight or tomorrow (none without JavaScript). Full-height photo with the headline; always light on dark (on-photo). By day (coffee) it shows hero_photo_day, headline_day and the way here; by night (cocktails) hero_photo, headline and what's on. Only the photo on show is loaded. The last sentence of a headline becomes the neon sign. {% endcomment %}
+{% comment %} hero: page (kicker, headline, headline_day, visit_title), home (hero_photo, hero_photo_day), photos, site, t, events_next, events_soon, events_url, menu. A calm first screen: the photo, a small line (on a phone the open state, then the kicker), the headline and one line under it. That line is the event-promo that site.js picks for tonight or tomorrow; when none shows (or without JavaScript) one button stands there: by night what's on, by day the way here. Full-height photo, text at its foot; always light on dark (on-photo). By day (coffee) it shows hero_photo_day and headline_day; by night (cocktails) hero_photo and headline. Only the photo on show is loaded. The last sentence of a headline becomes the neon sign. {% endcomment %}
 <section class="hero on-photo">
   <div class="hero__photo">
     {%- if home.hero_photo_day %}
@@ -9,14 +9,13 @@
     {%- endif %}
   </div>
   <div class="wrap hero__body">
-    <p class="eyebrow">{{ page.kicker }}</p>
+    <p class="eyebrow hero__kicker"><span class="hero__status">{% render 'components/open-pill', t: t %}</span>{{ page.kicker }}</p>
     {%- if page.headline_day %}
     <h1 class="hero__title" data-theme-only="night">{{ page.headline | neon_last | raw }}</h1>
     <h1 class="hero__title" data-theme-only="day">{{ page.headline_day | neon_last | raw }}</h1>
     {%- else %}
     <h1 class="hero__title">{{ page.headline | neon_last | raw }}</h1>
     {%- endif %}
-    <p class="hero__status">{% render 'components/open-pill', t: t %}</p>
     {%- if events_soon.size > 0 %}
     <div class="hero__promo" data-promos hidden>
       {%- for e in events_soon %}
@@ -30,13 +29,9 @@
       {%- else %}
       <a class="btn btn--neon" href="#visit">{{ page.visit_title }}</a>
       {%- endif %}
-      {%- if menu.drinks.size > 0 %}
-      <a class="btn" href="#menu">{{ t.hero_drinks }}</a>
-      {%- endif %}
     </p>
     <p class="hero__actions" data-theme-only="day">
       <a class="btn btn--neon" href="#visit">{{ page.visit_title }}</a>
-      <a class="btn" href="{{ site.phone | tel }}">{{ t.call }}</a>
     </p>
   </div>
 </section>
