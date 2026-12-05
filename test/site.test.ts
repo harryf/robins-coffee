@@ -18,6 +18,9 @@ const momentPhotos = [...new Bun.Glob("moments/*.jpg").scanSync({ cwd: SITE })];
 const photoPaths = [...momentPhotos, ...new Bun.Glob("photos/*.jpg").scanSync({ cwd: SITE })];
 const photos: Record<string, Photo> = Object.fromEntries(photoPaths.map((p) => [p, { width: 1200, height: 800, jpg: [{ w: 480, path: "photos/x-480.jpg" }], webp: [{ w: 480, path: "photos/x-480.webp" }] }]));
 const tokens = JSON.parse(files["data/tokens.json"]!);
+// The looks not chosen on 5 Dec 2026, stored outside the site. With them copied into `looks` the chooser comes back.
+const storedLooks = JSON.parse(await Bun.file(join(import.meta.dir, "..", "docs", "looks.json")).text()).looks as Record<string, any>;
+const withLooks = { ...tokens, looks: storedLooks };
 
 describe("renderer", () => {
   test("renders home in four languages plus the style guide", async () => {
@@ -544,12 +547,13 @@ describe("design tokens", () => {
       expect(`${theme} ${fg} on ${bg}: ${ratio >= 4.5}`).toBe(`${theme} ${fg} on ${bg}: true`);
     }
   });
-  test("every look meets WCAG AA on every declared pair, night and day, changes only known colours and is dark by day", () => {
+  test("every stored look meets WCAG AA on every declared pair, night and day, names every colour and is dark by day", () => {
+    expect(Object.keys(storedLooks).length).toBeGreaterThan(3);
     const names = Object.keys(tokens.color.night);
-    for (const [slug, look] of Object.entries(tokens.looks as Record<string, any>)) {
-      const colors = lookColors(tokens, slug);
+    for (const [slug, look] of Object.entries(storedLooks)) {
+      const colors = lookColors(withLooks, slug);
       for (const theme of ["night", "day"] as const) {
-        expect([slug, theme, Object.keys(look[theme]).filter((k) => !names.includes(k))]).toEqual([slug, theme, []]);
+        expect([slug, theme, Object.keys(look[theme]).sort()]).toEqual([slug, theme, [...names].sort()]);
         for (const [fg, bg] of tokens.contrast_pairs) expect(`${slug} ${theme} ${fg} on ${bg}: ${contrast(colors[theme][fg], colors[theme][bg]) >= 4.5}`).toBe(`${slug} ${theme} ${fg} on ${bg}: true`);
       }
       expect([slug, isDark(colors.day)]).toEqual([slug, true]);
@@ -557,25 +561,25 @@ describe("design tokens", () => {
     }
   });
   test("each look is a data-look block of the stylesheet, with its swatch for the chooser", () => {
-    const made = tokensCss(tokens);
-    for (const slug of Object.keys(tokens.looks)) {
+    const made = tokensCss(withLooks);
+    for (const slug of Object.keys(storedLooks)) {
       expect(made).toContain(`:root[data-look="${slug}"] {`);
       expect(made).toContain(`:root[data-look="${slug}"][data-theme="day"] {`);
       expect(made).toContain(`[data-swatch="${slug}"] {`);
     }
-    expect(tokensCss({ ...tokens, looks: {} })).not.toContain("data-look");
+    expect(tokensCss(tokens)).not.toContain("data-look");
   });
-  test("a review branch shows the chooser on every page: one button per look, Day and Night, hidden until JavaScript shows it", async () => {
-    const pages = await renderSite(files, { base: "/robins-coffee/", photos });
+  test("with looks to choose from, the chooser is on every page: one button per look, Day and Night, hidden until JavaScript shows it; the site as it is has none", async () => {
+    expect(tokens.looks).toEqual({});
+    const pages = await renderSite({ ...files, "data/tokens.json": JSON.stringify(withLooks) }, { base: "/robins-coffee/", photos });
     for (const out of ["index.html", "de/menu/index.html", "styleguide/index.html"]) {
       const html = pages.find((p) => p.out === out)!.html;
       expect(html).toMatch(/<aside class="looks"[^>]*data-looks hidden>/);
-      for (const slug of Object.keys(tokens.looks)) expect(html).toContain(`data-look-pick="${slug}"`);
+      for (const slug of Object.keys(storedLooks)) expect(html).toContain(`data-look-pick="${slug}"`);
       expect(html).toContain('data-looks-theme="day"');
       expect(html).toContain('localStorage.getItem("look")');
     }
-    const none = { ...files, "data/tokens.json": JSON.stringify({ ...tokens, looks: {} }) };
-    const plain = (await renderSite(none, { base: "/robins-coffee/", photos })).find((p) => p.out === "index.html")!.html;
+    const plain = (await renderSite(files, { base: "/robins-coffee/", photos })).find((p) => p.out === "index.html")!.html;
     expect(plain).not.toContain("data-looks");
     expect(plain).not.toContain('getItem("look")');
   });
@@ -587,7 +591,7 @@ describe("design tokens", () => {
     const raw = css.split("\n").filter((l) => /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(l));
     expect(raw).toEqual([]);
     expect(tokensCss(tokens)).toContain(".on-photo {");
-    expect(tokensCss(tokens)).toContain("--c-neon: #ff4fa8");
+    expect(tokensCss(tokens)).toContain("--c-neon: #f5f0e6");
   });
 });
 
@@ -613,7 +617,8 @@ describe("design system", () => {
   });
 
   test("every token the stylesheet uses exists, and every media query uses a breakpoint token", () => {
-    const made = tokensCss(tokens);
+    // The chooser's swatch colours exist only while there are looks to choose from.
+    const made = tokensCss(withLooks);
     for (const m of css.matchAll(/var\((--[a-z0-9-]+)\)/g)) if (!/^--(gap|scrim)$/.test(m[1]!)) expect(made).toContain(`  ${m[1]}: `);
     const points = Object.values(tokens.breakpoint as Record<string, string>).map(parseFloat);
     const used = [...css.matchAll(/@media[^{]*\{/g)].flatMap((m) => [...m[0].matchAll(/([\d.]+)rem/g)].map((x) => Number(x[1])));

@@ -66,4 +66,5 @@ Look at the result in a real browser at desktop and 390 px, in both themes (`?th
 | A change to an imported event | an entry in `site/data/event-overrides.yml`; never edit the import |
 | A form in the Studio | A route in `src/studio/content-api.ts` with its rules in `src/content.ts` and tests, a section in `src/studio/ui/content.ts`, its words in `src/studio/strings.ts` (English only: the Studio's screens are English), its texts through `english()` in `ui/content.ts` so the Mac translates them, and its phrase in `src/studio/describe.ts` |
 | Where a photo is cut | A line in `site/data/focus.yml`: `"photos/<name>.jpg": [across, down]`, both from 0 to 1 |
+| A look to compare with today's colours | An entry under `looks` in `tokens.json` (the five not chosen on 5 Dec 2026 are in `docs/looks.json`); a chooser bar then shows on every page. Never merge with `looks` filled (`docs/decisions/2026-12-05-looks.md`) |
 | A decision | `docs/decisions/<date>-<slug>.md`, short, and update `docs/spec.md` if it changes the plan |

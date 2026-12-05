@@ -39,7 +39,7 @@
         </tbody>
       </table>
       {%- elsif g == 'looks' %}
-      <p>The looks to choose between on this review branch, picked with the bar at the bottom of every page. A look names only the colours it changes; the rest are those of <code>color</code>. The number is the weakest of the declared text pairs (WCAG AA needs 4.5).</p>
+      <p>Looks to choose between, picked with a bar at the bottom of every page. There are none in normal times: the looks not chosen on 5 Dec 2026 are stored in <code>docs/looks.json</code>, and one copied into <code>looks</code> shows up here and in the bar. The number is the weakest of the declared text pairs (WCAG AA needs 4.5).</p>
       {%- for l in guide.looks %}
       <p class="eyebrow">{{ l.name }} (<code>?look={{ l.slug }}</code>)</p>
       <p>{{ l.note }}</p>
@@ -67,6 +67,7 @@
           {%- when 'tracking' %}<span class="sg-demo" style="letter-spacing: var(--tracking-{{ k }})">OLD TOWN</span>
           {%- when 'space' %}<span class="sg-demo sg-demo--bar" style="width: var(--space-{{ k }})"></span>
           {%- when 'radius' %}<span class="sg-demo sg-demo--box" style="border-radius: var(--radius-{{ k }})"></span>
+          {%- when 'band' %}<span class="sg-demo sg-demo--band"></span>
           {%- when 'border' %}<span class="sg-demo sg-demo--box" style="border-width: var(--border-{{ k }})"></span>
           {%- when 'shadow' %}<span class="sg-demo sg-demo--box" style="box-shadow: var(--shadow-{{ k }}) var(--c-neon)"></span>
           {%- when 'target' %}<span class="sg-demo sg-demo--box" style="width: var(--target-{{ k }}); height: var(--target-{{ k }})"></span>

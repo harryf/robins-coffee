@@ -310,12 +310,12 @@ a.event__thumb { cursor: zoom-in; }
 .site-footer__grid > div > * + * { margin-top: var(--space-3); }
 .site-footer a { color: var(--c-text); }
 
-/* checked band: a look may ask for it (`band` in tokens.json, 0rem for none). Two rows of
+/* checked band: the black and white squares of the bar, token `band.check` (0rem for none). Two rows of
    squares in the text and ground colours along the top of the footer and of a surface section. */
 .site-footer, .section--surface { position: relative; }
-.site-footer::before, .section--surface::before { content: ""; position: absolute; inset: 0 0 auto 0; height: var(--look-band); background: conic-gradient(var(--c-text) 90deg, var(--c-bg) 0 180deg, var(--c-text) 0 270deg, var(--c-bg) 0) 0 0 / var(--look-band) var(--look-band); }
+.site-footer::before, .section--surface::before { content: ""; position: absolute; inset: 0 0 auto 0; height: var(--band-check); background: conic-gradient(var(--c-text) 90deg, var(--c-bg) 0 180deg, var(--c-text) 0 270deg, var(--c-bg) 0) 0 0 / var(--band-check) var(--band-check); }
 
-/* looks: the chooser of a review branch, fixed to the bottom of every page. One button per
+/* looks: the chooser of a review branch (absent while `looks` in tokens.json is empty), fixed to the bottom of every page. One button per
    look, each with its ground, button and label colour as a swatch, then Day and Night. */
 .looks { position: fixed; inset: auto 0 0 0; z-index: var(--z-skip); padding: var(--space-2) var(--space-3); background: var(--c-surface); border-top: var(--border-thin) solid var(--c-line); box-shadow: var(--shadow-glow-card) var(--c-bg); font-size: var(--size-xs); }
 .looks__row { display: flex; align-items: center; gap: var(--space-2); }
@@ -413,6 +413,7 @@ h3.season__name { font-size: var(--size-lg); }
 .sg-demo { min-width: 0; overflow: hidden; white-space: nowrap; }
 .sg-demo--lines { white-space: normal; }
 .sg-demo--bar { height: 1rem; max-width: 100%; background: var(--c-neon); border-radius: var(--radius-sm); }
+.sg-demo--band { height: var(--band-check); background: conic-gradient(var(--c-text) 90deg, var(--c-bg) 0 180deg, var(--c-text) 0 270deg, var(--c-bg) 0) 0 0 / var(--band-check) var(--band-check); }
 .sg-demo--box { width: 3.5rem; height: 3.5rem; margin: var(--space-2); overflow: visible; background: var(--c-raised); border: var(--border-thin) solid var(--c-text); }
 .sg-table { width: 100%; max-width: var(--measure-form); border-collapse: collapse; font-size: var(--size-sm); }
 .sg-table th, .sg-table td { padding: var(--space-2) var(--space-3) var(--space-2) 0; text-align: left; vertical-align: top; border-bottom: var(--border-thin) dashed var(--c-line); }
