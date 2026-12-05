@@ -5,10 +5,7 @@
 # A close time at or before the open time means "after midnight" (02:00 = 2 am the
 # next morning). close: null means "until late".
 regular:
-  - days: [mo]
-    open: "16:30"
-    close: "00:00"
-  - days: [tu, we, th]
+  - days: [mo, tu, we, th]
     open: "16:00"
     close: "00:00"
   - days: [fr]
