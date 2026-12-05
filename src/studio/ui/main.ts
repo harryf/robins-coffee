@@ -83,16 +83,18 @@ function drawChanges() {
   const mine = list.filter((c) => c.publishable);
   const outside = list.filter((c) => !c.publishable);
   const running = !!state?.publish.running;
-  const kids: Kid[] = [h("h2", { class: "changes__title" }, t.changes_title)];
+  // A change that waits on GitHub is not "unpublished" again: only what is new since then can be sent.
+  const waits = state?.held?.state === "open" ? state.held : null;
+  const sent = waits ? mine.filter((c) => c.sent) : [];
+  const fresh = waits ? mine.filter((c) => !c.sent) : mine;
+  const kids: Kid[] = [h("h2", { class: "changes__title" }, waits ? t.held_title : t.changes_title)];
 
-  if (!mine.length) kids.push(h("p", { class: "muted" }, t.changes_none));
-  else {
-    kids.push(h("p", { class: "muted" }, t.changes_summary), h("p", { class: "changes__summary" }, describeChanges(mine, t)));
-    kids.push(h("ul", { class: "changes__list" }, ...mine.map((c) => {
+  const rows = (list: typeof mine, discardable: boolean) => h("ul", { class: "changes__list" }, ...list.map((c) => {
       const name = c.path.replace(/^site\//, "");
       const row = h("li", { class: "change" },
         h("div", { class: "change__text" }, h("span", { class: "change__what" }, describeChanges([c], t)), h("span", { class: "change__path" }, `${name} (${t[`status_${c.status}`]})`)),
       );
+      if (!discardable) return row;
       if (confirming === c.path) {
         row.append(h("div", { class: "change__confirm" },
           h("p", {}, t.discard_sure(name)),
@@ -106,17 +108,26 @@ function drawChanges() {
         ));
       } else row.append(h("button", { class: "button button--quiet", type: "button", disabled: running, onclick: () => { confirming = c.path; drawChanges(); } }, t.discard));
       return row;
-    })));
-  }
+    }));
+
+  if (waits) {
+    kids.push(h("p", { class: "muted" }, t.held_help(waits.pull.number), " ", h("a", { href: waits.pull.url, target: "_blank", rel: "noopener" }, t.see_pull)));
+    if (sent.length) kids.push(rows(sent, false));
+    if (fresh.length) kids.push(h("h3", { class: "changes__title" }, t.fresh_title), h("p", { class: "changes__summary" }, describeChanges(fresh, t)), rows(fresh, true));
+  } else if (!mine.length) kids.push(h("p", { class: "muted" }, t.changes_none));
+  else kids.push(h("p", { class: "muted" }, t.changes_summary), h("p", { class: "changes__summary" }, describeChanges(mine, t)), rows(mine, true));
+  if (state?.held?.state === "closed" && mine.length) kids.push(h("p", { class: "problem" }, t.held_closed(state.held.pull.number)));
 
   if (outside.length) kids.push(h("div", { class: "problem" }, h("h3", {}, t.outside_title), h("p", {}, t.outside_help), h("ul", {}, ...outside.map((c) => h("li", { class: "change__path" }, c.path)))));
 
-  kids.push(h("button", { class: "button button--primary changes__publish", type: "button", disabled: running || !mine.length || outside.length > 0, onclick: async () => {
+  // Nothing new since it was sent: no Publish to press twice, only a quiet way to try the last step again.
+  const again = !!waits && !fresh.length;
+  kids.push(h("button", { class: `button ${again ? "button--quiet" : "button--primary"} changes__publish`, type: "button", disabled: running || !mine.length || outside.length > 0, onclick: async () => {
     notice = null;
     const res = await api("POST", "publish");
     if (res.status !== 202 && res.data.reason !== "build") notice = t.fail_busy;
     await refresh();
-  } }, running ? t.publishing : t.publish));
+  } }, running ? t.publishing : again ? t.held_try : waits ? t.publish_more : t.publish));
 
   const pub = state?.publish;
   if (pub && (pub.running || pub.result)) {
@@ -125,7 +136,7 @@ function drawChanges() {
     kids.push(h("ol", { class: "steps" }, ...pub.steps.map((step, i) => h("li", { class: i === pub.steps.length - 1 && pub.running ? "steps__now" : "steps__done" }, t[`step_${step}`]))));
     const result = pub.result;
     if (result?.ok) {
-      kids.push(h("p", { class: "ok", role: "status" }, result.state === "live" ? t.done_live : t.done_waiting, pub.started && pub.ended ? ` ${t.publish_took(clock(pub.ended - pub.started))}` : ""));
+      kids.push(h("p", { class: "ok", role: "status" }, result.state === "live" ? t.done_live : t.done_waiting(result.detail ?? ""), pub.started && pub.ended ? ` ${t.publish_took(clock(pub.ended - pub.started))}` : ""));
       if (result.syncProblem) kids.push(h("p", { class: "problem" }, t.done_sync_note(result.syncProblem)));
     } else if (result) kids.push(h("p", { class: "problem", role: "alert" }, failText(result)));
     if (result?.pull) kids.push(h("p", {}, h("a", { href: result.pull.url, target: "_blank", rel: "noopener" }, `${t.see_pull} (#${result.pull.number})`)));

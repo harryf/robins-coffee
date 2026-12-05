@@ -2,6 +2,14 @@
 
 The newest version comes first. Each version says what changed for the person using the Studio.
 
+## 0.12.3
+
+5 December 2026
+
+- Publish now goes all the way to the live site for everyone whose key may write, not only for Harry. Nobody has to say yes on GitHub any more.
+- A change that was sent but is not live yet is no longer listed as unpublished. The panel says "Sent, not live yet", and Publish comes back only for what you change after that ("Publish these too").
+- The Studio looks each minute whether a waiting change went live, says so, and brings this Mac back to the newest version by itself.
+
 ## 0.12.2
 
 5 December 2026

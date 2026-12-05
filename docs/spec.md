@@ -215,7 +215,7 @@ An installable web app at `/edit/`. People sign in with GitHub, edit forms, see 
 
 - `main` takes changes only by pull request with a green build; force pushes and deletion are blocked; squash merge only.
 - `.github/CODEOWNERS` lists the approvers. Today that is Harry. Elias joins as the second approver once he has a GitHub account.
-- GitHub does not let an author approve their own pull request. Until there are two approvers the rule asks for zero approvals and the owner may bypass; the day Elias is added it goes to one approval with code owner review. Recorded in `decisions/`.
+- GitHub does not let an author approve their own pull request. The rule asks for zero approvals. Since 5 December 2026 that is the plan, not a stopgap: Elias publishes from the Studio without a yes from Harry (`decisions/2026-12-05-direct-publish.md`).
 - No automation commits to `main`. Imported events are fetched at build time for that reason.
 - Secrets live in Actions and Cloudflare, never in the repository.
 

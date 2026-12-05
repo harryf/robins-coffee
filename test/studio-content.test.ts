@@ -845,7 +845,7 @@ describe("studio screens: the server", () => {
     const done = await call("POST", "restore", { sha: old });
     expect(await done.json()).toEqual({ ok: true, changed: 1, back: 0, removed: 0 });
     expect(readFileSync(join(root, "site/data/hours.yml"), "utf8")).not.toContain("06:45");
-    expect((await state()).changes).toEqual([{ path: "site/data/hours.yml", status: "modified", publishable: true }]);
+    expect((await state()).changes).toEqual([{ path: "site/data/hours.yml", status: "modified", publishable: true, sent: false }]);
     expect(sh(root, "rev-parse", "HEAD")).toBe(head);
     expect(sh(root, "diff", "--cached", "--name-only")).toBe("");
     await studio.settled();

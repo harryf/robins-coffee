@@ -108,6 +108,8 @@ export function studioGit(root: string, options: GitOptions) {
     switchTo: async (branch) => void (await run(["switch", "--quiet", branch])),
     fastForwardMain: async () => void (await run(["merge", "--quiet", "--ff-only", MAIN_REF])),
     deleteBranch: async (name) => void (await run(["branch", "--quiet", "-D", name])),
+    // A fetch from the folder itself: git moves a branch that is not checked out only forward.
+    catchUpMain: async () => void (await run(["fetch", "--quiet", ".", `${MAIN_REF}:refs/heads/main`])),
   };
 
   const history = async (): Promise<HistoryEntry[]> => {

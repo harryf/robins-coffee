@@ -23,7 +23,7 @@ import { studioGit, type StudioGit } from "./git";
 import { knownHost, previewFile, previewOrigin, refuseApi, safeEditPath, studioHostOnly, studioOrigin, type Self, previewHostOnly } from "./guard";
 import { isKeyName, keychain, KEY_NAMES, validKey, type Keychain } from "./keychain";
 import { preview as makePreview, type BuildState } from "./preview";
-import { publish, type PublishGitHub, type PublishResult, type Step } from "./publish";
+import { publish, settle, type PublishGitHub, type PublishResult, type PullRef, type Step } from "./publish";
 import { STRINGS } from "./strings";
 
 export const DEFAULT_PORT = 4750;
@@ -68,7 +68,10 @@ export type StudioOptions = {
 export type StudioState = {
   build: BuildState;
   branch: string;
-  changes: (FileChange & { publishable: boolean })[];
+  /** `sent`: recorded on the edit branch and not touched since, so GitHub has it already. */
+  changes: (FileChange & { publishable: boolean; sent: boolean })[];
+  /** A change that was sent and is not live: it waits on GitHub (open) or was turned down there (closed). */
+  held: { state: "open" | "closed"; pull: PullRef } | null;
   keys: Record<string, boolean> | null;
   /** `started` is when the running or the last publish began, in milliseconds, so the screen can count. */
   publish: { running: boolean; steps: Step[]; result: PublishResult | null; started?: number; ended?: number };
@@ -146,6 +149,8 @@ export async function startStudio(options: StudioOptions) {
   let publishing: StudioState["publish"] = { running: false, steps: [], result: null };
   /** True between a Publish request and the start of its run, so a second request cannot slip in while the build settles. */
   let starting = false;
+  let held: StudioState["held"] = null;
+  let looking: Promise<void> | null = null;
 
   /** What a list file gained and lost, which its path alone cannot say. */
   async function withHints(changes: FileChange[]): Promise<FileChange[]> {
@@ -184,11 +189,15 @@ export async function startStudio(options: StudioOptions) {
   }
 
   async function state(): Promise<StudioState> {
+    const branch = await git.branch().catch(() => "");
+    const onEdit = branch.startsWith("edit/");
+    const fresh = new Set(onEdit ? (await git.uncommitted().catch(() => [])).map((c) => c.path) : []);
     const has = await Promise.all(KEY_NAMES.map((name) => keys.has(name))).then((found) => Object.fromEntries(KEY_NAMES.map((name, i) => [name, found[i]!])), () => null);
     return {
       build: site_.state(),
-      branch: await git.branch().catch(() => ""),
-      changes: (await hinted.changes().catch(() => [])).map((c) => ({ ...c, publishable: inEditScope(c.path) })),
+      branch,
+      changes: (await hinted.changes().catch(() => [])).map((c) => ({ ...c, publishable: inEditScope(c.path), sent: onEdit && !fresh.has(c.path) })),
+      held,
       keys: has,
       publish: publishing,
       preview: previewOrigin(self) + "/",
@@ -205,6 +214,36 @@ export async function startStudio(options: StudioOptions) {
       : { ok: false, reason: "no_key" };
     publishing = { running: false, steps: publishing.steps, result, started: publishing.started, ended: Date.now() };
     send("state");
+    void look();
+  }
+
+  /**
+   * What became of a change that was sent and is not live: asked of GitHub at start, after
+   * every publish and each minute while the folder is on an edit branch. A merged one
+   * brings the folder back to main. Never while a publish runs, and a publish waits for it.
+   */
+  function look(): Promise<void> {
+    if (looking) return looking;
+    looking = (async () => {
+      if (publishing.running || starting) return;
+      const before = JSON.stringify(held);
+      if (!(await git.branch()).startsWith("edit/")) held = null;
+      else {
+        const token = await keys.read("github").catch(() => null);
+        if (!token) return;
+        const found = await settle({ git, github: makeGitHub(repo, token) });
+        if (found.state === "landed") {
+          held = null;
+          publishing = { running: false, steps: [], result: { ok: true, state: "live", description: found.title, pull: found.pull } };
+          send("state");
+          void site_.build();
+          return;
+        }
+        held = found.state === "open" || found.state === "closed" ? { state: found.state, pull: found.pull } : null;
+      }
+      if (JSON.stringify(held) !== before) send("state");
+    })().catch(() => undefined).finally(() => { looking = null; });
+    return looking;
   }
 
   async function write(path: string, data: string | Uint8Array) {
@@ -293,6 +332,8 @@ export async function startStudio(options: StudioOptions) {
       case "POST publish":
         if (publishing.running || starting) return json({ ok: false, reason: "busy" }, 409);
         starting = true;
+        // A look that is under way may be moving the folder back to main: it ends first.
+        await looking;
         // What does not build here would fail the check on GitHub too: say so now, not in five minutes.
         await site_.settled().finally(() => { starting = false; });
         if (site_.state().status !== "ok") {
@@ -424,6 +465,9 @@ export async function startStudio(options: StudioOptions) {
 
   const firstBuild = site_.start();
   if (options.fetchOnStart) void git.fetchMain().then(() => send("state"), () => undefined);
+  // Offline (tests, no network) nothing asks GitHub by itself.
+  const watch = options.fetchOnStart ? setInterval(() => void look(), 60_000) : null;
+  if (options.fetchOnStart) void look();
 
   return {
     port: self.port,
@@ -438,8 +482,11 @@ export async function startStudio(options: StudioOptions) {
       while (publishing.running) await Bun.sleep(20);
       return publishing.result;
     },
+    /** Ask GitHub now what became of a sent change. */
+    look,
     async stop() {
       clearInterval(alive);
+      if (watch) clearInterval(watch);
       site_.stop();
       for (const client of clients) {
         try {

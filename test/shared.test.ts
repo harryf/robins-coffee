@@ -121,7 +121,7 @@ describe("GitHub calls of Publish", () => {
 
   test("access says who and whether they may write; a bad token is said plainly", async () => {
     const ok = fake({ "GET https://api.github.com/user": { body: { login: "elias" } }, [`GET ${R}`]: { body: { permissions: { push: true } } } });
-    expect(await github("o/r", "t", ok.doFetch).access()).toEqual({ login: "elias", canWrite: true, owner: false });
+    expect(await github("o/r", "t", ok.doFetch).access()).toEqual({ login: "elias", canWrite: true });
     expect(ok.calls.every((c) => c.auth === "Bearer t" && c.url.startsWith("https://api.github.com/") && !c.url.includes("Bearer"))).toBe(true);
     const bad = fake({ "GET https://api.github.com/user": { status: 401, body: { message: "Bad credentials" } } });
     const err = await github("o/r", "t", bad.doFetch).access().catch((e) => e);

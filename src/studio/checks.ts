@@ -19,6 +19,7 @@ export function studioGitHub(repo: string, token: string, doFetch: typeof fetch 
   return {
     access: () => base.access(),
     editPulls: () => base.editPulls(),
+    pullOf: (branch) => base.pullOf(branch),
     openPull: (branch, into, title, body) => base.openPull(branch, into, title, body),
     publish: (n, branch, sha) => base.publish(n, branch, sha),
     async check(sha) {
