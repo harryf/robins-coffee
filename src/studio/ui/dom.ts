@@ -18,6 +18,25 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<s
   return el;
 }
 
+/**
+ * What a row of a form holds, kept beside the element and never on it: an element has
+ * properties of its own (the `value` of a list item is its number), and a function put
+ * there is thrown away without a word.
+ */
+const readers = new WeakMap<object, () => unknown>();
+export function reads<E extends object>(row: E, read: () => unknown): E {
+  readers.set(row, read);
+  return row;
+}
+/** What every row under a list holds, in order. A row without a reader is a mistake and says so. */
+export function readRows(list: { children: ArrayLike<object> }): any[] {
+  return Array.from(list.children, (row) => {
+    const read = readers.get(row);
+    if (!read) throw new Error("a row of the form cannot be read");
+    return read();
+  });
+}
+
 export type Api = (method: string, path: string, body?: unknown) => Promise<{ status: number; data: any }>;
 
 /** What a section gets to work with. */

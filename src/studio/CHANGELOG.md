@@ -2,6 +2,13 @@
 
 The newest version comes first. Each version says what changed for the person using the Studio.
 
+## 0.12.1
+
+5 December 2026
+
+- Fixed: Save did nothing on a drink that has a picture or an ingredient row. So a drink could not be moved to another season, and its recipe could not be saved.
+- If a form ever fails to save again, it now says so under its fields. Save can be pressed again.
+
 ## 0.12.0
 
 21 November 2026
