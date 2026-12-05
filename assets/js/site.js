@@ -187,6 +187,9 @@
       more.hidden = false;
     }
     promo.hidden = box.hidden = false;
+    // The line is the way in, so the hero's own button steps aside.
+    var hero = box.closest(".hero");
+    if (hero) hero.classList.add("has-promo");
   });
 
   // 404 page: when the address names a language, that language's block goes first.

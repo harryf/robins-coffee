@@ -22,10 +22,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0b0a" data-night="#0c0b0a" data-day="#1b110b">
 <link rel="icon" href="/robins-coffee/favicon.ico" sizes="32x32">
-<link rel="icon" type="image/png" sizes="192x192" href="/robins-coffee/assets/icons/icon-192.png?v=2givtsil">
-<link rel="apple-touch-icon" href="/robins-coffee/assets/icons/apple-touch-icon.png?v=2givtsil">
+<link rel="icon" type="image/png" sizes="192x192" href="/robins-coffee/assets/icons/icon-192.png?v=2e240p92">
+<link rel="apple-touch-icon" href="/robins-coffee/assets/icons/apple-touch-icon.png?v=2e240p92">
 <link rel="preload" href="/robins-coffee/assets/fonts/alfa-slab-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/robins-coffee/assets/site.css?v=2givtsil">
+<link rel="stylesheet" href="/robins-coffee/assets/site.css?v=2e240p92">
 <script>
 // Day or night: the page follows the Zürich clock, like the bar does (coffee colours
 // by day, cocktail colours at night). The switch in the header overrules the clock for
@@ -53,8 +53,8 @@
 <header class="site-header">
   <div class="wrap site-header__row">
     <a class="brand" href="/robins-coffee/" aria-label="ROBIN&#39;s Bar &amp; Coffee">
-      <img class="brand__mark theme-invert" src="/robins-coffee/assets/brand/logo-roundel-white.png?v=2givtsil" alt="" width="44" height="44">
-      <img class="brand__word theme-invert" src="/robins-coffee/assets/brand/wordmark-white.png?v=2givtsil" alt="ROBIN&#39;s" width="117" height="40">
+      <img class="brand__mark theme-invert" src="/robins-coffee/assets/brand/logo-roundel-white.png?v=2e240p92" alt="" width="44" height="44">
+      <img class="brand__word theme-invert" src="/robins-coffee/assets/brand/wordmark-white.png?v=2e240p92" alt="ROBIN&#39;s" width="117" height="40">
     </a>
     <nav class="site-nav" aria-label="ROBIN&#39;s">
       <a class="nav-link" href="/robins-coffee/events/">
@@ -619,7 +619,7 @@
     </article>
     <article class="sg-entry" data-sg="components/event-promo" id="sg-event-promo">
       <h3 class="h-lg"><code>components/event-promo</code></h3>
-      <p class="sg-entry__doc">event-promo: e (an event view), t, events_url, when (optional: the label, for a fixed example such as the style guide&#39;s). The hero&#39;s &#34;Tonight&#34;, &#34;Today&#34; or &#34;Tomorrow&#34; sign for one event: label, name, time and the way in (tickets, or the pill that says people can just come), plus &#34;and N more&#34; for a busy day. The build writes one per event of the next days, hidden; site.js shows the one the Zürich clock picks and fills in the label and the count (when.js). Without JavaScript none shows, so a page never says &#34;tonight&#34; about the wrong night.</p>
+      <p class="sg-entry__doc">event-promo: e (an event view), t, events_url, when (optional: the label, for a fixed example such as the style guide&#39;s). The hero&#39;s &#34;Tonight&#34;, &#34;Today&#34; or &#34;Tomorrow&#34; line for one event, quiet and without a frame: label, name, time and the way in (a tickets link, or the words that say people can just come), plus &#34;and N more&#34; for a busy day. The build writes one per event of the next days, hidden; site.js shows the one the Zürich clock picks and fills in the label and the count (when.js). Without JavaScript none shows, so a page never says &#34;tonight&#34; about the wrong night.</p>
       <p>On the home page it sits on the hero photo; here it is shown on the same dark ground, once with each label the clock can give.</p>
       <div class="on-photo sg-on-photo sg-group">
         
@@ -630,7 +630,7 @@
     <span class="promo__time">19:00</span>
     <a class="promo__more" href="/robins-coffee/events/" data-promo-more hidden></a>
   </p>
-  <a class="btn btn--neon promo__go" href="https://inyourfacecomedy.ch/go/?show=pulpnonfiction&amp;utm_source=robins&amp;utm_medium=referral&amp;utm_campaign=website" rel="noopener" aria-label="Tickets: Pulp Non-Fiction, Sun 6 Dec, 19:00">Tickets</a>
+  <a class="promo__go" href="https://inyourfacecomedy.ch/go/?show=pulpnonfiction&amp;utm_source=robins&amp;utm_medium=referral&amp;utm_campaign=website" rel="noopener" aria-label="Tickets: Pulp Non-Fiction, Sun 6 Dec, 19:00">Tickets</a>
 </div>
 
         
@@ -641,7 +641,7 @@
     <span class="promo__time">20:00</span>
     <a class="promo__more" href="/robins-coffee/events/" data-promo-more hidden></a>
   </p>
-  <a class="btn btn--neon promo__go" href="https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&amp;utm_source=robins&amp;utm_medium=referral&amp;utm_campaign=website" rel="noopener" aria-label="Tickets: Jokes, Jokes, Jokes, Tue 8 Dec, 20:00">Tickets</a>
+  <a class="promo__go" href="https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&amp;utm_source=robins&amp;utm_medium=referral&amp;utm_campaign=website" rel="noopener" aria-label="Tickets: Jokes, Jokes, Jokes, Tue 8 Dec, 20:00">Tickets</a>
 </div>
 
         
@@ -651,7 +651,7 @@
     <a class="promo__name" href="/robins-coffee/events/">Beer Pong</a>
     <a class="promo__more" href="/robins-coffee/events/" data-promo-more hidden></a>
   </p>
-  <p class="promo__go"><span class="pill pill--walkin">Just come by</span></p>
+  <p class="promo__go promo__go--walkin">Just come by</p>
 </div>
 
       </div>
@@ -898,7 +898,7 @@
 
 <section class="section section--surface" id="about">
   <div class="wrap about">
-    <img class="about__roundel theme-invert" src="/robins-coffee/assets/brand/logo-roundel-white.png?v=2givtsil" alt="" width="173" height="173" loading="lazy">
+    <img class="about__roundel theme-invert" src="/robins-coffee/assets/brand/logo-roundel-white.png?v=2e240p92" alt="" width="173" height="173" loading="lazy">
     <div class="prose">
       <h2 class="h-xl">Stay a while</h2>
       <p>ROBIN&#39;s coffee was established in 2022 by Dennis Cobarrubias and the Sallahi family.</p>
@@ -1086,7 +1086,7 @@
 
 <div class="wrap sg-entry sg-entry--section" data-sg="sections/hero" id="sg-section-hero">
   <h3 class="h-lg"><code>sections/hero</code></h3>
-  <p class="sg-entry__doc">hero: page (kicker, headline, headline_day, visit_title), home (hero_photo, hero_photo_day), photos, site, t, events_next, events_soon, events_url, menu. Under the headline, in both themes, the event-promo that site.js picks for tonight or tomorrow (none without JavaScript). Full-height photo with the headline; always light on dark (on-photo). By day (coffee) it shows hero_photo_day, headline_day and the way here; by night (cocktails) hero_photo, headline and what&#39;s on. Only the photo on show is loaded. The last sentence of a headline becomes the neon sign.</p>
+  <p class="sg-entry__doc">hero: page (kicker, headline, headline_day, visit_title), home (hero_photo, hero_photo_day), photos, site, t, events_next, events_soon, events_url, menu. A calm first screen: the photo, a small line (on a phone the open state, then the kicker), the headline and one line under it. That line is the event-promo that site.js picks for tonight or tomorrow; when none shows (or without JavaScript) one button stands there: by night what&#39;s on, by day the way here. Full-height photo, text at its foot; always light on dark (on-photo). By day (coffee) it shows hero_photo_day and headline_day; by night (cocktails) hero_photo and headline. Only the photo on show is loaded. The last sentence of a headline becomes the neon sign.</p>
 </div>
 
 
@@ -1106,19 +1106,16 @@
 </div>
   </div>
   <div class="wrap hero__body">
-    <p class="eyebrow">Zürich Old Town, since 2022</p>
+    <p class="eyebrow hero__kicker"><span class="hero__status">
+<span class="pill" data-open-pill hidden><span class="pill__dot" aria-hidden="true"></span><span data-open-text></span></span>
+</span>Zürich Old Town</p>
     <h1 class="hero__title" data-theme-only="night">Nothing to do in Zürich tonight? <span class="neon-word">Now there is.</span></h1>
     <h1 class="hero__title" data-theme-only="day">Need a quiet hour in the Old Town? <span class="neon-word">Pull up a chair.</span></h1>
-    <p class="hero__status">
-<span class="pill" data-open-pill hidden><span class="pill__dot" aria-hidden="true"></span><span data-open-text></span></span>
-</p>
     <p class="hero__actions" data-theme-only="night">
       <a class="btn btn--neon" href="#events">What&#39;s on</a>
-      <a class="btn" href="#menu">The cocktails</a>
     </p>
     <p class="hero__actions" data-theme-only="day">
       <a class="btn btn--neon" href="#visit">Find us</a>
-      <a class="btn" href="tel:+41442536202">Call</a>
     </p>
   </div>
 </section>
@@ -1356,7 +1353,7 @@
 <footer class="site-footer">
   <div class="wrap site-footer__grid">
     <div>
-      <img class="theme-invert" src="/robins-coffee/assets/brand/wordmark-white.png?v=2givtsil" alt="ROBIN&#39;s" width="146" height="50" loading="lazy">
+      <img class="theme-invert" src="/robins-coffee/assets/brand/wordmark-white.png?v=2e240p92" alt="ROBIN&#39;s" width="146" height="50" loading="lazy">
       <p>Zähringerstrasse 33<br>8001 Zürich</p>
     </div>
     <div>
@@ -1380,7 +1377,7 @@
 
 <script type="application/json" id="hours-data">{"regular":[{"days":["mo","tu","we","th"],"open":"16:00","close":"00:00"},{"days":["fr"],"open":"16:00","close":"02:00"},{"days":["sa"],"open":"10:00","close":"02:00"},{"days":["su"],"open":"10:00","close":"00:00"}],"exceptions":[]}</script>
 <script type="application/json" id="i18n-data">{"nav_home":"Home","open_now":"Open now","opens_at":"Opens {time}","until_late":"until late","closed_today":"Closed today","closed":"Closed","og_locale":"en_GB","notfound_title":"This page is not here","notfound_text":"The address may be old or mistyped. The bar is still where it always was.","notfound_home":"To the home page","hours":"Opening hours","address":"Address","contact":"Contact","call":"Call","email":"Email","map":"Open in Google Maps","instagram":"Instagram","skip":"Skip to content","lang_name":"English","lang_menu":"Language","days":{"mo":"Monday","tu":"Tuesday","we":"Wednesday","th":"Thursday","fr":"Friday","sa":"Saturday","su":"Sunday"},"days_short":{"mo":"Mon","tu":"Tue","we":"Wed","th":"Thu","fr":"Fri","sa":"Sat","su":"Sun"},"range_sep":" to ","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"months_short":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"date_short":"{day} {month} {year}","date_event":"{weekday} {day} {month}","nav_events":"What's on","nav_gallery":"Moments","nav_menu":"Menu","gallery_all":"All photos","gallery_loose":"More from the bar","photo_enlarge":"View larger","lightbox_label":"Photo viewer","lightbox_close":"Close","lightbox_prev":"Previous photo","lightbox_next":"Next photo","events_title":"What's on","events_all":"See everything on","today":"Today","tonight":"Tonight","tomorrow":"Tomorrow","events_week":"This week","promo_more_one":"and one more","promo_more":"and {n} more","event_poster":"Poster for {name}","price_from":"Tickets from CHF {price}.","price_some_free":"Some shows are free.","hero_whats_on":"What's on","hero_drinks":"The cocktails","events_none":"Nothing is announced right now. Come by anyway.","events_subscribe":"Add all events to your calendar","tickets":"Tickets","event_walk_in":"Just come by","menu_title":"On the menu","menu_all":"The whole menu and every season","menu_seasons_other":"Other seasons","season_now":"On the menu now","season_past":"Was on the menu","season_upcoming":"Coming soon","drink_experience":"What it is like","drink_ingredients":"What goes in","drink_method":"How to make it","drink_photos":"Photos","drink_seasons":"On the menu in","drink_back":"Back to the menu","drink_page_title":"{name}, a cocktail at {bar} in {city}","amount_decimal":".","units":{"cl":["cl","cl"],"ml":["ml","ml"],"g":["g","g"],"dash":["dash","dashes"],"drop":["drop","drops"],"barspoon":["bar spoon","bar spoons"],"piece":["piece","pieces"]},"free_entry":"Free entry","event_languages":{"en":"","de":"in German","it":"in Italian","fr":"in French","es":"in Spanish"},"open_until":"Open until {time}","ticker_pause":"Pause the moving text","theme_switch":"Night colours","looks_title":"Colours to choose","looks_day":"Day","looks_night":"Night","google_rating":"{value} out of 5 on Google, from {count} reviews","contact_title":"Write to us","form_name":"Name","form_phone":"Phone","form_message":"Message","form_optional":"optional","form_send":"Write the email","form_hint":"This opens your email app with the message ready to send to {email}.","form_subject":"Message from the website","ticker":["Coffee","Cocktails","Comedy","Live Music","Chess","Zähringerstrasse 33","Zürich Old Town"]}</script>
-<script src="/robins-coffee/assets/js/when.js?v=2givtsil" defer></script>
-<script src="/robins-coffee/assets/js/site.js?v=2givtsil" defer></script>
+<script src="/robins-coffee/assets/js/when.js?v=2e240p92" defer></script>
+<script src="/robins-coffee/assets/js/site.js?v=2e240p92" defer></script>
 </body>
 </html>
