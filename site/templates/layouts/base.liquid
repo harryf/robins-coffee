@@ -78,6 +78,21 @@
   } catch (e) {}
 })();
 </script>
+{%- if looks.size > 0 %}
+<script>
+// A review branch: the look picked in the chooser at the bottom of the page (kept in
+// localStorage), or the one named by ?look=<slug>, before first paint.
+(function () {
+  try {
+    var known = {{ looks | map: "slug" | json | raw }};
+    var want = new URLSearchParams(location.search).get("look");
+    if (known.indexOf(want) < 0) want = localStorage.getItem("look");
+    else localStorage.setItem("look", want);
+    if (known.indexOf(want) >= 0) document.documentElement.dataset.look = want;
+  } catch (e) {}
+})();
+</script>
+{%- endif %}
 <script type="application/ld+json">{{ json_ld | json | raw }}</script>
 </head>
 <body>
@@ -88,6 +103,7 @@
 {% block content %}{% endblock %}
 </main>
 {% render 'components/footer', site: site, t: t, hours_rows: hours_rows %}
+{% if looks.size > 0 %}{% render 'components/looks', looks: looks, t: t %}{% endif %}
 <script type="application/json" id="hours-data">{{ hours | json | raw }}</script>
 <script type="application/json" id="i18n-data">{{ t | json | raw }}</script>
 <script src="{{ '/assets/js/when.js' | asset }}" defer></script>

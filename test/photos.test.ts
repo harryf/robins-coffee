@@ -124,7 +124,7 @@ describe("photo review page", () => {
 
   test("it is one self-contained page in the site's tokens that saves robins-selection.json", async () => {
     const page = await html();
-    expect(page).toContain("--c-neon: #ff4fa8");
+    expect(page).toContain("--c-neon: #f5f0e6");
     expect(page).toContain("robins-selection.json");
     expect(page).toContain("localStorage");
     expect(page).not.toMatch(/<link[^>]+stylesheet|<script[^>]+src=/);

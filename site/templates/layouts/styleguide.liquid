@@ -38,6 +38,20 @@
           {%- endfor %}
         </tbody>
       </table>
+      {%- elsif g == 'looks' %}
+      <p>Looks to choose between, picked with a bar at the bottom of every page. There are none in normal times: the looks not chosen on 5 Dec 2026 are stored in <code>docs/looks.json</code>, and one copied into <code>looks</code> shows up here and in the bar. The number is the weakest of the declared text pairs (WCAG AA needs 4.5).</p>
+      {%- for l in guide.looks %}
+      <p class="eyebrow">{{ l.name }} (<code>?look={{ l.slug }}</code>)</p>
+      <p>{{ l.note }}</p>
+      {%- for th in l.themes %}
+      <p><code>{{ th.theme }}</code>, weakest pair {{ th.lowest }}</p>
+      <div class="sg-swatches">
+        {%- for c in th.colors %}
+        <div class="sg-swatch"><span style="background: {{ c[1] }}"></span><code>{{ c[0] }}</code><code>{{ c[1] }}</code></div>
+        {%- endfor %}
+      </div>
+      {%- endfor %}
+      {%- endfor %}
       {%- else %}
       <div class="sg-tokens">
         {%- for tok in group[1] %}
@@ -53,6 +67,7 @@
           {%- when 'tracking' %}<span class="sg-demo" style="letter-spacing: var(--tracking-{{ k }})">OLD TOWN</span>
           {%- when 'space' %}<span class="sg-demo sg-demo--bar" style="width: var(--space-{{ k }})"></span>
           {%- when 'radius' %}<span class="sg-demo sg-demo--box" style="border-radius: var(--radius-{{ k }})"></span>
+          {%- when 'band' %}<span class="sg-demo sg-demo--band"></span>
           {%- when 'border' %}<span class="sg-demo sg-demo--box" style="border-width: var(--border-{{ k }})"></span>
           {%- when 'shadow' %}<span class="sg-demo sg-demo--box" style="box-shadow: var(--shadow-{{ k }}) var(--c-neon)"></span>
           {%- when 'target' %}<span class="sg-demo sg-demo--box" style="width: var(--target-{{ k }}); height: var(--target-{{ k }})"></span>
@@ -122,6 +137,8 @@
         {%- endfor %}
       </div>
       {%- if events_next.size == 0 %}<p>No event is announced right now, so there is nothing to promote.</p>{% endif %}
+      {%- when 'looks' %}
+      <p>At the bottom of this page, on every page of a review branch.</p>
       {%- when 'footer' %}
       <p>At the bottom of this page.</p>
       {%- when 'header' %}

@@ -1,0 +1,16 @@
+{% comment %} looks: looks (slug, name and note of every look in tokens.json), t. The chooser of a review branch: a bar fixed to the bottom of every page with one button per look (its three dots are the look's ground, button and label colour) and Day and Night. site.js shows it, sets `data-look` on the root and keeps the choice (localStorage `look`; `?look=<slug>` in the address overrules); the head script in base.liquid sets the look before the first paint. The first button folds the bar away. Absent without JavaScript. It goes when a look is chosen: that look's colours move into `color` and `looks` is emptied. {% endcomment %}
+<aside class="looks" aria-label="{{ t.looks_title }}" data-looks hidden>
+  <div class="looks__row">
+    <button class="looks__fold" type="button" aria-expanded="true" data-looks-fold>{{ t.looks_title }}</button>
+    <div class="looks__list">
+      {%- for l in looks %}
+      <button class="looks__look" type="button" aria-pressed="false" data-look-pick="{{ l.slug }}" data-note="{{ l.note }}"><span class="looks__swatch" data-swatch="{{ l.slug }}" aria-hidden="true"><i></i><i></i></span>{{ l.name }}</button>
+      {%- endfor %}
+    </div>
+    <div class="looks__themes">
+      <button class="looks__theme" type="button" aria-pressed="false" data-looks-theme="day">{{ t.looks_day }}</button>
+      <button class="looks__theme" type="button" aria-pressed="false" data-looks-theme="night">{{ t.looks_night }}</button>
+    </div>
+  </div>
+  <p class="looks__note" data-looks-note></p>
+</aside>
