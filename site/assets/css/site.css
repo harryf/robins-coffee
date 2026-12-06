@@ -140,6 +140,8 @@ main > :first-child:not(.hero) { padding-top: var(--space-24); }
 .hours__open, .hours__closed { text-align: end; }
 .hours__closed { grid-column: 1 / -1; }
 .hours__close { white-space: pre; }
+/* On the narrowest phones the days get their own line, so no label breaks into three. */
+@media (max-width: 22.4rem) { .hours dt { grid-column: 1 / -1; } }
 .hours__row:last-child { border-bottom: 0; }
 .hours dt { font-weight: var(--weight-bold); }
 
