@@ -10,14 +10,17 @@
 //
 // Rules this file holds:
 // - only on main: an edit/ branch belongs to `settle` in publish.ts;
-// - nothing moves when the incoming commits touch a file outside inEditScope: that is
-//   the Studio's own code, which is updated only at start (update.ts);
+// - nothing moves when the incoming commits touch a file that is neither content
+//   (inEditScope) nor paperwork (isPaperwork: docs, tests, workflows): that is the
+//   Studio's own code, which is updated only at start (update.ts);
+// - paperwork comes in with the fast-forward and is never merged or written by hand: when
+//   a paperwork file was also changed in this folder nothing moves, as for code;
 // - nothing is staged, committed or pushed, and only paths that are inside inEditScope
 //   and came in from main are written or removed;
 // - a fetch that fails changes nothing and is not an error;
 // - the local version of every file both sides changed is copied aside before the
 //   folder is touched, so a crash halfway loses nothing that was typed.
-import { inEditScope } from "../scope";
+import { inEditScope, isPaperwork } from "../scope";
 import { describeChanges, type FileChange, type Status } from "./describe";
 import type { Strings } from "./strings";
 
@@ -67,7 +70,7 @@ export type Followed =
   | { state: "current" }
   /** Main here holds commits GitHub does not have: left alone, as the update at start does. */
   | { state: "diverged" }
-  /** Main brings code along: nothing moved, the next start takes it. */
+  /** Main brings code along (or a doc that was also edited here): nothing moved, the next start takes it. */
   | { state: "restart"; from: string; to: string }
   | { state: "moved"; from: string; to: string; kept: KeptFile[] }
   | { state: "failed"; detail: string };
@@ -111,10 +114,12 @@ export async function follow(deps: { git: FollowGit; now?: Date }): Promise<Foll
     if (from === to) return { state: "current" };
     if (!(await git.isAncestor(from, to))) return { state: "diverged" };
     const incoming = await git.incoming(from, to);
-    if (incoming.some((p) => !inEditScope(p))) return { state: "restart", from, to };
+    if (incoming.some((p) => !inEditScope(p) && !isPaperwork(p))) return { state: "restart", from, to };
 
     const coming = new Set(incoming);
     const both = (await git.uncommitted()).filter((c) => coming.has(c.path));
+    // Only content is ever merged or set aside here. A doc edited in this folder waits for the start, like code.
+    if (both.some((c) => !inEditScope(c.path))) return { state: "restart", from, to };
     const plans: (Outcome & { change: FileChange; ours: Bytes; theirs: Bytes; copy: string | null })[] = [];
     for (const change of both) {
       const [base, ours, theirs] = [await git.blobAt(from, change.path), await git.onDisk(change.path), await git.blobAt(to, change.path)];

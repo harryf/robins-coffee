@@ -11,3 +11,11 @@ export const inEditScope = (repoPath: string) =>
   /^site\/events\/([a-z0-9-]+|README)\.md$/.test(repoPath) ||
   /^site\/photos\/[a-z0-9-]+\.jpg$/.test(repoPath) ||
   /^site\/data\/[a-z0-9-]+\.yml$/.test(repoPath);
+
+// Paperwork: files no running Studio and no build of the site ever reads: the docs, the
+// tests, the workflows, and the two guides at the top. A Studio that is open may take them
+// in from main beside content without a restart (src/studio/follow.ts). Nothing else is
+// paperwork: not a note beside code, not the Studio's changelog (it comes with new code),
+// and no path that climbs with "..".
+export const isPaperwork = (repoPath: string) =>
+  !repoPath.split("/").includes("..") && (/^(docs|test|\.github)\/./.test(repoPath) || /^(README|CLAUDE)\.md$/.test(repoPath));

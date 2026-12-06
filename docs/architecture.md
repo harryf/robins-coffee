@@ -212,7 +212,7 @@ These are held by tests. Keep them when changing it.
 - It stages files by name and refuses to commit anything outside the scope.
 - Keys are never in a file, a URL, a command line or a log.
 - The self-update takes code only from the clone's own `origin`, only on `main`, only by fast-forward, never over a local change to the same file.
-- Following `main` while open moves content only. It never stages, commits or pushes.
+- Following `main` while open moves content and paperwork (docs, tests, workflows) only, never code. It never stages, commits or pushes.
 - A failure never throws typed work away.
 
 ## How a change gets made
@@ -252,7 +252,7 @@ A merge is the release, so:
 - Every word on a screen goes in `src/studio/strings.ts`.
 - A rule that can be decided without a screen goes in a pure file with a test, not in `ui/`.
 - Each Mac takes the new code at its next start. A change to `package.json` or `bun.lock` makes it run `bun install`; a change under `app/` or to `scripts/build-app.ts` makes it rebuild the app, which is used from the start after that.
-- While a Studio is open it does not take new code. It shows a note asking for a restart, and stops following content until then.
+- While a Studio is open it does not take new code. It shows a note asking for a restart, and stops following content until then. A merge of docs, tests or workflows alone does not do this (`isPaperwork` in `src/scope.ts`).
 - There is no staged rollout and no rollback button. To take a release back, merge a revert; the Macs pick it up at their next start.
 
 ### Where to put what

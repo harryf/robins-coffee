@@ -2,6 +2,12 @@
 
 The newest version comes first. Each version says what changed for the person using the Studio.
 
+## 0.12.5
+
+6 December 2026
+
+- The note "restart to update" now shows only when there is a new Studio to take. Until now it also came up when someone changed the project's notes for developers, which change nothing in the Studio.
+
 ## 0.12.4
 
 5 December 2026

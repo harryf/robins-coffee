@@ -7,7 +7,7 @@ import { parse as parseYaml } from "yaml";
 import { renderSite, hoursRows, type Files, type Photo } from "../src/render";
 import { DAYS, weekFromYaml, weekToYaml, validateWeek, hoursEditable, type Week } from "../src/hours";
 import { slugify } from "../src/slug";
-import { inEditScope } from "../src/scope";
+import { inEditScope, isPaperwork } from "../src/scope";
 import { github, GitHubError } from "../src/github";
 import { outOfScope } from "../scripts/check-edit-scope";
 
@@ -92,6 +92,11 @@ describe("what a change may touch", () => {
   test("content, moments, events and data are in; tokens, templates, code and workflows are out", () => {
     for (const p of ["site/data/hours.yml", "site/moments/2026-11-20-x.jpg", "site/moments/2026-11-20-x.md", "site/content/de/index.md", "site/events/2026-12-01-x.md"]) expect([p, inEditScope(p)]).toEqual([p, true]);
     for (const p of ["site/data/tokens.json", "site/templates/layouts/base.liquid", "site/assets/js/site.js", "src/render.ts", ".github/workflows/deploy.yml", "package.json", "site/data/../templates/x.liquid", "CLAUDE.md"]) expect([p, inEditScope(p)]).toEqual([p, false]);
+  });
+
+  test("paperwork is the docs, the tests, the workflows and the two guides, and never content or code", () => {
+    for (const p of ["docs/architecture.md", "docs/decisions/2026-12-05-looks.md", "docs/looks.json", "test/site.test.ts", "test/fixture/site/data/hours.yml", ".github/workflows/deploy.yml", ".github/CODEOWNERS", "README.md", "CLAUDE.md"]) expect([p, isPaperwork(p), inEditScope(p)]).toEqual([p, true, false]);
+    for (const p of ["src/render.ts", "src/studio/CHANGELOG.md", "src/studio/version.json", "package.json", "bun.lock", "app/Studio.swift", "tools/vision.swift", "scripts/install-studio.sh", "site/data/tokens.json", "site/data/hours.yml", "site/events/README.md", "docs/../src/render.ts", "docs", "docs/", "Docs/x.md", "readme.md", "notes.md", ".gitignore", "tsconfig.json"]) expect([p, isPaperwork(p)]).toEqual([p, false]);
   });
 
   test("the CI guard names every file outside that reach", () => {
