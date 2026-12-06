@@ -22,6 +22,7 @@ Keep these files true: a change that makes one of them wrong updates it in the s
 ```
 bun run build:local    # dist/ with relative links, opens from file://
 bun run check          # build + link check + tests; run before saying you are done
+bun .github/scripts/run-tests.ts all   # the same tests, the Studio's files side by side: about half the time
 ```
 
 Look at the result in a real browser at desktop and 390 px, in both themes (`?theme=day`, `?theme=night`, or the cup and cocktail switch in the header).
@@ -58,6 +59,7 @@ Look at the result in a real browser at desktop and 390 px, in both themes (`?th
 - **`scripts/install-studio.sh` is run straight from `main` by people who are not developers** (the line on `/studio/`). It must stay safe to run twice, ask for no password, never use `sudo`, and fetch only from GitHub and bun.sh; a test checks. The line printed on the page and the one in the script's header are the same text; change them together, in both languages.
 - **Eventfrog is fetched only from its own https hosts**, pictures included, and an import becomes an ordinary event file with its `source_url`. The comedy feed stays a build time import.
 - **A photo's cut is a focus point**, not a second file: `site/data/focus.yml`, found by Apple Vision in the Studio (`tools/vision.swift`) or typed by hand. An alt text from Vision is a draft; a person finishes it.
+- **CI runs what a change's paths ask for** (`.github/scripts/plan.ts`, tested in `test/ci.test.ts`): notes alone nothing, `site/` alone the quick tests, anything else and any unknown path every test. The deploy runs no tests; `tests.yml` runs all of them on every push to `main`, beside the deploy. A new test file is quick unless its name starts with `studio`, `follow` or `update`; one that starts the Studio server must carry such a name. When changing the plan, doubt means everything runs.
 - No em dashes anywhere: copy, docs, comments, commit messages.
 - bun and TypeScript only: never npm, npx or Python. Never start `claude` as a subprocess.
 - Ask the owner before merging a pull request or deleting anything. A merge that touches `src/studio/`, `app/` or `package.json` is a release to the bar's Macs.

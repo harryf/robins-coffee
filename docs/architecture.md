@@ -57,7 +57,7 @@ Three facts explain most of the design:
 | `tools/*.swift` | Two small helpers: Apple Vision and Apple Translation | Developer |
 | `scripts/` | Command line tools and CI checks | Developer |
 | `test/` | bun tests; `test/fixture/site/` is a frozen copy of the content | Developer |
-| `.github/workflows/` | `preview.yml` (pull requests), `deploy.yml` (main, and every morning) | Developer |
+| `.github/workflows/` | `preview.yml` (pull requests), `deploy.yml` (main, and every morning), `tests.yml` (every test after a merge); `.github/scripts/` decides what a change needs | Developer |
 | `docs/` | This file, the workflow, the spec, decisions, the old site's baseline | Developer |
 
 Not in git: `dist/` (the build), `.cache/` (resized photos, compiled helpers, the Studio's state), `inbox/` (the local photo review), `*.app/`, `node_modules/`.
@@ -102,7 +102,7 @@ Events have two sources. Hand events are files in `site/events/` (format in [`si
 
 ## Tests
 
-`bun test` runs everything; `bun run check` builds, checks links, then tests. Run `check` before calling a change done.
+`bun test` runs everything; `bun run check` builds, checks links, then tests. Run `check` before calling a change done. `bun .github/scripts/run-tests.ts all` runs the same tests in about half the time (the Studio's files side by side); `... site` runs only the quick ones.
 
 | File | Covers |
 |---|---|
@@ -120,8 +120,9 @@ Events have two sources. Hand events are files in `site/events/` (format in [`si
 | Thing | How it is set |
 |---|---|
 | Pages | Served from the `gh-pages` branch, root. Only the two workflows write there |
-| `deploy.yml` | On every push to `main`, every morning, and by hand: test, build with the Pages base, link check, replace everything on `gh-pages` except `pr-preview/`, and there remove the preview of any pull request that is no longer open |
-| `preview.yml` | On every pull request: the edit scope check (for `edit/...` branches), test, build, link check, publish to `gh-pages` under `pr-preview/pr-<n>/`, comment the link. Removes the folder when the pull request closes. Its job is named `build`: the rule on `main` requires that check by name |
+| `deploy.yml` | On every push to `main`, every morning, and by hand: build with the Pages base (no tests), link check, replace everything on `gh-pages` except `pr-preview/`, and there remove the preview of any pull request that is no longer open. A push of notes or tests alone publishes nothing |
+| `tests.yml` | On every push to `main`: every test, beside the deploy. Nothing waits for it; a failure sends a mail |
+| `preview.yml` | On every pull request: the edit scope check (for `edit/...` branches), the tests its paths ask for (`.github/scripts/plan.ts`), build, link check, publish to `gh-pages` under `pr-preview/pr-<n>/`, comment the link. Removes the folder when the pull request closes. Its job is named `build`: the rule on `main` requires that check by name |
 | Ruleset `main` | Pull request required, zero approvals, check `build` required, squash merge only, no force push, no deletion. Repository admins may bypass for pull requests |
 | Merge settings | Squash only; the branch is deleted on merge |
 | `site.yml: preview: true` | Every page is `noindex` and `robots.txt` shuts crawlers out, until the DNS cut-over flips it |
