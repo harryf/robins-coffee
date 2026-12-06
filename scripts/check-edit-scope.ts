@@ -4,7 +4,8 @@
 // workflow, no design token. The rule itself is `inEditScope` in src/scope.ts.
 //   git diff --name-only --no-renames origin/main...HEAD | bun scripts/check-edit-scope.ts
 // It catches a Studio that went wrong, not a person who means harm: a person can name
-// their branch something else. The approval the main branch asks for covers that.
+// their branch something else. Nothing on GitHub covers that since the main branch asks
+// for no approval (5 Dec 2026); the git history is the record.
 import { inEditScope } from "../src/scope";
 
 export const outOfScope = (paths: string[]) => paths.map((p) => p.trim()).filter((p) => p && !inEditScope(p));

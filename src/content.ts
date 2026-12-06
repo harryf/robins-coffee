@@ -1,6 +1,6 @@
 // Writers for the content files the Studio changes: events, albums, the drinks menu.
-// Pure and browser-safe: text in, text out. The Studio and the scripts share them, so a
-// form and a hand edit produce the same file.
+// Pure and browser-safe: text in, text out. Every form of the Studio writes through them, so the
+// same thing is always written the same way.
 import { parse as parseYaml, parseDocument } from "yaml";
 import { readMenu, dayOf, UNITS } from "./menu";
 

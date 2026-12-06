@@ -1,5 +1,8 @@
 # The editor gets an inbox, versions, drafts on the device and German
 
+> **Retired 21 Nov 2026.** The phone editor this describes is gone; the bar uses ROBIN's Studio (`2026-11-20-studio.md`). The files named here no longer exist. Kept as the record.
+
+
 16 Nov 2026. Adds to `2026-11-16-editor-login.md` and to sections 10 and 11 of the spec.
 
 ## What Harry asked for

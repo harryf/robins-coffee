@@ -12,7 +12,7 @@ Seven photos from the bar's group (October and November 2026) and the two logo f
 | Pink and violet light on everything at night | Not used since 5 Dec 2026: a designer who knows the bar found it wrong for the room |
 | Warm backlit bottle shelves, the brass rail | `amber` (brass at night), for small labels and focus rings |
 | Dark wood | `surface`, `raised` and the whole day theme |
-| White wall with hand-drawn chalk lettering | Cream `text` at night, cream `bg` by day |
+| White wall with hand-drawn chalk lettering | Bone white `text` at night; no cream ground any more, the day is dark too |
 | Green cabinets behind the bar | `green`, used for the "open" dot only |
 | Heavy slab-serif "R" and wordmark | Alfa Slab One for every heading |
 | Patterned roundel, matching the espresso cups | The roundel in the header and beside the About text |
@@ -24,17 +24,17 @@ Seven photos from the bar's group (October and November 2026) and the two logo f
 - Since 5 Dec 2026 the look is Checkmate: dark, cosy, earthy. The accent (the token is still called `neon`) is bone white at night and cream by day. It is light, not paint: headline, main button, ticker, link colour. Never a large flat background behind text other than the ticker.
 - The squares are a hint, not a chessboard: one thin checked band, nowhere else.
 - The hero is always dark, in both themes, because the photo is. It and the header above it carry `on-photo`, so everything on them is light on dark.
-- Since 16 Nov 2026 the day theme is "coffee": espresso brown with a crema orange where the night has neon pink, and the latte art photo as its hero. Harry found the first day theme (cream) ugly. Night is "cocktails": soft black, bone white and brass, with Elias at the taps as its hero. By day the button is cream on the espresso brown. A switch in the header (coffee cup, cocktail glass) shows either for the rest of the visit.
-- Nothing moves for ever without a pause: the ticker has a pause button, the "open" dot pulses three times, the headline flickers once. (WCAG 2.2.2; the roundel no longer turns.)
+- Since 16 Nov 2026 the day theme is "coffee": espresso brown, with the latte art photo as its hero. Harry found the first day theme (cream) ugly. Night is "cocktails": soft black, bone white and brass, with Elias at the taps as its hero. By day the button is cream on the espresso brown. A switch in the header (coffee cup, cocktail glass) shows either for the rest of the visit.
+- Nothing moves for ever without a pause: the whole ticker is its own pause button (a tap or Enter), the "open" dot pulses three times, the headline flickers once. (WCAG 2.2.2; the roundel no longer turns.)
 - The hero photo is never repeated as the first card of the feed.
 - Two font families. No third "handwriting" font; the wall lettering stays in the photos.
-- Motion is slow and small, and all of it stops under `prefers-reduced-motion`.
+- Motion is slow and small, and all of it stops under `prefers-reduced-motion`, except the ticker (Harry's decision, 16 Nov 2026).
 - Photos keep their own shape in the feed (columns, no forced crops).
 
 ## Open
 
 - The night hero photo shows Elias in pink and violet light, which pulls against the new colours. Another night photo may suit better.
-- The white glow on the headline and the main button is strong. It may want to be softer.
+- The white glow was softened on 5 Dec 2026 (a faint halo on the headline; buttons glow on hover only). Say if it should go further.
 - The token names `neon` and `violet` no longer say what they hold. A rename touches the stylesheet, the tests and the review page; not done.
 - The five looks not chosen (Neon, Ember, Negroni, Menu card, Green room) are stored in `docs/looks.json`, see `docs/decisions/2026-12-05-looks.md`.
 - The roundel (173 px) and wordmark (512 px) are small bitmaps. Vector originals would let the roundel pattern become a section divider and a favicon set.

@@ -1,5 +1,8 @@
 # 2026-11-15: changes to the first plan
 
+> **Later changes (note of 6 Dec 2026).** Row 4: the colours are Checkmate since 5 Dec 2026 (`2026-12-05-looks.md`). Row 9: zero approvals is now the plan, not a stopgap (`2026-12-05-direct-publish.md`). Of the things "kept from the first plan", the GitHub App, the login Worker and the schema-driven forms were dropped on 16 Nov 2026 (`2026-11-16-editor-login.md`).
+
+
 The first spec (`../archive/spec-v1-2026-11-15.md`) was reviewed before any code was written. These are the changes, each with its reason. Harry confirmed the first one and chose the repository visibility; the rest are within "change the plan where it can be done better".
 
 | # | First plan | Now | Why |

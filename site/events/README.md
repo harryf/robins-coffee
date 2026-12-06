@@ -1,6 +1,6 @@
-Events that are on neither the comedy calendar nor Eventfrog go here, one file per
-event or per series. This README is not an event (it has no front matter start) and is
-skipped. A single evening, `2026-12-31-new-years-eve.md`:
+Events that are not on the comedy calendar go here, one file per event or per series:
+those typed by hand or in the Studio, and those the Studio imported from Eventfrog (they
+carry a `source_url`). This README is not an event: it is skipped by its name. A single evening, `2026-12-31-new-years-eve.md`:
 
     ---
     title: "New Year's Eve at ROBIN's"
@@ -26,3 +26,8 @@ and one file can hold a whole series:
     dates: [2026-11-29, 2026-12-11]   # a list of days, or
     every: we                         # every Wednesday (mo tu we th fr sa su),
     until: 2027-03-31                 # optional last day; the site shows ten weeks ahead
+
+Other fields the site reads, all optional: `name` (a shorter name for the card; the
+`title` is used without it), `organiser`, `more_url` (a page with more about it),
+`language` (the language of the evening), `source_url` (where an import came from), and
+`text` in `fr` and `it` as well. A text needs English; a missing language shows it.
