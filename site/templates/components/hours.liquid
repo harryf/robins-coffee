@@ -1,6 +1,6 @@
-{% comment %} hours: hours_rows, t {% endcomment %}
+{% comment %} hours: hours_rows, t. A grid, so the opening times stand under each other whatever the closing time says ("02:00" or "midnight"). No space inside hours__close but the separator's own. {% endcomment %}
 <dl class="hours">
 {%- for r in hours_rows %}
-  <div class="hours__row"><dt>{{ r.label }}</dt><dd>{% if r.closed %}{{ t.closed }}{% else %}{{ r.open }}{% if r.close %}{{ t.range_sep }}{{ r.close }}{% else %}, {{ t.until_late }}{% endif %}{% endif %}</dd></div>
+  <div class="hours__row"><dt>{{ r.label }}</dt><dd>{% if r.closed %}<span class="hours__closed">{{ t.closed }}</span>{% else %}<span class="hours__open">{{ r.open }}</span><span class="hours__close">{% if r.close %}{{ t.range_sep }}{{ r.close }}{% else %}, {{ t.until_late }}{% endif %}</span>{% endif %}</dd></div>
 {%- endfor %}
 </dl>

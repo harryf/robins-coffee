@@ -522,10 +522,24 @@ describe("hours", () => {
     const rows = hoursRows({ regular: [{ days: ["mo", "tu", "we", "th", "fr"], open: "16:00", close: null }, { days: ["sa", "su"], open: "10:00", close: null }] }, t);
     expect(rows.map((r: any) => r.label)).toEqual(["Mon to Fri", "Sat, Sun"]);
   });
-  test("midnight closes a range as 24:00; single days and real hours come through", () => {
-    const t = { days_short: { mo: "Mon", tu: "Tue", we: "Wed", th: "Thu", fr: "Fri", sa: "Sat", su: "Sun" }, range_sep: " to " };
+  test("midnight is a word, at either end; single days and real hours come through", () => {
+    const t = { days_short: { mo: "Mon", tu: "Tue", we: "Wed", th: "Thu", fr: "Fri", sa: "Sat", su: "Sun" }, range_sep: " to ", midnight: "midnight" };
     const rows = hoursRows(parseFrontMatter("---\n" + files["data/hours.yml"] + "\n---\n").data, t);
-    expect(rows.map((r: any) => `${r.label} ${r.open}-${r.close}`)).toEqual(["Mon to Thu 16:00-24:00", "Fri 16:00-02:00", "Sat 10:00-02:00", "Sun 10:00-24:00"]);
+    expect(rows.map((r: any) => `${r.label} ${r.open}-${r.close}`)).toEqual(["Mon to Thu 16:00-midnight", "Fri 16:00-02:00", "Sat 10:00-02:00", "Sun 10:00-midnight"]);
+    const odd = hoursRows({ regular: [{ days: ["mo"], open: "00:00", close: "06:00" }, { days: ["tu"], open: "18:00", close: "24:00" }, { days: ["we"], open: "18:00", close: null }] }, t);
+    expect(odd.map((r: any) => `${r.open}-${r.close}`)).toEqual(["midnight-06:00", "18:00-midnight", "18:00-null"]);
+  });
+  test("no page shows midnight as a clock time, in any language", async () => {
+    const pages = await renderSite(files, { base: "/", photos });
+    for (const p of pages.filter((p) => p.out.endsWith(".html"))) {
+      const table = [...p.html.matchAll(/<dl class="hours">[\s\S]*?<\/dl>/g)].map((m) => m[0]).join("");
+      expect(table).not.toMatch(/24:00|00:00/);
+    }
+    const home = (lang: string) => pages.find((p) => p.out === (lang === "en" ? "index.html" : `${lang}/index.html`))!.html;
+    expect(home("en")).toContain('<span class="hours__open">16:00</span><span class="hours__close"> to midnight</span>');
+    expect(home("de")).toContain("bis Mitternacht</span>");
+    expect(home("fr")).toContain("minuit</span>");
+    expect(home("it")).toContain("mezzanotte</span>");
   });
   test("structured data carries the opening hours and never a rating", async () => {
     const html = (await renderSite(files, { base: "/", photos })).find((p) => p.out === "index.html")!.html;
