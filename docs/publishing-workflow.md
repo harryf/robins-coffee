@@ -187,7 +187,7 @@ The scope check guards against a mistake, not against a person: someone with wri
 
 Code: [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml).
 
-Every push to `main` runs the tests, builds with the Pages base (`/robins-coffee/` today), checks the links and replaces the content of `gh-pages`, keeping `pr-preview/`. GitHub Pages serves that branch. Nothing commits to `main`.
+Every push to `main` runs the tests, builds with the Pages base (`/robins-coffee/` today), checks the links and replaces the content of `gh-pages`, keeping `pr-preview/`. It also removes the preview folder of any pull request that is merged or closed, in case that pull request's own clean-up run was cancelled. GitHub Pages serves that branch. Nothing commits to `main`.
 
 The same workflow runs every morning at 04:40 UTC with no commit: it reads the comedy feed again and drops past events. If the feed is down it uses the `events.json` the live site published last and warns on the run.
 

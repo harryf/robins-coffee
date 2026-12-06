@@ -120,7 +120,7 @@ Events have two sources. Hand events are files in `site/events/` (format in [`si
 | Thing | How it is set |
 |---|---|
 | Pages | Served from the `gh-pages` branch, root. Only the two workflows write there |
-| `deploy.yml` | On every push to `main`, every morning, and by hand: test, build with the Pages base, link check, replace everything on `gh-pages` except `pr-preview/` |
+| `deploy.yml` | On every push to `main`, every morning, and by hand: test, build with the Pages base, link check, replace everything on `gh-pages` except `pr-preview/`, and there remove the preview of any pull request that is no longer open |
 | `preview.yml` | On every pull request: the edit scope check (for `edit/...` branches), test, build, link check, publish to `gh-pages` under `pr-preview/pr-<n>/`, comment the link. Removes the folder when the pull request closes. Its job is named `build`: the rule on `main` requires that check by name |
 | Ruleset `main` | Pull request required, zero approvals, check `build` required, squash merge only, no force push, no deletion. Repository admins may bypass for pull requests |
 | Merge settings | Squash only; the branch is deleted on merge |
