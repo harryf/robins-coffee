@@ -106,6 +106,30 @@ describe("follow: the order of the steps, with fakes", () => {
     }
   });
 
+  test("docs, tests and workflows run nothing on this Mac: main moves with them, alone or beside content, and no restart is asked", async () => {
+    for (const paper of ["docs/architecture.md", "README.md", "CLAUDE.md", "test/site.test.ts", ".github/workflows/deploy.yml", "docs/looks.json"]) {
+      const alone = fakeGit({ incoming: [paper], files: {} });
+      expect(await follow({ git: alone.git })).toEqual({ state: "moved", from: "aaaa", to: "bbbb", kept: [] });
+      expect(alone.calls).toEqual(["fetchMain", "setAside ", "fastForwardMain"]);
+      const beside = fakeGit({ incoming: ["site/data/hours.yml", paper], files: { "site/data/hours.yml": { base: "a", ours: "b", theirs: "c", status: "modified" } } });
+      expect(await follow({ git: beside.git })).toMatchObject({ state: "moved", kept: [{ path: "site/data/hours.yml", how: "lines" }] });
+    }
+  });
+
+  test("ANTI: paperwork beside code is still a restart, and so is anything that only looks like paperwork", async () => {
+    for (const foreign of ["src/studio/server.ts", "src/studio/CHANGELOG.md", "site/README.md", "docs/../src/render.ts", "Docs/x.md", "app/README.md", "scripts/notes.md", "tools/README.md"]) {
+      const g = fakeGit({ incoming: ["docs/architecture.md", foreign], files: {} });
+      expect(await follow({ git: g.git })).toEqual({ state: "restart", from: "aaaa", to: "bbbb" });
+      expect(g.calls).toEqual(["fetchMain"]);
+    }
+  });
+
+  test("ANTI: a paperwork file that was also changed in this folder is never merged or overwritten: nothing moves", async () => {
+    const g = fakeGit({ incoming: ["docs/architecture.md", "site/data/hours.yml"], files: { "docs/architecture.md": { base: "a", ours: "mine", theirs: "c", status: "modified" }, "site/data/hours.yml": { base: "a", ours: "b", theirs: "c", status: "modified" } } });
+    expect(await follow({ git: g.git })).toEqual({ state: "restart", from: "aaaa", to: "bbbb" });
+    expect(g.calls).toEqual(["fetchMain"]);
+  });
+
   test("nothing local in the way: main moves and nothing is written by hand", async () => {
     const g = fakeGit({ incoming: ["site/data/hours.yml"], files: { "site/data/menu.yml": { base: "a", ours: "mine", theirs: "a", status: "modified" } } });
     expect(await follow({ git: g.git })).toEqual({ state: "moved", from: "aaaa", to: "bbbb", kept: [] });
@@ -395,6 +419,23 @@ describe("follow: real git, this Mac and the other Mac", () => {
     write(there, "site/data/tokens.json", '{ "color": {} }\n');
     publishFrom(there, bare, "Tokens");
     expect(await follow({ git })).toMatchObject({ state: "restart" });
+  });
+
+  test("a docs change on main comes in with the content beside it; unpublished work stays and nothing is kept aside", async () => {
+    const { bare, here, there, git } = twoMacs();
+    write(here, "site/data/hours.yml", HOURS.replace('"22:00"', '"21:00"'));
+    write(there, "docs/architecture.md", "# How it works\n");
+    write(there, "README.md", "# Read me\n");
+    write(there, "site/events/darts.md", "theirs\n");
+    const to = publishFrom(there, bare, "Docs and an event");
+    const from = sh(here, "rev-parse", "HEAD").trim();
+    expect(await follow({ git })).toEqual({ state: "moved", from, to, kept: [] });
+    expect(sh(here, "rev-parse", "HEAD").trim()).toBe(to);
+    expect(readText(here, "docs/architecture.md")).toBe("# How it works\n");
+    expect(readText(here, "site/events/darts.md")).toBe("theirs\n");
+    expect(readText(here, "site/data/hours.yml")).toContain('"21:00"');
+    expect(sh(here, "status", "--porcelain").trim()).toBe("M site/data/hours.yml");
+    expect(keptFiles(here)).toEqual([]);
   });
 
   test("C149 ANTI: on an edit/ branch the follow leaves everything alone, and does not even fetch", async () => {

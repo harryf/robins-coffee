@@ -212,7 +212,7 @@ flowchart TB
   f -- "no" --> off["Do nothing, no error"]
   f -- "yes" --> mv{"origin/main moved?"}
   mv -- "no" --> cur["Current"]
-  mv -- "yes" --> code{"Any incoming file<br/>outside inEditScope?"}
+  mv -- "yes" --> code{"Any incoming file that is<br/>neither content nor paperwork?"}
   code -- "yes" --> rs["Move nothing.<br/>Note: restart to update"]
   code -- "no" --> cl{"Incoming file also<br/>changed here, unpublished?"}
   cl -- "no" --> ff["Fast-forward.<br/>Local changes untouched"]
@@ -230,7 +230,8 @@ The rules, in Harry's words when he asked for it: no clobbering of local changes
 | No clash | Local unpublished changes stay as they are, also in a file the other Mac changed in other lines |
 | Clash | The other Mac's lines win. The local version of the whole file is copied aside first, so a crash halfway loses nothing. A copy is removed again if the merge turned out to lose nothing |
 | Before Publish | A clash stops that Publish (`other_mac`), so the person sees the note and the preview before sending |
-| New Studio code on `main` | Nothing moves while the Studio is open. The screen asks for a restart, and following pauses until then. Any merge outside the content folders does this, a docs change included |
+| New Studio code on `main` | Nothing moves while the Studio is open. The screen asks for a restart, and following pauses until then |
+| Docs, tests or workflows on `main` | They come in with the fast-forward, with no note: no running Studio reads them (`isPaperwork` in `src/scope.ts`, since 0.12.5). The one exception: a doc that was also edited in that folder waits for the next start, like code |
 
 It never stages, commits or pushes.
 
