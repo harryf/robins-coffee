@@ -230,7 +230,7 @@ flowchart TB
   d1 --> d2["bun run check, look in a browser<br/>desktop and 390 px, day and night"]
   d2 --> d3["Pull request, preview link<br/>build check"]
   d3 --> d4["Owner merges (squash)"]
-  c3 --> live["deploy.yml builds main<br/>live in two to three minutes"]
+  c3 --> live["deploy.yml builds main<br/>live about a minute later"]
   d4 --> live
   d4 -. "if it touched src/studio/, app/, package.json" .-> rel["Each Studio takes it<br/>at its next start"]
 ```
