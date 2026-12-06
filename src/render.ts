@@ -57,8 +57,9 @@ export function hoursRows(hours: any, t: any) {
     const consecutive = idx.every((v, i) => i === 0 || v === idx[i - 1]! + 1);
     const name = (i: number) => t.days_short[DAYS[i]!];
     const label = idx.length > 2 && consecutive ? `${name(idx[0]!)}${t.range_sep}${name(idx.at(-1)!)}` : idx.map(name).join(", ");
-    // Midnight reads better as 24:00 at the end of a range ("16:00 to 24:00").
-    return { label, open: r.open, close: r.close === "00:00" ? "24:00" : (r.close ?? null), closed: !!r.closed };
+    // Midnight is a word, not 00:00 or 24:00: both made guests stop and think.
+    const clock = (v: string | null | undefined) => (v == null ? null : v === "00:00" || v === "24:00" ? t.midnight : v);
+    return { label, open: clock(r.open), close: clock(r.close), closed: !!r.closed };
   });
 }
 

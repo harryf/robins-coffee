@@ -132,7 +132,14 @@ main > :first-child:not(.hero) { padding-top: var(--space-24); }
 .section--surface .card { background: var(--c-raised); }
 
 /* hours */
-.hours__row { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-2); border-bottom: var(--border-thin) dashed var(--c-line); }
+/* Three columns shared by every row: days, opening time, closing time. A closing time
+   may be a word ("midnight"), so the opening times get their own column to line up in. */
+.hours { display: grid; grid-template-columns: 1fr auto auto; }
+.hours__row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: var(--space-4); padding-block: var(--space-2); border-bottom: var(--border-thin) dashed var(--c-line); }
+.hours dd { display: grid; grid-template-columns: subgrid; grid-column: 2 / -1; column-gap: 0; }
+.hours__open, .hours__closed { text-align: end; }
+.hours__closed { grid-column: 1 / -1; }
+.hours__close { white-space: pre; }
 .hours__row:last-child { border-bottom: 0; }
 .hours dt { font-weight: var(--weight-bold); }
 
