@@ -265,6 +265,6 @@ Work in your own clone. The Studio's folder (`~/Library/Application Support/ROBI
 | Failed: `install` or `app` | `bun install` or the app rebuild failed | Restart; it tries again. Else run `bun install` in the clone and read the error |
 | "This Mac could not translate" | macOS older than 15, Apple's tools missing, or language packs not downloaded | System Settings, General, Language and Region, Translation Languages: download German, French, Italian. Test, once the Studio has tried to translate (that builds the helper): `echo '{"source":"en","targets":["de","fr","it"],"texts":[]}' \| .cache/translate` in the clone; each language should say `ok`, not `missing` |
 | A change looks sent twice | It is "Sent, not live yet": one pull request, held back | Look at the pull request on GitHub; merging it brings the Mac home within a minute |
-| Site did not change after "Live" | The deploy takes two to three minutes; or the deploy run failed | Actions tab on GitHub, workflow Deploy |
+| Site did not change after "Live" | The deploy takes about a minute; or the deploy run failed | Actions tab on GitHub, workflow Deploy |
 
 To put the Studio on a new Mac, or repair one from scratch, run the line on the install page again (`/studio/`, [`scripts/install-studio.sh`](../scripts/install-studio.sh)). It is safe to run twice and keeps the clone.

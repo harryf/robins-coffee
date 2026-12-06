@@ -47,7 +47,7 @@ The build reads the comedy calendar from the network; offline it warns and carri
 
 ## How a change goes live
 
-Open a pull request. CI tests it (a change to the site alone skips the Studio's slow tests), builds it, checks every link and posts a preview under `/pr-preview/pr-<number>/`. `main` takes changes only through a pull request with a green `build` check, squash merged; the merge deploys in two to three minutes.
+Open a pull request. CI tests it (a change to the site alone skips the Studio's slow tests), builds it, checks every link and posts a preview under `/pr-preview/pr-<number>/`. `main` takes changes only through a pull request with a green `build` check, squash merged; the merge is live about a minute later.
 
 A merge that touches `src/studio/`, `app/` or `package.json` is also a release of the Studio to the bar's Macs, which update themselves at their next start. Raise `src/studio/version.json` and add the entry to the changelog.
 
