@@ -125,7 +125,8 @@
     return { open: false, closed: true };
   }
   function stateText(s) {
-    if (s.open) return s.until ? t.open_until.replace("{time}", s.until === "00:00" ? "24:00" : s.until) : t.open_now + ", " + t.until_late;
+    if (s.open && (s.until === "00:00" || s.until === "24:00")) return t.open_until_midnight;
+    if (s.open) return s.until ? t.open_until.replace("{time}", s.until) : t.open_now + ", " + t.until_late;
     return s.opens ? t.opens_at.replace("{time}", s.opens) : t.closed_today;
   }
   window.robinsOpenState = openState; // so the logic can be checked from the console
