@@ -245,7 +245,7 @@ for (const page of pages) {
 await Bun.write(join(OUT, ".nojekyll"), "");
 // While the preview flag is on, ask crawlers to stay away from the whole site.
 const site = parseYaml(files["data/site.yml"]!);
-// The sitemap needs full addresses, so a relative build (file://, the Studio preview) has none.
+// The sitemap needs full addresses, so a relative build (file://) has none.
 const abs = (path: string) => (values.origin ?? site.url).replace(/\/$/, "") + resolveUrl(path, base, 0);
 if (base !== "relative") await Bun.write(join(OUT, "sitemap.xml"), sitemapXml(pages, site.languages[0], abs));
 await Bun.write(join(OUT, "robots.txt"), site.preview || base === "relative" ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: ${resolveUrl("/styleguide/", base, 0)}\nDisallow: ${resolveUrl("/edit/", base, 0)}\n\nSitemap: ${abs("/sitemap.xml")}\n`);

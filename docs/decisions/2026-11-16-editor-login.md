@@ -1,5 +1,8 @@
 # The editor signs in with an access token, and runs without a server
 
+> **Retired 21 Nov 2026.** The phone editor this describes is gone; the bar uses ROBIN's Studio (`2026-11-20-studio.md`). The files named here under `src/editor/` and `/edit/` no longer exist. Kept as the record, and for the reasons a token is pasted and no login server exists.
+
+
 16 Nov 2026. Changes section 10 of the spec.
 
 ## Decision

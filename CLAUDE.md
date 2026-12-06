@@ -1,6 +1,21 @@
 # Notes for Claude working on this repository
 
-The new robins-coffee.ch: a static site from our own generator (bun, TypeScript, Liquid), deployed to GitHub Pages from `main`. `README.md` has the lay of the land, `docs/spec.md` the plan and the milestone you are in, `docs/decisions/` the reasons.
+The new robins-coffee.ch: a static site from our own generator (bun, TypeScript, Liquid), deployed to GitHub Pages from `main`, plus ROBIN's Studio, the Mac app the bar changes it with (`src/studio/`, `app/`).
+
+## Read first
+
+| Before you | Read |
+|---|---|
+| Do anything | `README.md`: run it, where things are |
+| Change the generator, the Studio, the tests or CI | `docs/architecture.md`: the parts, the Studio's modules, how a change gets made and released |
+| Touch Publish, the self-update, following `main`, the workflows, or debug a stuck Mac | `docs/publishing-workflow.md`: the path from the Studio to GitHub Pages, with every stop reason |
+| Wonder why something is the way it is | `docs/decisions/`, newest first |
+| Change the look | `docs/design-direction.md`, `site/data/tokens.json`, the built `/styleguide/` |
+| Add content without the Studio (photos, albums, events) | `docs/content-by-hand.md`, `site/events/README.md` |
+| Plan the next milestone | `docs/spec.md`, section 13 (parts of the spec are history and say so) |
+| Change the Studio | `src/studio/CHANGELOG.md`: what each version did, and where your entry goes |
+
+Keep these files true: a change that makes one of them wrong updates it in the same pull request.
 
 ## Commands
 
@@ -15,7 +30,7 @@ Look at the result in a real browser at desktop and 390 px, in both themes (`?th
 
 - **This repository is public and its history is permanent.** Never commit a photo of a person that Harry has not cleared, a phone number of a private person, a WhatsApp sender name or chat text, or any secret. Photos enter only through `scripts/add-photo.ts`, `scripts/import-selection.ts` or the Studio (which uses `cleanPhoto` from `scripts/add-photo.ts`); all three strip metadata. Never copy an original into `site/`. Stage files by name.
 - **`inbox/` is local and gitignored.** The review page, the chat id and the record of which WhatsApp message became which file live there. No message id, chat id or sender detail goes into a tracked file, a commit message or a pull request.
-- **No moment merges with `TODO` in it.** The import writes `TODO` for every caption and alt text the owner did not write; a test fails until each is replaced in EN and DE.
+- **No moment merges with `TODO` in it.** The import writes `TODO` for every caption and alt text the owner did not write; a test fails while one is left anywhere in a moment.
 - **`src/render.ts` must stay pure and browser-safe**: no `fs`, no `sharp`, no `Bun.*`, no network. Keep it that way, so the same build can run in any preview. Disk work belongs in `src/build.ts`.
 - **Every link in a template goes through the `url` or `asset` filter.** The site is served from `/robins-coffee/`, later from `/`, and from relative paths (`build:local`). A bare `/path` works in one of the three.
 - **One source per fact.** Hours in `site/data/hours.yml`, venue facts in `site/data/site.yml`, labels in `site/data/i18n.yml`. Never type an address, a time or a label into a template.
@@ -44,6 +59,10 @@ Look at the result in a real browser at desktop and 390 px, in both themes (`?th
 - **Eventfrog is fetched only from its own https hosts**, pictures included, and an import becomes an ordinary event file with its `source_url`. The comedy feed stays a build time import.
 - **A photo's cut is a focus point**, not a second file: `site/data/focus.yml`, found by Apple Vision in the Studio (`tools/vision.swift`) or typed by hand. An alt text from Vision is a draft; a person finishes it.
 - No em dashes anywhere: copy, docs, comments, commit messages.
+- bun and TypeScript only: never npm, npx or Python. Never start `claude` as a subprocess.
+- Ask the owner before merging a pull request or deleting anything. A merge that touches `src/studio/`, `app/` or `package.json` is a release to the bar's Macs.
+- The checkout may be in use by another session or by a person. For work of more than a few lines use a git worktree on a new branch from `origin/main` (link `node_modules` into it), and remove it after the merge.
+- Say only what a tool showed: `bun run check` for code, a real browser for anything on a screen. Mark what was not seen.
 - Case matters on the live build; a wrongly cased path works on the Mac and 404s live.
 - `main` is protected. Work on a branch, open a pull request, check the preview link, then merge. Never push to `gh-pages` by hand; only the workflows write there.
 - `site.yml` has `preview: true`, which keeps the whole site out of search engines. It flips to false only in the DNS cut-over pull request.
@@ -52,15 +71,15 @@ Look at the result in a real browser at desktop and 390 px, in both themes (`?th
 
 | To add | Do |
 |---|---|
-| A photo post | `bun scripts/add-photo.ts …` (see README); `--album <slug>` and `--gallery-only` are optional |
-| A batch of photos from the group | `bun scripts/review-photos.ts`, tick and save on `inbox/review.html`, `bun scripts/import-selection.ts <robins-selection.json>`, then replace every `TODO` (see README) |
+| A photo post | `bun scripts/add-photo.ts …` (see `docs/content-by-hand.md`); `--album <slug>` and `--gallery-only` are optional |
+| A batch of photos from the group | Optional, needs the WhatsApp explorer on Harry's Mac (a private tool outside this repository): `bun scripts/review-photos.ts`, tick and save on `inbox/review.html`, `bun scripts/import-selection.ts <robins-selection.json>`, then replace every `TODO` (see `docs/content-by-hand.md`) |
 | An album | An entry in `site/data/albums.yml` (slug, title in English and any of de, fr, it; optional cover), then `album: <slug>` on its moments |
 | A photo for a page section | `bun scripts/add-photo.ts <file> --plain --slug <name>`, then name it with alt text in all four languages where it is used |
 | A home page section | `site/templates/sections/<name>.liquid`, then its name in both lists of `site/data/home.yml` (`sections` is the night order, `sections_day` the day order; the page script moves them by the clock), then a style guide entry |
-| A kind of guest on the home page | A card under `guests:` in both `content/<lang>/index.md` with the same `key`, and the key in `guests_day` in `home.yml`; the build stops when they differ |
+| A kind of guest on the home page | A card under `guests:` in every `content/<lang>/index.md` with the same `key`, and the key in `guests_day` in `home.yml`; the build stops when they differ |
 | A component | `site/templates/components/<name>.liquid` with its parameters in a top comment (the style guide prints it), plus its example in the `case` block of `layouts/styleguide.liquid`; a test fails without both |
-| A token | A line in `site/data/tokens.json`; it becomes `--<group>-<name>` and appears in the style guide by itself |
-| A page | `site/content/en/<slug>.md` and `site/content/de/<slug>.md`; `og_photo:` picks its link preview picture, `permalink:` names its output file (only 404 uses it) |
+| A token | A line in `site/data/tokens.json`; it becomes `--<group>-<name>` (a colour becomes `--c-<name>`; a breakpoint is no variable: a media query types its number, and a test checks it is a token) and appears in the style guide by itself |
+| A page | `site/content/en/<slug>.md` and the same file under `de/`, `fr/` and `it/` (a `noindex` page may have fewer); `og_photo:` picks its link preview picture, `permalink:` names its output file (only 404 uses it) |
 | An event by hand | `site/events/<name>.md` (format in `site/events/README.md`): one evening, a list of dates or a weekly evening; picture, short text (English, other languages optional) and ticket link are optional, and without a link the card says people can just come |
 | A drink on the menu | In the Studio (Menu, Add a drink), or by hand: an entry under `drinks:` in `site/data/menu.yml` (slug, name, price_chf, `text` the card line, `experience`, `ingredients` of `{amount, unit, item}` with a unit from `UNITS` in `src/menu.ts` or none, `method` steps, `pictures` of `{photo, alt}`, the drawing first, each added with `--plain --slug menu-<name>`), then its slug in the `drinks:` of one or more seasons. Texts need English. It gets its page `/menu/<slug>/` in every language. Never invent measures or steps: leave them empty until the bar gives them |
 | A season of the menu | In the Studio (Menu, Add a season), or by hand: an entry under `seasons:` in `menu.yml` (slug, name, start and end as quoted days, both included, description, `drinks:` slugs). The home page shows the season running today in Zürich; between seasons, the one that ended last. A text Claude drafts gets its field name in `draft:`; the Studio shows the mark and drops it on save; the site never shows it |
