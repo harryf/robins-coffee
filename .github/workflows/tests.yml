@@ -1,0 +1,24 @@
+name: Full tests
+# Every test, on every push to main, beside the deploy and never in its way. A pull request
+# that touches the site alone skips the Studio's slow tests (.github/scripts/plan.ts), and
+# the deploy runs none; this is where a break they let through shows up. GitHub sends a
+# mail when it fails. Nothing waits for this run and it publishes nothing.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: full-tests
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - run: bun .github/scripts/run-tests.ts all

@@ -1,6 +1,8 @@
 name: Preview
-# Every pull request is built, tested and published under /pr-preview/pr-<number>/
+# Every pull request is tested, built and published under /pr-preview/pr-<number>/
 # on gh-pages; the folder is removed when the pull request closes.
+# How much runs depends on what the change touches (.github/scripts/plan.ts): notes alone
+# need nothing, a change to the site alone skips the Studio's slow tests, the rest gets all.
 # The job is named "build" on purpose: the main branch rule requires that check.
 on:
   pull_request:
@@ -38,15 +40,28 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/base" "origin/$BASE_REF"
           git diff --name-only --no-renames "origin/$BASE_REF...HEAD" > "$RUNNER_TEMP/changed.txt"
           bun "$RUNNER_TEMP/base/scripts/check-edit-scope.ts" < "$RUNNER_TEMP/changed.txt"
-      - if: github.event.action != 'closed'
+      - name: What this change needs
+        id: plan
+        if: github.event.action != 'closed'
+        run: git diff --name-only --no-renames "origin/$BASE_REF...HEAD" | bun .github/scripts/plan.ts >> "$GITHUB_OUTPUT"
+      - if: github.event.action != 'closed' && (steps.plan.outputs.tests != 'none' || steps.plan.outputs.build == 'true')
+        run: bun install --frozen-lockfile
+      - name: Tests
+        if: github.event.action != 'closed' && steps.plan.outputs.tests != 'none'
+        env:
+          TESTS: ${{ steps.plan.outputs.tests }}
+        run: bun .github/scripts/run-tests.ts "$TESTS"
+      - name: Build the site and check every link
+        if: github.event.action != 'closed' && steps.plan.outputs.build == 'true'
         run: |
-          bun install --frozen-lockfile
-          bun test
           bun src/build.ts --base "$BASE" --origin "https://${{ github.repository_owner }}.github.io"
           bun scripts/check-links.ts dist --base "$BASE" --origin "https://${{ github.repository_owner }}.github.io"
       - name: Publish or remove the preview folder
         # A pull request from a fork gets a read-only token: build and test only.
+        # Without a build (notes or tests alone) there is no preview, and an older one goes.
         if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          BUILT: ${{ steps.plan.outputs.build }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,7 +69,7 @@ jobs:
           git worktree add pages origin/gh-pages
           git -C pages switch -C gh-pages
           rm -rf "pages/$DIR"
-          if [ "${{ github.event.action }}" != "closed" ]; then
+          if [ "${{ github.event.action }}" != "closed" ] && [ "$BUILT" = "true" ]; then
             mkdir -p "pages/$DIR"
             cp -R dist/. "pages/$DIR/"
           fi
@@ -63,7 +78,7 @@ jobs:
           git -C pages commit -q -m "Preview for #${{ github.event.number }} (${{ github.event.action }})"
           git -C pages push origin gh-pages
       - name: Tell the pull request where the preview is
-        if: github.event.action == 'opened' && github.event.pull_request.head.repo.full_name == github.repository
+        if: github.event.action == 'opened' && steps.plan.outputs.build == 'true' && github.event.pull_request.head.repo.full_name == github.repository
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

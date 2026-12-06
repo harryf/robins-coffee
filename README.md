@@ -30,7 +30,7 @@ The build reads the comedy calendar from the network; offline it warns and carri
 | `app/`, `tools/` | The Studio's Mac window, and its two Swift helpers (Apple Vision, Apple Translation) |
 | `scripts/` | Command line tools, CI checks, the Studio's installer |
 | `test/` | bun tests; they run on a frozen copy of the content in `test/fixture/site/` |
-| `.github/workflows/` | `preview.yml` for every pull request, `deploy.yml` for `main` |
+| `.github/workflows/` | `preview.yml` for every pull request, `deploy.yml` for `main`, `tests.yml` for every test after a merge |
 | `docs/` | Everything below |
 
 ## Documentation
@@ -47,7 +47,7 @@ The build reads the comedy calendar from the network; offline it warns and carri
 
 ## How a change goes live
 
-Open a pull request. CI tests it, builds it, checks every link and posts a preview under `/pr-preview/pr-<number>/`. `main` takes changes only through a pull request with a green `build` check, squash merged; the merge deploys in two to three minutes.
+Open a pull request. CI tests it (a change to the site alone skips the Studio's slow tests), builds it, checks every link and posts a preview under `/pr-preview/pr-<number>/`. `main` takes changes only through a pull request with a green `build` check, squash merged; the merge deploys in two to three minutes.
 
 A merge that touches `src/studio/`, `app/` or `package.json` is also a release of the Studio to the bar's Macs, which update themselves at their next start. Raise `src/studio/version.json` and add the entry to the changelog.
 

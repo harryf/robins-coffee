@@ -1,5 +1,7 @@
 name: Deploy
-# Every push to main is built, tested and published to the gh-pages branch.
+# Every push to main is built and published to the gh-pages branch. The tests ran on the
+# pull request and run once more, off to the side, in the workflow "Full tests": a deploy
+# does not wait for them. A push that changed only notes or tests publishes nothing.
 # A run every morning refreshes the imported events and drops past ones, with no commit.
 on:
   push:
@@ -18,17 +20,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
-      - run: bun install --frozen-lockfile
-      - run: bun test
-      - env:
+      - name: Is there anything new to publish
+        # Compared with the commit that is live (the newest "Deploy <commit>" on gh-pages),
+        # not with the push before this one: GitHub cancels a waiting deploy when the next
+        # one arrives, so the push before may never have gone live. The morning run and a
+        # run started by hand always build. Any doubt builds.
+        id: plan
+        run: |
+          build=true
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && git fetch --quiet origin gh-pages --depth 30; then
+            live="$(git log -n 30 --format=%s FETCH_HEAD | sed -n '/^Deploy [0-9a-f]\{7,\}$/{s/^Deploy //p;q;}')"
+            if [ -n "$live" ] && git cat-file -e "$live^{commit}" 2>/dev/null; then
+              build="$(git diff --name-only --no-renames "$live" HEAD | bun .github/scripts/plan.ts | sed -n 's/^build=//p')"
+            fi
+          fi
+          echo "build=${build:-true}" >> "$GITHUB_OUTPUT"
+      - if: steps.plan.outputs.build == 'true'
+        run: bun install --frozen-lockfile
+      - if: steps.plan.outputs.build == 'true'
+        env:
           # Read by nothing since the phone editor was retired (21 Nov 2026); kept for now.
           BUILD_COMMIT: ${{ github.sha }}
         run: bun src/build.ts --base "/${{ github.event.repository.name }}/" --origin "https://${{ github.repository_owner }}.github.io"
-      - run: bun scripts/check-links.ts dist --base "/${{ github.event.repository.name }}/" --origin "https://${{ github.repository_owner }}.github.io"
+      - if: steps.plan.outputs.build == 'true'
+        run: bun scripts/check-links.ts dist --base "/${{ github.event.repository.name }}/" --origin "https://${{ github.repository_owner }}.github.io"
       - name: Publish dist/ to gh-pages (previews of open pull requests are kept)
+        if: steps.plan.outputs.build == 'true'
         # A pull request's own "closed" run removes its preview, but GitHub keeps only one
         # waiting run per concurrency group, so that run is sometimes cancelled when
         # several merges come close together. The sweep here removes what it missed.

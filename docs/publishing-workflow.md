@@ -14,7 +14,7 @@ flowchart LR
   d --> e["Pull request"]
   e --> f["Check build<br/>preview.yml"]
   f --> g["Squash merge to main"]
-  g --> h["deploy.yml<br/>build, test, link check"]
+  g --> h["deploy.yml<br/>build, link check"]
   h --> i["gh-pages branch"]
   i --> j["Live site"]
   g --> k["Other Macs follow main<br/>within 3 minutes"]
@@ -122,7 +122,7 @@ sequenceDiagram
   S->>H: pull: open the pull request to main
   H->>A: pull_request event
   A->>A: Scope check with the base branch's rule
-  A->>A: bun test, build, link check
+  A->>A: quick tests, build, link check
   A-->>H: Check "build" passed
   loop every 10 s, up to 15 min
     S->>H: checks: where is "build" for this commit?
@@ -176,8 +176,9 @@ Today the rule on `main` asks for zero approvals, so this state is rare ([decisi
 Code: [`.github/workflows/preview.yml`](../.github/workflows/preview.yml), [`scripts/check-edit-scope.ts`](../scripts/check-edit-scope.ts), [`src/scope.ts`](../src/scope.ts).
 
 1. **Scope check**, only for a branch named `edit/...`: the changed paths are run through `inEditScope` as the base branch has it, before anything from the pull request is installed or run. A Studio that went wrong cannot loosen its own guard. `src/scope.ts` imports nothing for this reason.
-2. `bun install --frozen-lockfile`, `bun test`, build with the preview's base path, link check.
-3. The built site is copied to `gh-pages` under `pr-preview/pr-<number>/` and the link is posted on the pull request. The folder is removed when the pull request closes.
+2. `.github/scripts/plan.ts` reads the changed paths and says what the change needs. Notes alone (`docs/`, `README.md`, `CLAUDE.md`): nothing. The site alone (`site/`, which is all a Studio change can be): the quick tests, about ten seconds. Anything else, and any path the plan does not know: every test, the Studio's files side by side (`.github/scripts/run-tests.ts`).
+3. Build with the preview's base path, link check. Skipped when only notes or tests changed.
+4. The built site is copied to `gh-pages` under `pr-preview/pr-<number>/` and the link is posted on the pull request. The folder is removed when the pull request closes.
 
 The job is named `build`. The ruleset on `main` requires a check with that name, and the Studio asks for it by that name (`CHECK_NAME` in `checks.ts`). Rename one and Publish waits for ever.
 
@@ -187,7 +188,9 @@ The scope check guards against a mistake, not against a person: someone with wri
 
 Code: [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml).
 
-Every push to `main` runs the tests, builds with the Pages base (`/robins-coffee/` today), checks the links and replaces the content of `gh-pages`, keeping `pr-preview/`. It also removes the preview folder of any pull request that is merged or closed, in case that pull request's own clean-up run was cancelled. GitHub Pages serves that branch. Nothing commits to `main`.
+Every push to `main` builds with the Pages base (`/robins-coffee/` today), checks the links and replaces the content of `gh-pages`, keeping `pr-preview/`. It also removes the preview folder of any pull request that is merged or closed, in case that pull request's own clean-up run was cancelled. GitHub Pages serves that branch. Nothing commits to `main`.
+
+The deploy runs no tests: the pull request ran them. `tests.yml` ("Full tests") runs every test on every push to `main`, beside the deploy and never in its way, and GitHub sends a mail when it fails. That is where a site change that breaks a Studio test shows up, since its pull request skipped those. A push that changed only notes or tests since the commit that is live publishes nothing.
 
 The same workflow runs every morning at 04:40 UTC with no commit: it reads the comedy feed again and drops past events. If the feed is down it uses the `events.json` the live site published last and warns on the run.
 
