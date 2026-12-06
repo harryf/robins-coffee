@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: read
 concurrency:
   group: gh-pages
   cancel-in-progress: false
@@ -26,7 +27,12 @@ jobs:
           BUILD_COMMIT: ${{ github.sha }}
         run: bun src/build.ts --base "/${{ github.event.repository.name }}/" --origin "https://${{ github.repository_owner }}.github.io"
       - run: bun scripts/check-links.ts dist --base "/${{ github.event.repository.name }}/" --origin "https://${{ github.repository_owner }}.github.io"
-      - name: Publish dist/ to gh-pages (pull request previews are kept)
+      - name: Publish dist/ to gh-pages (previews of open pull requests are kept)
+        # A pull request's own "closed" run removes its preview, but GitHub keeps only one
+        # waiting run per concurrency group, so that run is sometimes cancelled when
+        # several merges come close together. The sweep here removes what it missed.
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -39,6 +45,16 @@ jobs:
           fi
           find pages -mindepth 1 -maxdepth 1 ! -name .git ! -name pr-preview -exec rm -rf {} +
           cp -R dist/. pages/
+          for dir in pages/pr-preview/pr-*; do
+            [ -d "$dir" ] || continue
+            number="${dir##*/pr-}"
+            case "$number" in ''|*[!0-9]*) continue ;; esac
+            state="$(gh pr view "$number" --repo "$GITHUB_REPOSITORY" --json state --jq .state || echo unknown)"
+            if [ "$state" = "MERGED" ] || [ "$state" = "CLOSED" ]; then
+              rm -rf "$dir"
+              echo "removed the preview of #$number ($state)"
+            fi
+          done
           git -C pages add -A
           if git -C pages diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git -C pages commit -q -m "Deploy ${GITHUB_SHA::7}"

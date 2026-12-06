@@ -75,7 +75,7 @@ Why not Hugo, as first planned: a browser cannot run Hugo. The first draft neede
 
 - GitHub Pages, first at `harryf.github.io/robins-coffee/`, later on robins-coffee.ch. Templates never write a bare path: every link goes through the `url` filter, so the sub-path, the domain and a relative build (`--base relative`, for `file://` and the editor preview) all work.
 - `deploy.yml` builds every push to `main` and publishes to the `gh-pages` branch.
-- `preview.yml` builds every pull request into `/pr-preview/pr-<number>/` and removes it when the pull request closes. Approvers review that link.
+- `preview.yml` builds every pull request into `/pr-preview/pr-<number>/` and removes it when the pull request closes; each deploy also removes the preview of any pull request that is no longer open. Approvers review that link.
 - While `preview: true` in `site/data/site.yml`, every page is `noindex` and `robots.txt` disallows everything, so the preview never competes with the live site. The cut-over pull request flips it.
 
 **Repository layout**
