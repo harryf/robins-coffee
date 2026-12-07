@@ -355,9 +355,10 @@ a.event__thumb { cursor: zoom-in; }
   .event__cta.btn { min-height: var(--target-min); padding-block: var(--space-2); }
 }
 
-/* moments: a feed, newest first, in columns that keep each photo's own shape */
-.moments { columns: 3 17rem; column-gap: var(--space-4); }
-.moment { break-inside: avoid; margin-bottom: var(--space-4); background: var(--c-surface); border: var(--border-thin) solid var(--c-line); border-radius: var(--radius-md); overflow: hidden; transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease), border-color var(--motion-fast); }
+/* moments: a feed, newest first, in rows; each card keeps its photo's own shape. A grid, never
+   CSS multi-column: there Safari paints a card's hover lift and glow into the column beside it. */
+.moments { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--space-4); align-items: start; }
+.moment { background: var(--c-surface); border: var(--border-thin) solid var(--c-line); border-radius: var(--radius-md); overflow: hidden; transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease), border-color var(--motion-fast); }
 .moment:hover { transform: translateY(-3px) rotate(-0.4deg); border-color: var(--c-neon); box-shadow: var(--shadow-glow-card) var(--c-neon); }
 .moment img { width: 100%; }
 .moment__link { display: block; cursor: zoom-in; }
@@ -367,8 +368,7 @@ a.event__thumb { cursor: zoom-in; }
 .moment__caption { font-weight: var(--weight-semi); }
 .moment time { display: block; margin-top: var(--space-1); color: var(--c-muted); font-size: var(--size-xs); }
 @media (max-width: 30rem) {
-  .moments { columns: 2; column-gap: var(--space-3); }
-  .moment { margin-bottom: var(--space-3); }
+  .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
   .moment figcaption { padding: var(--space-2) var(--space-3) var(--space-3); font-size: var(--size-xs); }
 }
 
@@ -550,7 +550,7 @@ h3.season__name { font-size: var(--size-lg); }
 .sg-entry__doc { color: var(--c-muted); font-size: var(--size-sm); max-width: var(--measure-form); }
 .sg-device { font-size: var(--size-sm); overflow-wrap: anywhere; }
 .sg-narrow { max-width: var(--measure-form); }
-.sg-narrow.moments { columns: 1; width: 20rem; }
+.sg-narrow.moments { grid-template-columns: 1fr; width: 20rem; }
 .sg-pair { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 .sg-surface { padding: var(--space-4); border-radius: var(--radius-md); border: var(--border-thin) solid var(--c-line); }
 .sg-on-photo { padding: var(--space-6); border-radius: var(--radius-md); background: var(--c-bg); }
