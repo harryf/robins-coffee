@@ -1,0 +1,10 @@
+{% comment %} dock: site (instagram), t, home_url, events_url, gallery_url, menu_url, current (the page's own address, to mark where the visitor is). The phone's way around, where a thumb reaches: a bar fixed to the bottom of the screen with five places, each a roundel icon with one short word under it: what's on, the photos, the menu, the way here (hours and map on the home page) and Instagram. Shown only on a phone, where the header's three links are hidden; on a wider screen the header carries them. {% endcomment %}
+<nav class="dock" aria-label="{{ t.dock_label }}">
+  <a class="dock__link" href="{{ events_url | url }}"{% if current == events_url %} aria-current="page"{% endif %}>{% render 'components/nav-icon', name: 'events' %}<span>{{ t.dock_events }}</span></a>
+  <a class="dock__link" href="{{ gallery_url | url }}"{% if current == gallery_url %} aria-current="page"{% endif %}>{% render 'components/nav-icon', name: 'moments' %}<span>{{ t.dock_photos }}</span></a>
+  {%- if menu_url %}
+  <a class="dock__link" href="{{ menu_url | url }}"{% if current == menu_url %} aria-current="page"{% endif %}>{% render 'components/nav-icon', name: 'menu' %}<span>{{ t.nav_menu }}</span></a>
+  {%- endif %}
+  <a class="dock__link" href="{{ home_url | url }}#visit">{% render 'components/nav-icon', name: 'visit' %}<span>{{ t.dock_visit }}</span></a>
+  <a class="dock__link" href="https://www.instagram.com/{{ site.instagram }}/" rel="noopener">{% render 'components/nav-icon', name: 'instagram' %}<span>{{ t.instagram }}</span></a>
+</nav>

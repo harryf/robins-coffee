@@ -147,6 +147,31 @@ describe("gallery", () => {
     expect(de.split('id="moments"')[1]!.split("</section>")[0]).toContain('href="/robins-coffee/de/gallery/"');
   });
 
+  test("the phone's dock has five places with a word each: what's on, photos, menu, the way here, Instagram", async () => {
+    const dockOf = (html: string) => html.split('<nav class="dock"')[1]!.split("</nav>")[0]!;
+    const en = dockOf(await page("index.html"));
+    const de = dockOf(await page("de/index.html"));
+    expect([...en.matchAll(/<a class="dock__link" href="([^"]+)"/g)].map((m) => m[1])).toEqual(["/robins-coffee/events/", "/robins-coffee/gallery/", "/robins-coffee/menu/", "/robins-coffee/#visit", "https://www.instagram.com/robinsbarandcoffee/"]);
+    expect([...en.matchAll(/<\/svg>\s*<span>([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(["Events", "Photos", "Menu", "Find us", "Instagram"]);
+    expect([...de.matchAll(/<\/svg>\s*<span>([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(["Events", "Fotos", "Karte", "Anfahrt", "Instagram"]);
+    expect(de).toContain('href="/robins-coffee/de/#visit"');
+    expect(en).not.toContain("aria-current");
+    // The page the visitor is on is marked, and only that one.
+    const events = dockOf(await page("events/index.html"));
+    expect(events.match(/aria-current="page"/g)).toHaveLength(1);
+    expect(events).toMatch(/href="\/robins-coffee\/events\/" aria-current="page"/);
+    // The home page has the place the dock's fourth link jumps to.
+    expect(await page("index.html")).toContain('id="visit"');
+  });
+
+  test("the hero says what the place is, by night and by day, and the photos lead on to Instagram", async () => {
+    const en = await page("index.html");
+    expect(en).toContain('<span data-theme-only="night">Cocktail bar · Zürich Old Town</span><span data-theme-only="day">Coffee bar · Zürich Old Town</span>');
+    expect(await page("de/index.html")).toContain('<span data-theme-only="night">Cocktailbar · Zürcher Altstadt</span><span data-theme-only="day">Kaffeebar · Zürcher Altstadt</span>');
+    expect(en.split('id="moments"')[1]!.split("</section>")[0]).toMatch(/href="https:\/\/www\.instagram\.com\/robinsbarandcoffee\/" rel="noopener">More on Instagram</);
+    expect(await page("gallery/index.html")).toMatch(/rel="noopener">More on Instagram</);
+  });
+
   test("feed: false keeps a moment out of the home feed and in the gallery", async () => {
     const key = "moments/2026-10-10-a-regular.md";
     const hidden = { ...files, [key]: files[key]!.replace("\ncaption:", "\nfeed: false\ncaption:") };

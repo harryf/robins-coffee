@@ -64,7 +64,7 @@ code { font-size: var(--size-code); color: var(--c-amber); }
 .site-header { position: absolute; inset: 0 0 auto 0; z-index: var(--z-header); padding-block: var(--space-4); }
 .site-header__row, .site-header__side { display: flex; align-items: center; gap: var(--space-4); }
 .site-header__row { justify-content: space-between; }
-/* The three places of the site, as pills with a roundel icon; on a phone the icon alone. */
+/* The three places of the site, as pills with a roundel icon; on a phone the dock takes over. */
 .site-nav { display: flex; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
 .brand { display: flex; align-items: center; gap: var(--space-3); min-height: var(--target-min); }
 .brand__mark { width: var(--target-min); height: var(--target-min); }
@@ -102,24 +102,36 @@ main > :first-child:not(.hero) { padding-top: var(--space-24); }
 @keyframes pulse { 70% { box-shadow: 0 0 0 var(--space-2) transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (max-width: 36rem) {
   .site-header .pill { display: none; }
-  /* The roundel, three links and the theme switch on one row of a phone: tighter gaps,
-     and the wordmark gives way (the roundel carries the name for screen readers).
-     Each link keeps its 44 px of height and is wider than that with its word. */
-  .site-header .brand__word { display: none; }
+  /* On a phone the three links live in the dock at the bottom, in reach of a thumb.
+     The top row is the roundel with its wordmark, the theme switch and the language. */
+  .site-nav { display: none; }
   .site-header .theme-switch { margin-inline: var(--space-1); }
   .site-header__row, .brand { gap: var(--space-2); }
   .site-header__side { gap: 0; }
   .site-header .langs__now { padding-inline: var(--space-1); }
-  .site-nav { gap: var(--space-1); }
-  .site-header .nav-link { justify-content: center; width: var(--target-min); padding: 0; }
-  .site-header .nav-link__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .brand { flex: none; }
   .brand__word { height: 26px; }
 }
 /* Below 360 px the roundel stands alone. */
 @media (max-width: 22.4rem) { .brand__word { display: none; } }
 
+/* dock: the phone's way around, fixed to the bottom of the screen where a thumb reaches.
+   Five places, each a roundel icon over one short word. Hidden on a wider screen. */
+.dock { display: none; }
+@media (max-width: 36rem) {
+  .dock { display: flex; position: fixed; inset: auto var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom)) var(--space-2); z-index: var(--z-header); padding: var(--space-1); border: var(--border-thin) solid var(--c-line); border-radius: var(--radius-md); background: var(--c-raised); box-shadow: var(--shadow-glow-card) var(--c-bg); }
+  .dock__link { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-height: var(--target-comfortable); padding-block: var(--space-1); border-radius: var(--radius-sm); font-weight: var(--weight-bold); font-size: var(--size-xs); line-height: var(--leading-none); color: var(--c-text); text-decoration: none; white-space: nowrap; }
+  .dock__link:hover, .dock__link[aria-current] { color: var(--c-neon); }
+  .dock__link[aria-current] { background: var(--c-surface); }
+  /* The dock must not cover the end of the page. */
+  .dock ~ .site-footer { padding-bottom: calc(var(--space-24) + var(--space-8) + env(safe-area-inset-bottom)); }
+}
+/* On the narrowest phones five equal parts are too small for the longest word:
+   each place is as wide as its word and the room left over is shared out. */
+@media (max-width: 22.4rem) { .dock__link { flex: 1 0 auto; } }
+
 /* buttons */
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--target-comfortable); padding: var(--space-3) var(--space-6); border-radius: var(--radius-pill); border: var(--border-thick) solid currentColor; color: var(--c-text); font-weight: var(--weight-bold); text-decoration: none; transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease); }
 .btn:hover { color: var(--c-text); transform: translateY(-2px); }
 .btn--neon { background: var(--c-neon); border-color: var(--c-neon); color: var(--c-on-neon); }
@@ -162,7 +174,8 @@ main > :first-child:not(.hero) { padding-top: var(--space-24); }
 .hero__kicker .pill::after { content: "\00b7"; margin-inline: var(--space-1); }
 @media (max-width: 36rem) {
   .hero { min-height: min(88svh, 56rem); }
-  .hero__status { display: inline; }
+  .hero__status { display: block; margin-bottom: var(--space-1); }
+  .hero__kicker .pill::after { content: none; }
 }
 .hero__body > * + * { margin-top: var(--space-4); }
 .hero__title { font-size: var(--size-xxl); max-width: var(--measure-title); text-shadow: 0 2px 1.5rem color-mix(in srgb, var(--scrim) 60%, transparent); }

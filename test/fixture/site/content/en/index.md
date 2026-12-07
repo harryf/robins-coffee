@@ -2,7 +2,9 @@
 title: "ROBIN's Bar & Coffee, Zürich Old Town"
 description: "Coffee bar by day, cocktails and comedy by night. Zähringerstrasse 33 in Zürich's Old Town."
 layout: home
-kicker: "Zürich Old Town"
+# The small line over the headline says what the place is: by night, then by day.
+kicker: "Cocktail bar · Zürich Old Town"
+kicker_day: "Coffee bar · Zürich Old Town"
 # By night (and without JavaScript). The words after the first sentence glow in neon.
 headline: "Nothing to do in Zürich tonight? Now there is."
 # By day.

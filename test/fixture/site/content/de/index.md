@@ -2,7 +2,9 @@
 title: "ROBIN's Bar & Coffee, Zürcher Altstadt"
 description: "Tagsüber Kaffeebar, abends Cocktails und Comedy. Zähringerstrasse 33 in der Zürcher Altstadt."
 layout: home
-kicker: "Zürcher Altstadt"
+# The small line over the headline says what the place is: by night, then by day.
+kicker: "Cocktailbar · Zürcher Altstadt"
+kicker_day: "Kaffeebar · Zürcher Altstadt"
 # Abends (und ohne JavaScript). Was nach dem ersten Satz kommt, leuchtet als Neon.
 headline: "Nichts los in Zürich heute Abend? Bei uns schon."
 # Tagsüber.

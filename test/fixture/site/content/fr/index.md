@@ -2,7 +2,9 @@
 title: "ROBIN's Bar & Coffee, vieille ville de Zurich"
 description: "Bar à café le jour, cocktails et comedy le soir. Zähringerstrasse 33, dans la vieille ville de Zurich."
 layout: home
-kicker: "Vieille ville de Zurich"
+# The small line over the headline says what the place is: by night, then by day.
+kicker: "Bar à cocktails · Vieille ville de Zurich"
+kicker_day: "Bar à café · Vieille ville de Zurich"
 headline: "Rien à faire à Zurich ce soir? Maintenant, si."
 headline_day: "Envie d'une heure au calme dans la vieille ville? Installe-toi."
 guests_title: "Et toi, tu es lequel?"
