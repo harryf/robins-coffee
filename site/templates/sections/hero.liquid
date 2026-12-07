@@ -1,4 +1,4 @@
-{% comment %} hero: page (kicker, headline, headline_day, visit_title), home (hero_photo, hero_photo_day), photos, site, t, events_next, events_soon, events_url, menu. A calm first screen: the photo, a small line (on a phone the open state, then the kicker), the headline and one line under it. That line is the event-promo that site.js picks for tonight or tomorrow; when none shows (or without JavaScript) one button stands there: by night what's on, by day the way here. Full-height photo, text at its foot; always light on dark (on-photo). By day (coffee) it shows hero_photo_day and headline_day; by night (cocktails) hero_photo and headline. Only the photo on show is loaded. The last sentence of a headline becomes the neon sign. {% endcomment %}
+{% comment %} hero: page (kicker, kicker_day, headline, headline_day, visit_title), home (hero_photo, hero_photo_day), photos, site, t, events_next, events_soon, events_url, menu. A calm first screen: the photo, a small line that says what the place is (kicker by night, kicker_day by day; on a phone the open state stands on its own line above it), the headline and one line under it. That line is the event-promo that site.js picks for tonight or tomorrow; when none shows (or without JavaScript) one button stands there: by night what's on, by day the way here. Full-height photo, text at its foot; always light on dark (on-photo). By day (coffee) it shows hero_photo_day and headline_day; by night (cocktails) hero_photo and headline. Only the photo on show is loaded. The last sentence of a headline becomes the neon sign. {% endcomment %}
 <section class="hero on-photo">
   <div class="hero__photo">
     {%- if home.hero_photo_day %}
@@ -9,7 +9,7 @@
     {%- endif %}
   </div>
   <div class="wrap hero__body">
-    <p class="eyebrow hero__kicker"><span class="hero__status">{% render 'components/open-pill', t: t %}</span>{{ page.kicker }}</p>
+    <p class="eyebrow hero__kicker"><span class="hero__status">{% render 'components/open-pill', t: t %}</span>{% if page.kicker_day %}<span data-theme-only="night">{{ page.kicker }}</span><span data-theme-only="day">{{ page.kicker_day }}</span>{% else %}{{ page.kicker }}{% endif %}</p>
     {%- if page.headline_day %}
     <h1 class="hero__title" data-theme-only="night">{{ page.headline | neon_last | raw }}</h1>
     <h1 class="hero__title" data-theme-only="day">{{ page.headline_day | neon_last | raw }}</h1>

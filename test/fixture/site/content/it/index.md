@@ -2,7 +2,9 @@
 title: "ROBIN's Bar & Coffee, centro storico di Zurigo"
 description: "Caffè di giorno, cocktail e comedy di sera. Zähringerstrasse 33, nel centro storico di Zurigo."
 layout: home
-kicker: "Centro storico di Zurigo"
+# The small line over the headline says what the place is: by night, then by day.
+kicker: "Cocktail bar · Centro storico di Zurigo"
+kicker_day: "Caffè · Centro storico di Zurigo"
 headline: "Niente da fare a Zurigo stasera? Adesso sì."
 headline_day: "Ti serve un'ora di calma in centro storico? Siediti."
 guests_title: "Tu chi sei?"
