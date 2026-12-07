@@ -637,6 +637,11 @@ describe("design tokens", () => {
 // Milestone 6: the design system is complete when nothing shared is typed by hand.
 const css = await Bun.file(join(SITE, "assets/css/site.css")).text();
 describe("design system", () => {
+  test("no multi-column layout: Safari paints a hovered card into the column beside it", () => {
+    expect(css).not.toMatch(/(^|[\s;{])columns\s*:/);
+    expect(css).not.toMatch(/break-inside/);
+  });
+
   // Properties whose values are shared scales. A component's own geometry (width, height,
   // columns, transforms, positions) is not in this list on purpose.
   const SCALED = /^(font|font-size|font-weight|font-family|line-height|letter-spacing|gap|column-gap|row-gap|margin(-[a-z-]+)?|padding(-[a-z-]+)?|border(-[a-z-]+)?|outline|outline-offset|z-index|box-shadow|transition|animation|max-width)$/;

@@ -29,7 +29,7 @@ Seven photos from the bar's group (October and November 2026) and the two logo f
 - The hero photo is never repeated as the first card of the feed.
 - Two font families. No third "handwriting" font; the wall lettering stays in the photos.
 - Motion is slow and small, and all of it stops under `prefers-reduced-motion`, except the ticker (Harry's decision, 16 Nov 2026).
-- Photos keep their own shape in the feed (columns, no forced crops).
+- Photos keep their own shape in the feed (rows of cards, no forced crops). The feed is a grid, not CSS columns: Safari paints a hovered card's lift and glow into the next column (seen 7 Dec 2026).
 
 ## Open
 
