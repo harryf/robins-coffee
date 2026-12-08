@@ -345,3 +345,19 @@
     });
   });
 })();
+
+// The dock on the home page: "find us" is a section of this page, so while it is in the
+// middle of the screen the dock's mark moves from home to that place (aria-current says
+// "location" there) and back when it leaves. The styles follow aria-current.
+(function () {
+  var dock = document.querySelector("[data-dock-spy]");
+  var part = dock && document.getElementById(dock.getAttribute("data-dock-spy"));
+  var home = dock && dock.querySelector('[data-dock="home"]');
+  var place = dock && dock.querySelector('[data-dock="' + dock.getAttribute("data-dock-spy") + '"]');
+  if (!part || !home || !place || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (entries) {
+    var there = entries[entries.length - 1].isIntersecting;
+    if (there) { home.removeAttribute("aria-current"); place.setAttribute("aria-current", "location"); }
+    else { place.removeAttribute("aria-current"); home.setAttribute("aria-current", "page"); }
+  }, { rootMargin: "-45% 0px -45% 0px" }).observe(part);
+})();

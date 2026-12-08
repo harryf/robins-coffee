@@ -101,7 +101,7 @@
 
     <h3 class="h-lg">Card and surface</h3>
     <div class="sg-pair">
-      <div class="card"><p class="eyebrow">Card</p><p>On the page background.</p></div>
+      <div class="card"><p class="eyebrow">Card</p><p>On the page background. Kept for a thing that stands alone; lists (events, guests, find us) are rows between hairlines, not cards.</p></div>
       <div class="section--surface sg-surface"><div class="card"><p class="eyebrow">Card on a surface</p><p>Inside <code>section--surface</code> it is one step lighter.</p></div></div>
     </div>
 
@@ -118,9 +118,11 @@
       {%- when 'contact-form' %}
       <div class="sg-narrow">{% render 'components/contact-form', site: site, t: t %}</div>
       {%- when 'nav-icon' %}
-      <p>{% render 'components/nav-icon', name: 'events' %} {% render 'components/nav-icon', name: 'moments' %} {% render 'components/nav-icon', name: 'menu' %} {% render 'components/nav-icon', name: 'coffee' %} {% render 'components/nav-icon', name: 'visit' %} {% render 'components/nav-icon', name: 'instagram' %} The header's three places, the coffee cup and cocktail of the theme switch, and the map pin and camera of the phone's dock.</p>
+      <p>{% render 'components/nav-icon', name: 'events' %} {% render 'components/nav-icon', name: 'moments' %} {% render 'components/nav-icon', name: 'menu' %} {% render 'components/nav-icon', name: 'coffee' %} {% render 'components/nav-icon', name: 'visit' %} {% render 'components/nav-icon', name: 'instagram' %} {% render 'components/nav-icon', name: 'home' %} The header's three places, the coffee cup and cocktail of the theme switch, and the map pin, the camera and the roundel's R (home) of the phone's dock.</p>
+      <p><span class="site-nav"><a class="nav-link" href="#components">{% render 'components/nav-icon', name: 'events' %}<span class="nav-link__text">A place</span></a> <a class="nav-link" href="#components" aria-current="page">{% render 'components/nav-icon', name: 'menu' %}<span class="nav-link__text">The place you are in</span></a></span></p>
+      <p>The place the visitor is in is filled and has the checked strip under it: shape, not colour alone.</p>
       {%- when 'dock' %}
-      <p>On a phone it is fixed to the bottom of this page; make the window narrow to see it. A wider screen has the header's links and no dock.</p>
+      <p>On a phone it is fixed to the bottom of this page; make the window narrow to see it. A wider screen has the header's links and no dock. Six places, home first. The place the visitor is in has a filled roundel, heavier words and the checked strip on the dock's top edge.</p>
       {%- when 'drink-card' %}
       <div class="drinks sg-narrow">{% render 'components/drink-card', d: menu.drinks[0] %}</div>
       {%- when 'event-card' %}
