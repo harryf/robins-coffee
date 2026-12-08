@@ -28,10 +28,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0b0a" data-night="#0c0b0a" data-day="#1b110b">
 <link rel="icon" href="/robins-coffee/favicon.ico" sizes="32x32">
-<link rel="icon" type="image/png" sizes="192x192" href="/robins-coffee/assets/icons/icon-192.png?v=366o34s4">
-<link rel="apple-touch-icon" href="/robins-coffee/assets/icons/apple-touch-icon.png?v=366o34s4">
+<link rel="icon" type="image/png" sizes="192x192" href="/robins-coffee/assets/icons/icon-192.png?v=bc2kdhk7">
+<link rel="apple-touch-icon" href="/robins-coffee/assets/icons/apple-touch-icon.png?v=bc2kdhk7">
 <link rel="preload" href="/robins-coffee/assets/fonts/alfa-slab-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/robins-coffee/assets/site.css?v=366o34s4">
+<link rel="stylesheet" href="/robins-coffee/assets/site.css?v=bc2kdhk7">
 <script>
 // Day or night: the page follows the Zürich clock, like the bar does (coffee colours
 // by day, cocktail colours at night). The switch in the header overrules the clock for
@@ -58,9 +58,9 @@
 
 <header class="site-header on-photo">
   <div class="wrap site-header__row">
-    <a class="brand" href="/robins-coffee/it/" aria-label="ROBIN&#39;s Bar &amp; Coffee">
-      <img class="brand__mark theme-invert" src="/robins-coffee/assets/brand/logo-roundel-white.png?v=366o34s4" alt="" width="44" height="44">
-      <img class="brand__word theme-invert" src="/robins-coffee/assets/brand/wordmark-white.png?v=366o34s4" alt="ROBIN&#39;s" width="117" height="40">
+    <a class="brand" href="/robins-coffee/it/" aria-label="ROBIN&#39;s Bar &amp; Coffee" aria-current="page">
+      <img class="brand__mark theme-invert" src="/robins-coffee/assets/brand/logo-roundel-white.png?v=bc2kdhk7" alt="" width="44" height="44">
+      <img class="brand__word theme-invert" src="/robins-coffee/assets/brand/wordmark-white.png?v=bc2kdhk7" alt="ROBIN&#39;s" width="117" height="40">
     </a>
     <nav class="site-nav" aria-label="ROBIN&#39;s">
       <a class="nav-link" href="/robins-coffee/it/events/">
@@ -126,7 +126,14 @@
 </header>
 
 
-<nav class="dock" aria-label="Accesso rapido">
+<nav class="dock" aria-label="Accesso rapido" data-dock-spy="visit">
+  <a class="dock__link" href="/robins-coffee/it/" aria-current="page" data-dock="home">
+<svg class="nav-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="16" cy="16" r="14.6" stroke-width="1.6"/>
+  <circle cx="16" cy="16" r="12.2" stroke-width="1.1" stroke-dasharray="0.1 2.4"/>
+  <text class="nav-icon__r" x="16" y="16.4" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">R</text>
+</svg>
+<span>Home</span></a>
   <a class="dock__link" href="/robins-coffee/it/events/">
 <svg class="nav-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="16" cy="16" r="14.6" stroke-width="1.6"/>
@@ -154,7 +161,7 @@
   <circle cx="20.2" cy="7.6" r="1.1" fill="currentColor" stroke="none"/>
 </svg>
 <span>Menu</span></a>
-  <a class="dock__link" href="/robins-coffee/it/#visit">
+  <a class="dock__link" href="/robins-coffee/it/#visit" data-dock="visit">
 <svg class="nav-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="16" cy="16" r="14.6" stroke-width="1.6"/>
   <circle cx="16" cy="16" r="12.2" stroke-width="1.1" stroke-dasharray="0.1 2.4"/>
@@ -353,7 +360,7 @@
 </article>
 
     </div>
-    <p><a class="btn" href="/robins-coffee/it/events/">Tutto il programma</a></p>
+    <p><a class="more" href="/robins-coffee/it/events/">Tutto il programma</a></p>
   </div>
 </section>
 
@@ -381,7 +388,7 @@
 
       </div>
     </div>
-    <p><a class="btn" href="/robins-coffee/it/menu/">Tutto il menu e tutte le stagioni</a></p>
+    <p><a class="more" href="/robins-coffee/it/menu/">Tutto il menu e tutte le stagioni</a></p>
   </div>
 </section>
 
@@ -391,35 +398,35 @@
   <div class="wrap">
     <h2 class="h-xl">Tu chi sei?</h2>
     <div class="guests" data-arrange data-day="daytime,visitors,students,comedy,regulars">
-      <article class="card guest" data-key="visitors">
+      <article class="guest" data-key="visitors">
         <p class="eyebrow">In visita a Zurigo</p>
         <h3 class="guest__title">Non sai cosa fare stasera?</h3>
         <p>Sei nel centro storico, a due passi da Central. Cocktail, stand-up comedy in inglese e gente da conoscere.</p>
-        <p class="guest__go"><a href="/robins-coffee/it/events/">In programma <span aria-hidden="true">→</span></a></p>
+        <p class="guest__go"><a href="/robins-coffee/it/events/">In programma</a></p>
       </article>
-      <article class="card guest" data-key="comedy">
+      <article class="guest" data-key="comedy">
         <p class="eyebrow">Comedy</p>
         <h3 class="guest__title">Sei qui per lo spettacolo?</h3>
         <p>Biglietti da CHF 5. Alcuni spettacoli sono gratis. Vieni presto per un buon posto e un drink prima del primo comico.</p>
-        <p class="guest__go"><a href="/robins-coffee/it/events/">Scegli uno spettacolo <span aria-hidden="true">→</span></a></p>
+        <p class="guest__go"><a href="/robins-coffee/it/events/">Scegli uno spettacolo</a></p>
       </article>
-      <article class="card guest" data-key="students">
+      <article class="guest" data-key="students">
         <p class="eyebrow">ETH e UZH</p>
         <h3 class="guest__title">Cerchi un posto per il tuo gruppo?</h3>
         <p>Gli studenti si trovano qui e organizzano le loro serate. Ne stai preparando una? Raccontacela.</p>
-        <p class="guest__go"><a href="#contact">Scrivici <span aria-hidden="true">→</span></a></p>
+        <p class="guest__go"><a href="#contact">Scrivici</a></p>
       </article>
-      <article class="card guest" data-key="regulars">
+      <article class="guest" data-key="regulars">
         <p class="eyebrow">Clienti abituali</p>
         <h3 class="guest__title">Di nuovo qui?</h3>
         <p>Che bello rivederti. Ecco le novità del menu e chi è in scena questa settimana.</p>
-        <p class="guest__go"><a href="#menu">Nel menu <span aria-hidden="true">→</span></a></p>
+        <p class="guest__go"><a href="#menu">Nel menu</a></p>
       </article>
-      <article class="card guest" data-key="daytime">
+      <article class="guest" data-key="daytime">
         <p class="eyebrow">Di giorno</p>
         <h3 class="guest__title">Un amico da vedere? Un libro? Un portatile?</h3>
         <p>Di giorno ROBIN&#39;s è tranquillo e accogliente: buon caffè, un tavolo calmo, tempo per parlare, leggere o lavorare.</p>
-        <p class="guest__go"><a href="#visit">Orari <span aria-hidden="true">→</span></a></p>
+        <p class="guest__go"><a href="#visit">Orari</a></p>
       </article>
     </div>
   </div>
@@ -560,7 +567,7 @@
 
 </div>
 
-    <p class="btn-row"><a class="btn" href="/robins-coffee/it/gallery/">Tutte le foto</a> <a class="btn" href="https://www.instagram.com/robinsbarandcoffee/" rel="noopener">Altro su Instagram</a></p>
+    <p class="more-row"><a class="more" href="/robins-coffee/it/gallery/">Tutte le foto</a> <a class="more" href="https://www.instagram.com/robinsbarandcoffee/" rel="noopener">Altro su Instagram</a></p>
   </div>
 </section>
 
@@ -568,7 +575,7 @@
 
 <section class="section section--surface" id="about">
   <div class="wrap about">
-    <img class="about__roundel theme-invert" src="/robins-coffee/assets/brand/logo-roundel-white.png?v=366o34s4" alt="" width="173" height="173" loading="lazy">
+    <img class="about__roundel theme-invert" src="/robins-coffee/assets/brand/logo-roundel-white.png?v=bc2kdhk7" alt="" width="173" height="173" loading="lazy">
     <div class="prose">
       <h2 class="h-xl">Resta un po&#39;</h2>
       <p>ROBIN&#39;s coffee è stato fondato nel 2022 da Dennis Cobarrubias e dalla famiglia Sallahi.</p>
@@ -614,13 +621,13 @@
   <div class="wrap">
     <h2 class="h-xl">Dove siamo</h2>
     <div class="visit">
-      <div class="card">
+      <div class="visit__part">
         <h3 class="eyebrow">Indirizzo</h3>
         <p class="lead">Zähringerstrasse 33<br>8001 Zürich</p>
         <p><a class="btn btn--neon" href="https://maps.app.goo.gl/pUvDQa4cqUcahSdu6" rel="noopener">Apri in Google Maps</a></p>
         <p class="rating"><a href="https://maps.app.goo.gl/pUvDQa4cqUcahSdu6" rel="noopener"><span class="rating__star" aria-hidden="true">★</span> 4.8 su 5 su Google, da 299 recensioni</a></p>
       </div>
-      <div class="card">
+      <div class="visit__part">
         <h3 class="eyebrow">Orari</h3>
         
 <dl class="hours">
@@ -634,7 +641,7 @@
 <span class="pill" data-open-pill hidden><span class="pill__dot" aria-hidden="true"></span><span data-open-text></span></span>
 </p>
       </div>
-      <div class="card">
+      <div class="visit__part">
         <h3 class="eyebrow">Contatto</h3>
         <p class="lead taps"><a href="tel:+41442536202">+41 44 253 62 02</a><a href="mailto:info@robins-coffee.ch">info@robins-coffee.ch</a></p>
         <p><a class="btn" href="https://www.instagram.com/robinsbarandcoffee/" rel="noopener">Instagram</a></p>
@@ -685,7 +692,7 @@
 <footer class="site-footer">
   <div class="wrap site-footer__grid">
     <div>
-      <img class="theme-invert" src="/robins-coffee/assets/brand/wordmark-white.png?v=366o34s4" alt="ROBIN&#39;s" width="146" height="50" loading="lazy">
+      <img class="theme-invert" src="/robins-coffee/assets/brand/wordmark-white.png?v=bc2kdhk7" alt="ROBIN&#39;s" width="146" height="50" loading="lazy">
       <p>Zähringerstrasse 33<br>8001 Zürich</p>
     </div>
     <div>
@@ -709,7 +716,7 @@
 
 <script type="application/json" id="hours-data">{"regular":[{"days":["mo","tu","we","th"],"open":"16:00","close":"00:00"},{"days":["fr"],"open":"16:00","close":"02:00"},{"days":["sa"],"open":"10:00","close":"02:00"},{"days":["su"],"open":"10:00","close":"00:00"}],"exceptions":[]}</script>
 <script type="application/json" id="i18n-data">{"nav_home":"Home","open_now":"Aperto ora","opens_at":"Apre alle {time}","until_late":"fino a tardi","midnight":"mezzanotte","open_until_midnight":"Aperto fino a mezzanotte","closed_today":"Chiuso oggi","closed":"Chiuso","og_locale":"it_CH","notfound_title":"Questa pagina non c'è","notfound_text":"L'indirizzo forse è vecchio o scritto male. Il bar invece è sempre allo stesso posto.","notfound_home":"Alla pagina iniziale","hours":"Orari","address":"Indirizzo","contact":"Contatto","call":"Chiama","email":"E-mail","map":"Apri in Google Maps","instagram":"Instagram","skip":"Vai al contenuto","lang_name":"Italiano","lang_menu":"Lingua","days":{"mo":"Lunedì","tu":"Martedì","we":"Mercoledì","th":"Giovedì","fr":"Venerdì","sa":"Sabato","su":"Domenica"},"days_short":{"mo":"Lun","tu":"Mar","we":"Mer","th":"Gio","fr":"Ven","sa":"Sab","su":"Dom"},"range_sep":" – ","months":["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],"months_short":["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"],"date_short":"{day} {month} {year}","date_event":"{weekday} {day} {month}","nav_events":"In programma","dock_label":"Accesso rapido","dock_events":"Eventi","dock_photos":"Foto","dock_visit":"Trovaci","instagram_more":"Altro su Instagram","nav_gallery":"Momenti","nav_menu":"Menu","gallery_all":"Tutte le foto","gallery_loose":"Altro dal bar","photo_enlarge":"Ingrandisci","lightbox_label":"Visualizzatore di foto","lightbox_close":"Chiudi","lightbox_prev":"Foto precedente","lightbox_next":"Foto successiva","events_title":"In programma","events_all":"Tutto il programma","today":"Oggi","tonight":"Stasera","tomorrow":"Domani","events_week":"Questa settimana","promo_more_one":"e un altro","promo_more":"e altri {n}","event_poster":"Locandina di {name}","price_from":"Biglietti da CHF {price}.","price_some_free":"Alcuni spettacoli sono gratis.","hero_whats_on":"In programma","hero_drinks":"I cocktail","events_none":"Per ora non c'è niente in programma. Passa comunque.","events_subscribe":"Aggiungi tutti gli eventi al tuo calendario","tickets":"Biglietti","event_walk_in":"Passa e basta","menu_title":"Nel menu","menu_all":"Tutto il menu e tutte le stagioni","menu_seasons_other":"Altre stagioni","season_now":"Nel menu adesso","season_past":"Era nel menu","season_upcoming":"Presto nel menu","drink_experience":"Com'è berlo","drink_ingredients":"Cosa c'è dentro","drink_method":"Come si prepara","drink_photos":"Foto","drink_seasons":"Nel menu in","drink_back":"Torna al menu","drink_page_title":"{name}, un cocktail al {bar} di {city}","amount_decimal":",","units":{"cl":["cl","cl"],"ml":["ml","ml"],"g":["g","g"],"dash":["spruzzo","spruzzi"],"drop":["goccia","gocce"],"barspoon":["cucchiaino da bar","cucchiaini da bar"],"piece":["pezzo","pezzi"]},"free_entry":"Entrata libera","event_languages":{"en":"in inglese","de":"in tedesco","it":"","fr":"in francese","es":"in spagnolo"},"open_until":"Aperto fino alle {time}","ticker_pause":"Ferma il testo scorrevole","theme_switch":"Colori della notte","looks_title":"Colori a scelta","looks_day":"Giorno","looks_night":"Notte","google_rating":"{value} su 5 su Google, da {count} recensioni","contact_title":"Scrivici","form_name":"Nome","form_phone":"Telefono","form_message":"Messaggio","form_optional":"facoltativo","form_send":"Scrivi l'e-mail","form_hint":"Si apre la tua app e-mail con il messaggio pronto da inviare a {email}.","form_subject":"Messaggio dal sito","ticker":["Caffè","Cocktail","Comedy","Musica dal vivo","Scacchi","Zähringerstrasse 33","Centro storico di Zurigo"]}</script>
-<script src="/robins-coffee/assets/js/when.js?v=366o34s4" defer></script>
-<script src="/robins-coffee/assets/js/site.js?v=366o34s4" defer></script>
+<script src="/robins-coffee/assets/js/when.js?v=bc2kdhk7" defer></script>
+<script src="/robins-coffee/assets/js/site.js?v=bc2kdhk7" defer></script>
 </body>
 </html>
