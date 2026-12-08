@@ -65,8 +65,9 @@ code { font-size: var(--size-code); color: var(--c-amber); }
 .site-header__row { justify-content: space-between; }
 /* The three places of the site, as pills with a roundel icon; on a phone the dock takes over. */
 .site-nav { display: flex; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
-.brand { display: flex; align-items: center; gap: var(--space-3); min-height: var(--target-min); }
-.brand__mark { width: var(--target-min); height: var(--target-min); }
+/* The roundel and wordmark never give way: when the row is short of room, the things beside them do. */
+.brand { display: flex; flex: none; align-items: center; gap: var(--space-3); min-height: var(--target-min); }
+.brand__mark { flex: none; width: var(--target-min); height: var(--target-min); }
 .brand__word { width: auto; height: 34px; }
 .nav-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--target-min); padding-inline: var(--space-1) var(--space-4); border: var(--border-thin) solid var(--c-line); border-radius: var(--radius-pill); background: var(--c-raised); font-weight: var(--weight-bold); font-size: var(--size-sm); color: var(--c-text); text-decoration: none; white-space: nowrap; transition: border-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease); }
 .nav-link:hover { color: var(--c-neon); border-color: var(--c-neon); }
@@ -112,8 +113,19 @@ main > :first-child:not(.hero) { padding-top: var(--space-24); }
 .pill--walkin { color: var(--c-amber); font-weight: var(--weight-bold); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .pill.is-open .pill__dot { background: var(--c-green); box-shadow: 0 0 0 0 var(--c-green); animation: pulse var(--motion-pulse) var(--motion-ease) 3; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 var(--space-2) transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-@media (max-width: 36rem) {
+/* Between a phone and a full desk (a phone held sideways, a small tablet) the row is short of
+   room: the open state moves from the header to the line over the headline, the gaps close up,
+   and below 48rem the three links keep their roundel and drop their word (still read out). */
+@media (max-width: 61.99rem) {
   .site-header .pill { display: none; }
+  .site-header__row, .site-header__side { gap: var(--space-2); }
+  .brand__word { height: 26px; }
+}
+@media (max-width: 47.99rem) {
+  .nav-link { padding-inline: var(--space-1); }
+  .nav-link__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 36rem) {
   /* On a phone the three links live in the dock at the bottom, in reach of a thumb.
      The top row is the roundel with its wordmark, the theme switch and the language. */
   .site-nav { display: none; }
@@ -121,8 +133,6 @@ main > :first-child:not(.hero) { padding-top: var(--space-24); }
   .site-header__row, .brand { gap: var(--space-2); }
   .site-header__side { gap: 0; }
   .site-header .langs__now { padding-inline: var(--space-1); }
-  .brand { flex: none; }
-  .brand__word { height: 26px; }
 }
 /* Below 360 px the roundel stands alone. */
 @media (max-width: 22.4rem) { .brand__word { display: none; } }
@@ -195,16 +205,16 @@ main > :first-child:not(.hero) { padding-top: var(--space-24); }
 .hero__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--scrim) 85%, transparent) 0%, color-mix(in srgb, var(--scrim) 70%, transparent) 9%, color-mix(in srgb, var(--scrim) 10%, transparent) 32%, transparent 55%); }
 .hero__body { position: relative; padding-block: var(--space-24) var(--space-16); }
 .hero__body::before { content: ""; position: absolute; z-index: var(--z-under); inset: var(--space-8) auto 0 50%; width: 100vw; translate: -50% 0; background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--scrim) 22%, transparent) 6%, color-mix(in srgb, var(--scrim) 48%, transparent) 12%, color-mix(in srgb, var(--scrim) 70%, transparent) 20%, color-mix(in srgb, var(--scrim) 84%, transparent) 42%, var(--scrim) 100%); }
-/* The small line over the headline. On a phone the header has no room for the open state,
+/* The small line over the headline. Below a full desk the header has no room for the open state,
    so it leads this line as plain words: no second pill on the photo. */
 .hero__status { display: none; }
 .hero__kicker .pill { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
 .hero__kicker .pill::after { content: "\00b7"; margin-inline: var(--space-1); }
-@media (max-width: 36rem) {
-  .hero { min-height: min(88svh, 56rem); }
+@media (max-width: 61.99rem) {
   .hero__status { display: block; margin-bottom: var(--space-1); }
   .hero__kicker .pill::after { content: none; }
 }
+@media (max-width: 36rem) { .hero { min-height: min(88svh, 56rem); } }
 .hero__body > * + * { margin-top: var(--space-4); }
 .hero__title { font-size: var(--size-xxl); max-width: var(--measure-title); text-shadow: 0 2px 1.5rem color-mix(in srgb, var(--scrim) 60%, transparent); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-6) !important; }
