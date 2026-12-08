@@ -190,11 +190,18 @@ describe("gallery", () => {
 
   test("C155 C158 the current place is told by shape, and lists are ruled, not boxed", async () => {
     const css = await Bun.file(join(SITE, "assets/css/site.css")).text();
-    // Filled where the others are outlined, plus the checked strip: in the header and in the dock.
-    expect(css).toMatch(/\.nav-link\[aria-current\] \{[^}]*background: var\(--c-neon\)[^}]*color: var\(--c-on-neon\)/);
-    expect(css).toMatch(/\.nav-link\[aria-current\]::after \{[^}]*conic-gradient/);
-    expect(css).toMatch(/\.dock__link\[aria-current\] \.nav-icon \{[^}]*background: var\(--c-neon\)/);
-    expect(css).toMatch(/\.dock__link\[aria-current\]::before \{[^}]*conic-gradient/);
+    // A filled roundel where the others are drawn in line, plus the checked strip: in the header and in the dock.
+    // The roundel is filled, never the whole link: a filled pill is a ticket button.
+    expect(css).toMatch(/\.nav-link\[aria-current\] \.nav-icon \{[^}]*background: var\(--c-neon\)[^}]*color: var\(--c-on-neon\)/);
+    expect(css).not.toMatch(/\.nav-link\[aria-current\] \{[^}]*background/);
+    expect(css).toMatch(/\.brand\[aria-current\]::after/);
+    expect(css).toMatch(/\.nav-link\[aria-current\]::after, \.brand\[aria-current\]::after \{[^}]*conic-gradient/);
+    expect(css).toMatch(/\.dock__link\[aria-current\]:not\(\.is-away\) \.nav-icon, \.dock__link\.is-here \.nav-icon \{[^}]*background: var\(--c-neon\)/);
+    expect(css).toMatch(/\.dock__link\[aria-current\]:not\(\.is-away\)::before, \.dock__link\.is-here::before \{[^}]*conic-gradient/);
+    // Where a painted strip is not shown (forced colours) an outline says it.
+    expect(css).toMatch(/@media \(forced-colors: active\) \{[^}]*aria-current/);
+    // A fact is not a capsule: round is for pressing.
+    expect(css.split("\n").find((l) => l.startsWith(".pill {"))).not.toMatch(/border|background/);
     // Events, guests and the way here: hairlines between rows, no box around each.
     for (const sel of [".event", ".guest", ".visit__part"]) {
       const rule = css.split("\n").find((l) => l.startsWith(sel + " {"))!;

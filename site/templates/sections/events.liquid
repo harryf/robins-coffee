@@ -11,7 +11,7 @@
       {% render 'components/event-card', e: e, t: t %}
       {%- endfor %}
     </div>
-    <p><a class="btn" href="{{ events_url | url }}">{{ t.events_all }}</a></p>
+    <p><a class="more" href="{{ events_url | url }}">{{ t.events_all }}</a></p>
   </div>
 </section>
 {%- endif %}
