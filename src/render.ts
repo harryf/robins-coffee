@@ -332,6 +332,9 @@ export async function renderSite(files: Files, opts: RenderOptions): Promise<Pag
       home: data.home, tokens: data.tokens, looks, hours: data.hours,
       hours_rows: hoursRows(data.hours, t),
       home_url: page.lang === defaultLang ? "/" : `/${page.lang}/`,
+      // Which of the site's places this page belongs to, for the mark in the header and the dock:
+      // a drink page belongs to the menu. Empty for a page outside them (404, style guide).
+      nav_here: page.slug === "" ? "home" : (["events", "gallery", "menu"].find((s) => page.slug === s || page.slug.startsWith(s + "/")) ?? ""),
       alternates, langs_menu: langsMenu, default_lang: defaultLang, og,
       x_default: alternates.find((a) => a.lang === defaultLang)?.url,
       og_locales_other: alternates.filter((a) => a.lang !== page.lang).map((a) => data.i18n[a.lang].og_locale),

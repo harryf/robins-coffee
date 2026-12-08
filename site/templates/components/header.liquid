@@ -1,14 +1,14 @@
-{% comment %} header: site, t, home_url, langs_menu (this page in each language it exists in: lang, url, name, current), lang (the page language), events_url, gallery_url, menu_url, on_photo (true when the page starts with the hero photo). The theme switch (the coffee cup icon: day colours, the cocktail icon: night colours) is shown by site.js, so it is absent without JavaScript. The language menu is a disclosure, so it opens without JavaScript; site.js closes it on a click outside and remembers the language picked. On a phone the three links give way to the dock at the bottom of the screen (components/dock). {% endcomment %}
+{% comment %} header: site, t, home_url, langs_menu (this page in each language it exists in: lang, url, name, current), lang (the page language), events_url, gallery_url, menu_url, on_photo (true when the page starts with the hero photo), here (the place this page belongs to: 'home', 'events', 'gallery', 'menu' or nothing; that link carries aria-current and is drawn filled, with a checked strip under it). The theme switch (the coffee cup icon: day colours, the cocktail icon: night colours) is shown by site.js, so it is absent without JavaScript. The language menu is a disclosure, so it opens without JavaScript; site.js closes it on a click outside and remembers the language picked. On a phone the three links give way to the dock at the bottom of the screen (components/dock). {% endcomment %}
 <header class="site-header{% if on_photo %} on-photo{% endif %}">
   <div class="wrap site-header__row">
-    <a class="brand" href="{{ home_url | url }}" aria-label="{{ site.legal_name }}">
+    <a class="brand" href="{{ home_url | url }}" aria-label="{{ site.legal_name }}"{% if here == 'home' %} aria-current="page"{% endif %}>
       <img class="brand__mark theme-invert" src="{{ '/assets/brand/logo-roundel-white.png' | asset }}" alt="" width="44" height="44">
       <img class="brand__word theme-invert" src="{{ '/assets/brand/wordmark-white.png' | asset }}" alt="{{ site.name }}" width="117" height="40">
     </a>
     <nav class="site-nav" aria-label="{{ site.name }}">
-      <a class="nav-link" href="{{ events_url | url }}">{% render 'components/nav-icon', name: 'events' %}<span class="nav-link__text">{{ t.nav_events }}</span></a>
-      <a class="nav-link" href="{{ gallery_url | url }}">{% render 'components/nav-icon', name: 'moments' %}<span class="nav-link__text">{{ t.nav_gallery }}</span></a>
-      <a class="nav-link" href="{{ menu_url | url }}">{% render 'components/nav-icon', name: 'menu' %}<span class="nav-link__text">{{ t.nav_menu }}</span></a>
+      <a class="nav-link" href="{{ events_url | url }}"{% if here == 'events' %} aria-current="page"{% endif %}>{% render 'components/nav-icon', name: 'events' %}<span class="nav-link__text">{{ t.nav_events }}</span></a>
+      <a class="nav-link" href="{{ gallery_url | url }}"{% if here == 'gallery' %} aria-current="page"{% endif %}>{% render 'components/nav-icon', name: 'moments' %}<span class="nav-link__text">{{ t.nav_gallery }}</span></a>
+      <a class="nav-link" href="{{ menu_url | url }}"{% if here == 'menu' %} aria-current="page"{% endif %}>{% render 'components/nav-icon', name: 'menu' %}<span class="nav-link__text">{{ t.nav_menu }}</span></a>
     </nav>
     <div class="site-header__side">
       {% render 'components/open-pill', t: t %}

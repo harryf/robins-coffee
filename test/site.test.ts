@@ -147,21 +147,67 @@ describe("gallery", () => {
     expect(de.split('id="moments"')[1]!.split("</section>")[0]).toContain('href="/robins-coffee/de/gallery/"');
   });
 
-  test("the phone's dock has five places with a word each: what's on, photos, menu, the way here, Instagram", async () => {
+  test("C152 the phone's dock has six places with a word each: home first, then what's on, photos, menu, the way here, Instagram", async () => {
     const dockOf = (html: string) => html.split('<nav class="dock"')[1]!.split("</nav>")[0]!;
     const en = dockOf(await page("index.html"));
     const de = dockOf(await page("de/index.html"));
-    expect([...en.matchAll(/<a class="dock__link" href="([^"]+)"/g)].map((m) => m[1])).toEqual(["/robins-coffee/events/", "/robins-coffee/gallery/", "/robins-coffee/menu/", "/robins-coffee/#visit", "https://www.instagram.com/robinsbarandcoffee/"]);
-    expect([...en.matchAll(/<\/svg>\s*<span>([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(["Events", "Photos", "Menu", "Find us", "Instagram"]);
-    expect([...de.matchAll(/<\/svg>\s*<span>([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(["Events", "Fotos", "Karte", "Anfahrt", "Instagram"]);
+    expect([...en.matchAll(/<a class="dock__link" href="([^"]+)"/g)].map((m) => m[1])).toEqual(["/robins-coffee/", "/robins-coffee/events/", "/robins-coffee/gallery/", "/robins-coffee/menu/", "/robins-coffee/#visit", "https://www.instagram.com/robinsbarandcoffee/"]);
+    expect([...en.matchAll(/<\/svg>\s*<span>([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(["Home", "Events", "Photos", "Menu", "Find us", "Instagram"]);
+    expect([...de.matchAll(/<\/svg>\s*<span>([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(["Start", "Events", "Fotos", "Karte", "Anfahrt", "Instagram"]);
     expect(de).toContain('href="/robins-coffee/de/#visit"');
-    expect(en).not.toContain("aria-current");
-    // The page the visitor is on is marked, and only that one.
-    const events = dockOf(await page("events/index.html"));
-    expect(events.match(/aria-current="page"/g)).toHaveLength(1);
-    expect(events).toMatch(/href="\/robins-coffee\/events\/" aria-current="page"/);
-    // The home page has the place the dock's fourth link jumps to.
+    // Home is drawn as the roundel's own R, and every language has a word for it.
+    expect(en).toMatch(/data-dock="home">\s*<svg class="nav-icon"[\s\S]*?<text class="nav-icon__r"[^>]*>R<\/text>/);
+    for (const lang of ["en", "de", "fr", "it"]) expect(parseYaml(files["data/i18n.yml"]!)[lang].nav_home).toBeTruthy();
+    // The home page has the place the dock's fifth link jumps to, and the dock names it for site.js,
+    // which moves the mark there while that section is on screen.
     expect(await page("index.html")).toContain('id="visit"');
+    expect(await page("index.html")).toContain('<nav class="dock" aria-label="Quick links" data-dock-spy="visit">');
+    expect(en).toContain('data-dock="visit"');
+    expect(await page("events/index.html")).not.toContain("data-dock-spy");
+  });
+
+  test("C153 C154 every page marks the one place it belongs to, in the dock and in the header; a drink page belongs to the menu", async () => {
+    const pages = await renderSite(files, { base: "/robins-coffee/", photos });
+    const place = (out: string) => { const rest = out.replace(/^(de|fr|it)\//, ""); return rest === "index.html" ? "home" : (["events", "gallery", "menu"].find((s) => rest.startsWith(s + "/")) ?? ""); };
+    const seen = new Set<string>();
+    for (const p of pages.filter((x) => x.html.includes('<nav class="dock"'))) {
+      const here = place(p.out); seen.add(here);
+      const dock = p.html.split('<nav class="dock"')[1]!.split("</nav>")[0]!;
+      const header = p.html.split('<nav class="site-nav"')[1]!.split("</nav>")[0]!;
+      const brand = p.html.split('<a class="brand"')[1]!.split(">")[0]!;
+      const marked = (part: string) => [...part.matchAll(/href="([^"]*)" aria-current="page"/g)].map((m) => m[1]!);
+      const want = here === "" ? [] : [here === "home" ? /\/robins-coffee\/((de|fr|it)\/)?$/ : new RegExp(`/${here}/$`)];
+      expect(`${p.out}: ${marked(dock).length}`).toBe(`${p.out}: ${want.length}`);
+      for (const re of want) expect(marked(dock)[0]).toMatch(re);
+      // The header has no home link of its own: there the roundel is the way home and carries the mark.
+      expect(`${p.out}: ${marked(header).length}`).toBe(`${p.out}: ${here === "" || here === "home" ? 0 : 1}`);
+      if (here !== "" && here !== "home") expect(marked(header)[0]).toMatch(want[0]!);
+      expect(`${p.out}: ${brand.includes('aria-current="page"')}`).toBe(`${p.out}: ${here === "home"}`);
+    }
+    for (const s of ["home", "events", "gallery", "menu"]) expect(seen.has(s)).toBe(true);
+    expect(pages.some((p) => /^menu\/[a-z0-9-]+\/index\.html$/.test(p.out))).toBe(true);
+  });
+
+  test("C155 C158 the current place is told by shape, and lists are ruled, not boxed", async () => {
+    const css = await Bun.file(join(SITE, "assets/css/site.css")).text();
+    // A filled roundel where the others are drawn in line, plus the checked strip: in the header and in the dock.
+    // The roundel is filled, never the whole link: a filled pill is a ticket button.
+    expect(css).toMatch(/\.nav-link\[aria-current\] \.nav-icon \{[^}]*background: var\(--c-neon\)[^}]*color: var\(--c-on-neon\)/);
+    expect(css).not.toMatch(/\.nav-link\[aria-current\] \{[^}]*background/);
+    expect(css).toMatch(/\.brand\[aria-current\]::after/);
+    expect(css).toMatch(/\.nav-link\[aria-current\]::after, \.brand\[aria-current\]::after \{[^}]*conic-gradient/);
+    expect(css).toMatch(/\.dock__link\[aria-current\]:not\(\.is-away\) \.nav-icon, \.dock__link\.is-here \.nav-icon \{[^}]*background: var\(--c-neon\)/);
+    expect(css).toMatch(/\.dock__link\[aria-current\]:not\(\.is-away\)::before, \.dock__link\.is-here::before \{[^}]*conic-gradient/);
+    // Where a painted strip is not shown (forced colours) an outline says it.
+    expect(css).toMatch(/@media \(forced-colors: active\) \{[^}]*aria-current/);
+    // A fact is not a capsule: round is for pressing.
+    expect(css.split("\n").find((l) => l.startsWith(".pill {"))).not.toMatch(/border|background/);
+    // Events, guests and the way here: hairlines between rows, no box around each.
+    for (const sel of [".event", ".guest", ".visit__part"]) {
+      const rule = css.split("\n").find((l) => l.startsWith(sel + " {"))!;
+      expect(rule).toBeTruthy();
+      expect(rule).not.toMatch(/background|border-radius|border: /);
+    }
   });
 
   test("the hero says what the place is, by night and by day, and the photos lead on to Instagram", async () => {
@@ -922,7 +968,7 @@ describe("home page: day and night, and the guests it speaks to", () => {
   const home = async (f: Files, lang = "en") => (await renderSite(f, { base: "/", photos, now: NOW })).find((p) => p.out === (lang === "en" ? "index.html" : "de/index.html"))!.html;
   // Only the events given: the hand-written ones of the frozen copy are left out.
   const withEvents = (events: SiteEvent[]) => ({ ...Object.fromEntries(Object.entries(files).filter(([p]) => !p.startsWith("events/"))), "data/events.json": JSON.stringify({ events }) });
-  const cards = (html: string) => [...html.matchAll(/class="card guest" data-key="([a-z]+)"/g)].map((m) => m[1]);
+  const cards = (html: string) => [...html.matchAll(/class="guest" data-key="([a-z]+)"/g)].map((m) => m[1]);
 
   test("the page is written in the night order, and the day order is the same sections moved about", async () => {
     const yml = parseYaml(files["data/home.yml"]!);
@@ -942,7 +988,7 @@ describe("home page: day and night, and the guests it speaks to", () => {
     await expect(renderSite(bad, { base: "/", photos })).rejects.toThrow("sections_day");
   });
 
-  test("both languages have the same five guest cards, with the day order in the page", async () => {
+  test("both languages have the same five guests, with the day order in the page", async () => {
     const yml = parseYaml(files["data/home.yml"]!);
     for (const lang of ["en", "de"]) {
       const html = await home(files, lang);

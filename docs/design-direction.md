@@ -22,14 +22,17 @@ Seven photos from the bar's group (October and November 2026) and the two logo f
 ## Fixed
 
 - Since 5 Dec 2026 the look is Checkmate: dark, cosy, earthy. The accent (the token is still called `neon`) is bone white at night and cream by day. It is light, not paint: headline, main button, ticker, link colour. Never a large flat background behind text other than the ticker.
-- The squares are a hint, not a chessboard: one thin checked band, nowhere else.
+- The squares are a hint, not a chessboard: one thin checked band along the sections, and a short piece of it as the mark of the place the visitor is in (header link, phone dock). Nowhere else.
+- Round is for pressing, square is for reading (8 Dec 2026, after a patron found parts of the page looked machine made). Buttons, the header's links and the roundel icons are round, like the logo; a fact (the open state, "Just come by") is plain words, never a capsule. What is read has near square corners (`radius.sm`, `radius.md`) or no box at all: the events are a printed programme between hairlines, "Which one are you?" is a list like a menu card, "Find us" is three columns of one sheet. A box is kept only for a thing with a picture (a drink, a photo). No arrow glyphs on links, no glow on a card.
+- The place the visitor is in is never told by colour alone: its roundel is filled where the others are drawn in line, and the checked strip sits against it. The dock is a bar flush with the bottom edge and has six places, home first, drawn as the roundel's R. On the home page the dock's mark moves to "Find us" while that section is on screen.
+- "Today" and "Tomorrow" on an event are door stamps: a frame, capitals, a few degrees askew.
 - The hero is always dark, in both themes, because the photo is. It and the header above it carry `on-photo`, so everything on them is light on dark.
 - Since 16 Nov 2026 the day theme is "coffee": espresso brown, with the latte art photo as its hero. Harry found the first day theme (cream) ugly. Night is "cocktails": soft black, bone white and brass, with Elias at the taps as its hero. By day the button is cream on the espresso brown. A switch in the header (coffee cup, cocktail glass) shows either for the rest of the visit.
 - Nothing moves for ever without a pause: the whole ticker is its own pause button (a tap or Enter), the "open" dot pulses three times, the headline flickers once. (WCAG 2.2.2; the roundel no longer turns.)
 - The hero photo is never repeated as the first card of the feed.
 - Two font families. No third "handwriting" font; the wall lettering stays in the photos.
 - Motion is slow and small, and all of it stops under `prefers-reduced-motion`, except the ticker (Harry's decision, 16 Nov 2026).
-- Photos keep their own shape in the feed (rows of cards, no forced crops). The feed is a grid, not CSS columns: Safari paints a hovered card's lift and glow into the next column (seen 7 Dec 2026).
+- Photos keep their own shape in the feed (rows of cards, no forced crops). The feed is a grid, not CSS columns: Safari paints a hovered card's lift into the next column (seen 7 Dec 2026).
 
 ## Open
 

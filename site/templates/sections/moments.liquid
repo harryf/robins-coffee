@@ -3,6 +3,6 @@
   <div class="wrap">
     <h2 class="h-xl">{{ page.moments_title }}</h2>
     {% render 'components/moments-grid', moments: moments, t: t, count: home.moments_count %}
-    <p class="btn-row"><a class="btn" href="{{ gallery_url | url }}">{{ t.gallery_all }}</a> <a class="btn" href="https://www.instagram.com/{{ site.instagram }}/" rel="noopener">{{ t.instagram_more }}</a></p>
+    <p class="more-row"><a class="more" href="{{ gallery_url | url }}">{{ t.gallery_all }}</a> <a class="more" href="https://www.instagram.com/{{ site.instagram }}/" rel="noopener">{{ t.instagram_more }}</a></p>
   </div>
 </section>
