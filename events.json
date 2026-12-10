@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T18:21:53.517Z",
+ "generated_at": "2026-12-10T20:07:31.577Z",
  "events": [
   {
    "source": "manual",
@@ -23,29 +23,6 @@
    "all_day": true,
    "start": "2026-11-29T00:00:00+01:00",
    "end": "2026-11-30T00:00:00+01:00"
-  },
-  {
-   "source": "manual",
-   "name": "Beer Pong",
-   "title": "Beer Pong at ROBIN's",
-   "price_chf": null,
-   "ticket_url": "",
-   "more_url": null,
-   "image": "photos/event-beer-pong.jpg",
-   "category": "other",
-   "organiser": null,
-   "language": "",
-   "text": {
-    "en": "Every Wednesday. Beer for CHF 5 for students.",
-    "de": "Jeden Mittwoch. Bier für CHF 5 für Studierende.",
-    "fr": "Tous les mercredis. Bière pour CHF 5 pour les étudiants.",
-    "it": "Ogni mercoledì. Birra per CHF 5 per gli studenti."
-   },
-   "ref": null,
-   "id": "manual-beer-pong-2026-12-09",
-   "all_day": true,
-   "start": "2026-12-09T00:00:00+01:00",
-   "end": "2026-12-10T00:00:00+01:00"
   },
   {
    "id": "iyf-comedybrew-2026-12-10",
@@ -291,6 +268,22 @@
    "ref": "7521657850856244379"
   },
   {
+   "id": "iyf-jokesjokesjokes-2027-01-05",
+   "source": "iyf",
+   "name": "Jokes, Jokes, Jokes",
+   "title": "Jokes, Jokes, Jokes - English Stand-up comedy show",
+   "start": "2027-01-05T20:00:00+01:00",
+   "end": "2027-01-05T22:00:00+01:00",
+   "price_chf": 5,
+   "ticket_url": "https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "more_url": "https://inyourfacecomedy.ch/jokesjokesjokes/?utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "image": "https://inyourfacecomedy.ch/assets/img/uploads/jokes-jokes-jokes_square.png",
+   "category": "comedy",
+   "organiser": "IN YOUR FACE Comedy",
+   "language": "en",
+   "ref": "7536426973658130521"
+  },
+  {
    "source": "manual",
    "name": "Beer Pong",
    "title": "Beer Pong at ROBIN's",
@@ -353,6 +346,22 @@
    "end": "2027-01-09T00:00:00+01:00"
   },
   {
+   "id": "iyf-jokesjokesjokes-2027-01-12",
+   "source": "iyf",
+   "name": "Jokes, Jokes, Jokes",
+   "title": "Jokes, Jokes, Jokes - English Stand-up comedy show",
+   "start": "2027-01-12T20:00:00+01:00",
+   "end": "2027-01-12T22:00:00+01:00",
+   "price_chf": 5,
+   "ticket_url": "https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "more_url": "https://inyourfacecomedy.ch/jokesjokesjokes/?utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "image": "https://inyourfacecomedy.ch/assets/img/uploads/jokes-jokes-jokes_square.png",
+   "category": "comedy",
+   "organiser": "IN YOUR FACE Comedy",
+   "language": "en",
+   "ref": "7536427086333925170"
+  },
+  {
    "source": "manual",
    "name": "Beer Pong",
    "title": "Beer Pong at ROBIN's",
@@ -390,6 +399,22 @@
    "organiser": "IN YOUR FACE Comedy",
    "language": "en",
    "ref": "7521849396004157848"
+  },
+  {
+   "id": "iyf-jokesjokesjokes-2027-01-19",
+   "source": "iyf",
+   "name": "Jokes, Jokes, Jokes",
+   "title": "Jokes, Jokes, Jokes - English Stand-up comedy show",
+   "start": "2027-01-19T20:00:00+01:00",
+   "end": "2027-01-19T22:00:00+01:00",
+   "price_chf": 5,
+   "ticket_url": "https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "more_url": "https://inyourfacecomedy.ch/jokesjokesjokes/?utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "image": "https://inyourfacecomedy.ch/assets/img/uploads/jokes-jokes-jokes_square.png",
+   "category": "comedy",
+   "organiser": "IN YOUR FACE Comedy",
+   "language": "en",
+   "ref": "7536427197990498119"
   },
   {
    "source": "manual",
@@ -445,6 +470,22 @@
    "organiser": "IN YOUR FACE Comedy",
    "language": "en",
    "ref": "7521849439973049496"
+  },
+  {
+   "id": "iyf-jokesjokesjokes-2027-01-26",
+   "source": "iyf",
+   "name": "Jokes, Jokes, Jokes",
+   "title": "Jokes, Jokes, Jokes - English Stand-up comedy show",
+   "start": "2027-01-26T20:00:00+01:00",
+   "end": "2027-01-26T22:00:00+01:00",
+   "price_chf": 5,
+   "ticket_url": "https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "more_url": "https://inyourfacecomedy.ch/jokesjokesjokes/?utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "image": "https://inyourfacecomedy.ch/assets/img/uploads/jokes-jokes-jokes_square.png",
+   "category": "comedy",
+   "organiser": "IN YOUR FACE Comedy",
+   "language": "en",
+   "ref": "7536427288612569848"
   },
   {
    "source": "manual",
@@ -541,6 +582,22 @@
    "end": "2027-02-01T00:00:00+01:00"
   },
   {
+   "id": "iyf-jokesjokesjokes-2027-02-02",
+   "source": "iyf",
+   "name": "Jokes, Jokes, Jokes",
+   "title": "Jokes, Jokes, Jokes - English Stand-up comedy show",
+   "start": "2027-02-02T20:00:00+01:00",
+   "end": "2027-02-02T22:00:00+01:00",
+   "price_chf": 5,
+   "ticket_url": "https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "more_url": "https://inyourfacecomedy.ch/jokesjokesjokes/?utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "image": "https://inyourfacecomedy.ch/assets/img/uploads/jokes-jokes-jokes_square.png",
+   "category": "comedy",
+   "organiser": "IN YOUR FACE Comedy",
+   "language": "en",
+   "ref": "7536427429830596527"
+  },
+  {
    "source": "manual",
    "name": "Beer Pong",
    "title": "Beer Pong at ROBIN's",
@@ -578,6 +635,22 @@
    "organiser": "IN YOUR FACE Comedy",
    "language": "en",
    "ref": "7521849527034225223"
+  },
+  {
+   "id": "iyf-jokesjokesjokes-2027-02-09",
+   "source": "iyf",
+   "name": "Jokes, Jokes, Jokes",
+   "title": "Jokes, Jokes, Jokes - English Stand-up comedy show",
+   "start": "2027-02-09T20:00:00+01:00",
+   "end": "2027-02-09T22:00:00+01:00",
+   "price_chf": 5,
+   "ticket_url": "https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "more_url": "https://inyourfacecomedy.ch/jokesjokesjokes/?utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "image": "https://inyourfacecomedy.ch/assets/img/uploads/jokes-jokes-jokes_square.png",
+   "category": "comedy",
+   "organiser": "IN YOUR FACE Comedy",
+   "language": "en",
+   "ref": "7536427540295984557"
   },
   {
    "source": "manual",
@@ -642,6 +715,22 @@
    "end": "2027-02-13T00:00:00+01:00"
   },
   {
+   "id": "iyf-jokesjokesjokes-2027-02-16",
+   "source": "iyf",
+   "name": "Jokes, Jokes, Jokes",
+   "title": "Jokes, Jokes, Jokes - English Stand-up comedy show",
+   "start": "2027-02-16T20:00:00+01:00",
+   "end": "2027-02-16T22:00:00+01:00",
+   "price_chf": 5,
+   "ticket_url": "https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "more_url": "https://inyourfacecomedy.ch/jokesjokesjokes/?utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "image": "https://inyourfacecomedy.ch/assets/img/uploads/jokes-jokes-jokes_square.png",
+   "category": "comedy",
+   "organiser": "IN YOUR FACE Comedy",
+   "language": "en",
+   "ref": "7536427679223922693"
+  },
+  {
    "source": "manual",
    "name": "Beer Pong",
    "title": "Beer Pong at ROBIN's",
@@ -695,6 +784,22 @@
    "organiser": "IN YOUR FACE Comedy",
    "language": "en",
    "ref": "7521849614238005738"
+  },
+  {
+   "id": "iyf-jokesjokesjokes-2027-02-23",
+   "source": "iyf",
+   "name": "Jokes, Jokes, Jokes",
+   "title": "Jokes, Jokes, Jokes - English Stand-up comedy show",
+   "start": "2027-02-23T20:00:00+01:00",
+   "end": "2027-02-23T22:00:00+01:00",
+   "price_chf": 5,
+   "ticket_url": "https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "more_url": "https://inyourfacecomedy.ch/jokesjokesjokes/?utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "image": "https://inyourfacecomedy.ch/assets/img/uploads/jokes-jokes-jokes_square.png",
+   "category": "comedy",
+   "organiser": "IN YOUR FACE Comedy",
+   "language": "en",
+   "ref": "7536427784127664893"
   },
   {
    "id": "iyf-comedybrew-2027-02-25",

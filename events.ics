@@ -4,16 +4,8 @@ PRODID:-//robins-coffee.ch//events//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:ROBIN's Bar & Coffee
 BEGIN:VEVENT
-UID:manual-beer-pong-2026-12-09@robins-coffee.ch
-DTSTAMP:20261209T182153Z
-DTSTART;VALUE=DATE:20261209
-DTEND;VALUE=DATE:20261210
-SUMMARY:Beer Pong at ROBIN's
-LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
-END:VEVENT
-BEGIN:VEVENT
 UID:iyf-comedybrew-2026-12-10@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20261210T183000Z
 DTEND:20261210T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -22,7 +14,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-queens-gambit-2026-12-11@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Queen's Gambit: chess for women
@@ -30,7 +22,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-jokesjokesjokes-2026-12-15@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20261215T190000Z
 DTEND:20261215T210000Z
 SUMMARY:Jokes\, Jokes\, Jokes - English Stand-up comedy show
@@ -39,7 +31,7 @@ URL:https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_m
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-beer-pong-2026-12-16@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Beer Pong at ROBIN's
@@ -47,7 +39,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-promessi-spassi-2026-12-16@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20261216T190000Z
 DTEND:20261216T210000Z
 SUMMARY:PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -56,7 +48,7 @@ URL:https://inyourfacecomedy.ch/go/?show=promessi-spassi&utm_source=robins&utm_m
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2026-12-17@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20261217T183000Z
 DTEND:20261217T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -65,7 +57,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-jokesjokesjokes-2026-12-22@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20261222T190000Z
 DTEND:20261222T210000Z
 SUMMARY:Jokes\, Jokes\, Jokes - English Stand-up comedy show
@@ -74,7 +66,7 @@ URL:https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_m
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-beer-pong-2026-12-23@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Beer Pong at ROBIN's
@@ -82,7 +74,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2026-12-24@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20261224T183000Z
 DTEND:20261224T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -91,7 +83,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-queens-gambit-2026-12-27@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Queen's Gambit: chess for women
@@ -99,7 +91,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-nerdycomedyshow-2026-12-27@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20261227T190000Z
 DTEND:20261227T210000Z
 SUMMARY:The NERDY COMEDY Show - English Standup Comedy in ZURICH
@@ -108,7 +100,7 @@ URL:https://inyourfacecomedy.ch/go/?show=nerdycomedyshow&utm_source=robins&utm_m
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-beer-pong-2026-12-30@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Beer Pong at ROBIN's
@@ -116,7 +108,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2026-12-31@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20261231T183000Z
 DTEND:20261231T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -124,8 +116,17 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium=referral&utm_campaign=website
 END:VEVENT
 BEGIN:VEVENT
+UID:iyf-jokesjokesjokes-2027-01-05@robins-coffee.ch
+DTSTAMP:20261210T200731Z
+DTSTART:20270105T190000Z
+DTEND:20270105T210000Z
+SUMMARY:Jokes\, Jokes\, Jokes - English Stand-up comedy show
+LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
+URL:https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website
+END:VEVENT
+BEGIN:VEVENT
 UID:manual-beer-pong-2027-01-06@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Beer Pong at ROBIN's
@@ -133,7 +134,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-01-07@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270107T183000Z
 DTEND:20270107T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -142,15 +143,24 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-queens-gambit-2027-01-08@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Queen's Gambit: chess for women
 LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
+UID:iyf-jokesjokesjokes-2027-01-12@robins-coffee.ch
+DTSTAMP:20261210T200731Z
+DTSTART:20270112T190000Z
+DTEND:20270112T210000Z
+SUMMARY:Jokes\, Jokes\, Jokes - English Stand-up comedy show
+LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
+URL:https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website
+END:VEVENT
+BEGIN:VEVENT
 UID:manual-beer-pong-2027-01-13@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Beer Pong at ROBIN's
@@ -158,7 +168,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-01-14@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270114T183000Z
 DTEND:20270114T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -166,8 +176,17 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium=referral&utm_campaign=website
 END:VEVENT
 BEGIN:VEVENT
+UID:iyf-jokesjokesjokes-2027-01-19@robins-coffee.ch
+DTSTAMP:20261210T200731Z
+DTSTART:20270119T190000Z
+DTEND:20270119T210000Z
+SUMMARY:Jokes\, Jokes\, Jokes - English Stand-up comedy show
+LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
+URL:https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website
+END:VEVENT
+BEGIN:VEVENT
 UID:manual-beer-pong-2027-01-20@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Beer Pong at ROBIN's
@@ -175,7 +194,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-promessi-spassi-2027-01-20@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270120T190000Z
 DTEND:20270120T210000Z
 SUMMARY:PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -184,7 +203,7 @@ URL:https://inyourfacecomedy.ch/go/?show=promessi-spassi&utm_source=robins&utm_m
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-01-21@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270121T183000Z
 DTEND:20270121T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -192,8 +211,17 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium=referral&utm_campaign=website
 END:VEVENT
 BEGIN:VEVENT
+UID:iyf-jokesjokesjokes-2027-01-26@robins-coffee.ch
+DTSTAMP:20261210T200731Z
+DTSTART:20270126T190000Z
+DTEND:20270126T210000Z
+SUMMARY:Jokes\, Jokes\, Jokes - English Stand-up comedy show
+LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
+URL:https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website
+END:VEVENT
+BEGIN:VEVENT
 UID:manual-beer-pong-2027-01-27@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:Beer Pong at ROBIN's
@@ -201,7 +229,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-01-28@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270128T183000Z
 DTEND:20270128T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -210,7 +238,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-digital-daddy-in-english-2027-01-29@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270129T190000Z
 DTEND:20270129T210000Z
 SUMMARY:Digital Daddy (in English)
@@ -219,7 +247,7 @@ URL:https://inyourfacecomedy.ch/go/?show=digital-daddy-in-english&utm_source=rob
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-mike-casa-schwiizerduetsch-2027-01-30@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270130T190000Z
 DTEND:20270130T210000Z
 SUMMARY:Mike Casa uf Schwiizerdütsch
@@ -228,15 +256,24 @@ URL:https://inyourfacecomedy.ch/go/?show=mike-casa-schwiizerduetsch&utm_source=r
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-queens-gambit-2027-01-31@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Queen's Gambit: chess for women
 LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
+UID:iyf-jokesjokesjokes-2027-02-02@robins-coffee.ch
+DTSTAMP:20261210T200731Z
+DTSTART:20270202T190000Z
+DTEND:20270202T210000Z
+SUMMARY:Jokes\, Jokes\, Jokes - English Stand-up comedy show
+LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
+URL:https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website
+END:VEVENT
+BEGIN:VEVENT
 UID:manual-beer-pong-2027-02-03@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:Beer Pong at ROBIN's
@@ -244,7 +281,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-02-04@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270204T183000Z
 DTEND:20270204T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -252,8 +289,17 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium=referral&utm_campaign=website
 END:VEVENT
 BEGIN:VEVENT
+UID:iyf-jokesjokesjokes-2027-02-09@robins-coffee.ch
+DTSTAMP:20261210T200731Z
+DTSTART:20270209T190000Z
+DTEND:20270209T210000Z
+SUMMARY:Jokes\, Jokes\, Jokes - English Stand-up comedy show
+LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
+URL:https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website
+END:VEVENT
+BEGIN:VEVENT
 UID:manual-beer-pong-2027-02-10@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Beer Pong at ROBIN's
@@ -261,7 +307,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-02-11@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270211T183000Z
 DTEND:20270211T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -270,15 +316,24 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-queens-gambit-2027-02-12@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Queen's Gambit: chess for women
 LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
+UID:iyf-jokesjokesjokes-2027-02-16@robins-coffee.ch
+DTSTAMP:20261210T200731Z
+DTSTART:20270216T190000Z
+DTEND:20270216T210000Z
+SUMMARY:Jokes\, Jokes\, Jokes - English Stand-up comedy show
+LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
+URL:https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website
+END:VEVENT
+BEGIN:VEVENT
 UID:manual-beer-pong-2027-02-17@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270217
 DTEND;VALUE=DATE:20270218
 SUMMARY:Beer Pong at ROBIN's
@@ -286,7 +341,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-promessi-spassi-2027-02-17@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270217T190000Z
 DTEND:20270217T210000Z
 SUMMARY:PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -295,7 +350,7 @@ URL:https://inyourfacecomedy.ch/go/?show=promessi-spassi&utm_source=robins&utm_m
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-02-18@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270218T183000Z
 DTEND:20270218T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -303,8 +358,17 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium=referral&utm_campaign=website
 END:VEVENT
 BEGIN:VEVENT
+UID:iyf-jokesjokesjokes-2027-02-23@robins-coffee.ch
+DTSTAMP:20261210T200731Z
+DTSTART:20270223T190000Z
+DTEND:20270223T210000Z
+SUMMARY:Jokes\, Jokes\, Jokes - English Stand-up comedy show
+LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
+URL:https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website
+END:VEVENT
+BEGIN:VEVENT
 UID:iyf-comedybrew-2027-02-25@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270225T183000Z
 DTEND:20270225T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -313,7 +377,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-queens-gambit-2027-02-28@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Queen's Gambit: chess for women
@@ -321,7 +385,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-03-04@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270304T183000Z
 DTEND:20270304T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -330,7 +394,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-03-11@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270311T183000Z
 DTEND:20270311T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -339,7 +403,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-queens-gambit-2027-03-12@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:Queen's Gambit: chess for women
@@ -347,7 +411,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-digital-daddy-en-francais-2027-03-12@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270312T190000Z
 DTEND:20270312T210000Z
 SUMMARY:Digital Daddy (en français)
@@ -356,7 +420,7 @@ URL:https://inyourfacecomedy.ch/go/?show=digital-daddy-en-francais&utm_source=ro
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-promessi-spassi-2027-03-17@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270317T190000Z
 DTEND:20270317T210000Z
 SUMMARY:PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -365,7 +429,7 @@ URL:https://inyourfacecomedy.ch/go/?show=promessi-spassi&utm_source=robins&utm_m
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-03-18@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270318T183000Z
 DTEND:20270318T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -374,7 +438,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-03-25@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270325T183000Z
 DTEND:20270325T210000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -383,7 +447,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-queens-gambit-2027-03-28@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:Queen's Gambit: chess for women
@@ -391,7 +455,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-04-01@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270401T173000Z
 DTEND:20270401T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -400,7 +464,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-digital-daddy-auf-deutsch-2027-04-03@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270403T180000Z
 DTEND:20270403T200000Z
 SUMMARY:Digital Daddy (auf Deutsch)
@@ -409,7 +473,7 @@ URL:https://inyourfacecomedy.ch/go/?show=digital-daddy-auf-deutsch&utm_source=ro
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-04-08@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270408T173000Z
 DTEND:20270408T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -418,7 +482,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-queens-gambit-2027-04-09@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270410
 SUMMARY:Queen's Gambit: chess for women
@@ -426,7 +490,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-04-15@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270415T173000Z
 DTEND:20270415T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -435,7 +499,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-promessi-spassi-2027-04-21@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270421T180000Z
 DTEND:20270421T200000Z
 SUMMARY:PROMESSI SPASSI - Stand-up comedy italiana a Zurigo
@@ -444,7 +508,7 @@ URL:https://inyourfacecomedy.ch/go/?show=promessi-spassi&utm_source=robins&utm_m
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-04-22@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270422T173000Z
 DTEND:20270422T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -453,7 +517,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-queens-gambit-2027-04-25@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:Queen's Gambit: chess for women
@@ -461,7 +525,7 @@ LOCATION:ROBIN's Bar & Coffee\, Zähringerstrasse 33\, 8001 Zürich
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-04-29@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270429T173000Z
 DTEND:20270429T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -470,7 +534,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-05-06@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270506T173000Z
 DTEND:20270506T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -479,7 +543,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-05-13@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270513T173000Z
 DTEND:20270513T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -488,7 +552,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-05-20@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270520T173000Z
 DTEND:20270520T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -497,7 +561,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-05-27@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270527T173000Z
 DTEND:20270527T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -506,7 +570,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-06-03@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270603T173000Z
 DTEND:20270603T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -515,7 +579,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-06-10@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270610T173000Z
 DTEND:20270610T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -524,7 +588,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-06-17@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270617T173000Z
 DTEND:20270617T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -533,7 +597,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-06-24@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270624T173000Z
 DTEND:20270624T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -542,7 +606,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-07-01@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270701T173000Z
 DTEND:20270701T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -551,7 +615,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-07-08@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270708T173000Z
 DTEND:20270708T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -560,7 +624,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-07-15@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270715T173000Z
 DTEND:20270715T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -569,7 +633,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-07-22@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270722T173000Z
 DTEND:20270722T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
@@ -578,7 +642,7 @@ URL:https://inyourfacecomedy.ch/go/?show=comedybrew&utm_source=robins&utm_medium
 END:VEVENT
 BEGIN:VEVENT
 UID:iyf-comedybrew-2027-07-29@robins-coffee.ch
-DTSTAMP:20261209T182153Z
+DTSTAMP:20261210T200731Z
 DTSTART:20270729T173000Z
 DTEND:20270729T200000Z
 SUMMARY:Comedy Brew: Open Mic Zürich\, English Stand-Up Every Thursday
