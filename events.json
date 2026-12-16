@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T00:42:50.035Z",
+ "generated_at": "2026-12-16T15:37:17.968Z",
  "events": [
   {
    "source": "manual",
@@ -46,22 +46,6 @@
    "all_day": true,
    "start": "2026-12-11T00:00:00+01:00",
    "end": "2026-12-12T00:00:00+01:00"
-  },
-  {
-   "id": "iyf-jokesjokesjokes-2026-12-15",
-   "source": "iyf",
-   "name": "Jokes, Jokes, Jokes",
-   "title": "Jokes, Jokes, Jokes - English Stand-up comedy show",
-   "start": "2026-12-15T20:00:00+01:00",
-   "end": "2026-12-15T22:00:00+01:00",
-   "price_chf": 5,
-   "ticket_url": "https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website",
-   "more_url": "https://inyourfacecomedy.ch/jokesjokesjokes/?utm_source=robins&utm_medium=referral&utm_campaign=website",
-   "image": "https://inyourfacecomedy.ch/assets/img/uploads/jokes-jokes-jokes_square.png",
-   "category": "comedy",
-   "organiser": "IN YOUR FACE Comedy",
-   "language": "en",
-   "ref": "7519756165938438986"
   },
   {
    "source": "manual",
