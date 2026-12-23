@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T12:02:05.105Z",
+ "generated_at": "2026-12-23T11:47:59.347Z",
  "events": [
   {
    "source": "manual",
@@ -46,22 +46,6 @@
    "all_day": true,
    "start": "2026-12-11T00:00:00+01:00",
    "end": "2026-12-12T00:00:00+01:00"
-  },
-  {
-   "id": "iyf-jokesjokesjokes-2026-12-22",
-   "source": "iyf",
-   "name": "Jokes, Jokes, Jokes",
-   "title": "Jokes, Jokes, Jokes - English Stand-up comedy show",
-   "start": "2026-12-22T20:00:00+01:00",
-   "end": "2026-12-22T22:00:00+01:00",
-   "price_chf": 5,
-   "ticket_url": "https://inyourfacecomedy.ch/go/?show=jokesjokesjokes&utm_source=robins&utm_medium=referral&utm_campaign=website",
-   "more_url": "https://inyourfacecomedy.ch/jokesjokesjokes/?utm_source=robins&utm_medium=referral&utm_campaign=website",
-   "image": "https://inyourfacecomedy.ch/assets/img/uploads/jokes-jokes-jokes_square.png",
-   "category": "comedy",
-   "organiser": "IN YOUR FACE Comedy",
-   "language": "en",
-   "ref": "7519756165992964957"
   },
   {
    "source": "manual",
@@ -777,6 +761,29 @@
    "end": "2027-03-01T00:00:00+01:00"
   },
   {
+   "source": "manual",
+   "name": "Beer Pong",
+   "title": "Beer Pong at ROBIN's",
+   "price_chf": null,
+   "ticket_url": "",
+   "more_url": null,
+   "image": "photos/event-beer-pong.jpg",
+   "category": "other",
+   "organiser": null,
+   "language": "",
+   "text": {
+    "en": "Every Wednesday. Beer for CHF 5 for students.",
+    "de": "Jeden Mittwoch. Bier für CHF 5 für Studierende.",
+    "fr": "Tous les mercredis. Bière pour CHF 5 pour les étudiants.",
+    "it": "Ogni mercoledì. Birra per CHF 5 per gli studenti."
+   },
+   "ref": null,
+   "id": "manual-beer-pong-2027-03-03",
+   "all_day": true,
+   "start": "2027-03-03T00:00:00+01:00",
+   "end": "2027-03-04T00:00:00+01:00"
+  },
+  {
    "id": "iyf-comedybrew-2027-03-04",
    "source": "iyf",
    "name": "Comedy Brew",
@@ -1109,6 +1116,22 @@
    "ref": "7521850137028635246"
   },
   {
+   "id": "iyf-promessi-spassi-2027-05-19",
+   "source": "iyf",
+   "name": "PROMESSI SPASSI",
+   "title": "PROMESSI SPASSI - Stand-up comedy italiana a Zurigo",
+   "start": "2027-05-19T20:00:00+02:00",
+   "end": "2027-05-19T22:00:00+02:00",
+   "price_chf": 5,
+   "ticket_url": "https://inyourfacecomedy.ch/go/?show=promessi-spassi&utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "more_url": "https://inyourfacecomedy.ch/promessi-spassi/?utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "image": "https://inyourfacecomedy.ch/assets/img/thumbs/promessi-spassi.jpeg",
+   "category": "comedy",
+   "organiser": "IN YOUR FACE Comedy",
+   "language": "it",
+   "ref": "7523082794966205857"
+  },
+  {
    "id": "iyf-comedybrew-2027-05-20",
    "source": "iyf",
    "name": "Comedy Brew",
@@ -1171,6 +1194,22 @@
    "organiser": "IN YOUR FACE Comedy",
    "language": "en",
    "ref": "7521850311369095528"
+  },
+  {
+   "id": "iyf-promessi-spassi-2027-06-16",
+   "source": "iyf",
+   "name": "PROMESSI SPASSI",
+   "title": "PROMESSI SPASSI - Stand-up comedy italiana a Zurigo",
+   "start": "2027-06-16T20:00:00+02:00",
+   "end": "2027-06-16T22:00:00+02:00",
+   "price_chf": 5,
+   "ticket_url": "https://inyourfacecomedy.ch/go/?show=promessi-spassi&utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "more_url": "https://inyourfacecomedy.ch/promessi-spassi/?utm_source=robins&utm_medium=referral&utm_campaign=website",
+   "image": "https://inyourfacecomedy.ch/assets/img/thumbs/promessi-spassi.jpeg",
+   "category": "comedy",
+   "organiser": "IN YOUR FACE Comedy",
+   "language": "it",
+   "ref": "7523082880857172705"
   },
   {
    "id": "iyf-comedybrew-2027-06-17",
